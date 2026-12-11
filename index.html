@@ -8,6 +8,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="단어집">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<meta name="robots" content="noindex, nofollow">
+<style>
+/* ⭐ 2026-12-11 폰에서 회차 풀기 버튼 */
+.todaybtn{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 2px;padding:13px 16px;
+  border-radius:14px;background:#2563eb;color:#fff;font-weight:700;font-size:16px;text-decoration:none;
+  -webkit-tap-highlight-color:transparent}
+.todaybtn span{font-weight:500;font-size:13px;opacity:.9}
+</style>
 <style>
 :root{color-scheme:light;--bg:#f7f8fa;--card:#fff;--ink:#1a1d23;--sub:#6b7280;--mut:#9aa1ab;
 --line:#e5e7eb;--blue:#3b82f6;--green:#10b981;--red:#ef4444;}
@@ -188,7 +196,7 @@ body.decking{overflow:hidden}
 </style></head><body><div class="wrap">
 <h1>영어 학습장</h1>
 <div class="sub" id="sub"></div>
-<div class="tools" style="margin:8px 0 0">
+<a class="todaybtn" id="todaylnk" href="today.html">📝 세션 30 풀기 <span>문장 · 단어 퀴즈 →</span></a><div class="tools" style="margin:8px 0 0">
   <span class="chip" id="swver" title="서비스워커가 실제로 쓰고 있는 캐시 이름입니다">● …</span>
   <span class="chip" id="offl" title="음성을 미리 받아 두면 비행기 모드에서도 들립니다">오프라인 준비 …</span>
 </div>
@@ -693,7 +701,8 @@ document.getElementById('q').oninput=render;
 render();
 
 /* ===== PWA: 서비스워커 등록 · 캐시 버전 표시 · 음성 선캐시 ===== */
-const CACHEVER='english-v49';
+const CACHEVER='english-v51';
+const TODAYAUD=["00bed42cef9a.mp3", "015753a00e24.mp3", "015f28b9df1b.mp3", "01c7353aa9b4.mp3", "021933ede9f8.mp3", "033dd2857865.mp3", "03c3ad040978.mp3", "042935b602b0.mp3", "063f2755ca53.mp3", "07a1ecc93ef3.mp3", "08c0b6543b4e.mp3", "0ca966519c1f.mp3", "0cc67fdd4f61.mp3", "0ecc039e3378.mp3", "10aec35353f9.mp3", "1156105b5513.mp3", "118ac3f36384.mp3", "1213c62fceee.mp3", "132b60164401.mp3", "133b931a29da.mp3", "13fa12a96922.mp3", "157254a0d2d2.mp3", "15b7493d0730.mp3", "191a10b08ccf.mp3", "1a1ecbaae5ad.mp3", "1adc13cf053c.mp3", "1b58feb73333.mp3", "1c1f8f140f3c.mp3", "22a56cb74573.mp3", "2486923a98e7.mp3", "25d538b29cdc.mp3", "260735a3f081.mp3", "27601a617558.mp3", "2799d44695d2.mp3", "28aa83831563.mp3", "2926037ddc53.mp3", "29a67f2732ca.mp3", "2b65cd61d1dd.mp3", "2c7b869bdef1.mp3", "2d423ec6d9a6.mp3", "2de42fbb0030.mp3", "2e1826800a68.mp3", "2e9810b0976d.mp3", "2f790c12ade5.mp3", "3029348b3081.mp3", "31d4d7b38322.mp3", "3201d39b083a.mp3", "32afa22b90b5.mp3", "32d9a4ca285a.mp3", "338a067292d9.mp3", "33d97b75afb7.mp3", "34a6e5d64ade.mp3", "37c8a59bdf18.mp3", "3a4f5217175c.mp3", "3a75cdef5e20.mp3", "3bac96498fbd.mp3", "3c8925c7fb2d.mp3", "3ca0896bdecd.mp3", "3e4cd6b984bc.mp3", "3e7f31bc08ac.mp3", "3e800fe04757.mp3", "3e8fd2cbdb81.mp3", "3f07b5d65d84.mp3", "402c5a6fe4c0.mp3", "42ed470318a1.mp3", "445735f11bc7.mp3", "459d9fca17e3.mp3", "46171b077997.mp3", "4709b46906c8.mp3", "4730103e40ae.mp3", "475c53b092fe.mp3", "47bc7f5a442f.mp3", "485ec278821f.mp3", "49c4de3eba53.mp3", "4a75a0c6fca1.mp3", "4aeebd4aa1ce.mp3", "4d3b2b4b063b.mp3", "4de8aa8803f1.mp3", "4e5847bad679.mp3", "4e6f3396473f.mp3", "4e85eddf8868.mp3", "50903aa7357b.mp3", "50f579c4ff92.mp3", "51b6c6d78b36.mp3", "52149449592b.mp3", "53952c6c1e91.mp3", "53b7dab6b022.mp3", "53d346e6fe72.mp3", "54f7b01b04b1.mp3", "572c00e18470.mp3", "575ad36da57f.mp3", "579282ab9bc7.mp3", "57cb773ae7a8.mp3", "57fa71f06667.mp3", "582f676f9478.mp3", "58bc67eb22c3.mp3", "58dd1eff71dc.mp3", "59b7823a02e5.mp3", "5b84c8b95fe1.mp3", "5bb4cc2c63b2.mp3", "5c60e4c4a1f9.mp3", "5cab5659510b.mp3", "5d23beb7f573.mp3", "5dba2bcc93ed.mp3", "6179b6195054.mp3", "61cd4dcb9c7a.mp3", "62608e08adc2.mp3", "63a6c0a607d3.mp3", "64e5efe969e0.mp3", "65fc91051cdc.mp3", "67362dfbd0df.mp3", "67c71782e02a.mp3", "692481388c37.mp3", "6935ba9186f4.mp3", "69f125dfb1fe.mp3", "69fe010ffb60.mp3", "6be47aad855c.mp3", "6c1562051db6.mp3", "6d33298f85e5.mp3", "6e7f0fc6c372.mp3", "6ee94ca0aebc.mp3", "6f4760940888.mp3", "6fe1eaa14fe6.mp3", "7052d90eee40.mp3", "70c907625819.mp3", "70dae963ec72.mp3", "70fe6f6aff32.mp3", "71b37237bf2f.mp3", "71b3e713c389.mp3", "71de76049004.mp3", "72650757241d.mp3", "7327a1e2d4c5.mp3", "73415497e8b3.mp3", "747b158ed1ec.mp3", "74d3077c3d99.mp3", "7810454c2d8b.mp3", "786dbf58ea91.mp3", "797565fdf47f.mp3", "797df040de7f.mp3", "7b963e485a0c.mp3", "7bd7680893ab.mp3", "7d8b1c3c5d8c.mp3", "7f6395d2dbb1.mp3", "7f891ef12a35.mp3", "7ff983fb58f7.mp3", "8103a6631205.mp3", "816e23d10ff5.mp3", "819c4b73cf8b.mp3", "83e30f61fbdb.mp3", "8526d3a67468.mp3", "85e06f3d1ba3.mp3", "8658a918f4c3.mp3", "897a77935142.mp3", "8bbad2674554.mp3", "8bbc8492dd9a.mp3", "8db63dda4b35.mp3", "8df0b24c55b2.mp3", "906268e393d8.mp3", "90a8e99996aa.mp3", "90fedaa905d5.mp3", "915e375d95d7.mp3", "92074f5707e8.mp3", "92c37ebb22b2.mp3", "931205ab2370.mp3", "9344fc24ffcc.mp3", "93c8b8f85e3a.mp3", "956b856158e2.mp3", "98415a59e79b.mp3", "98541629b2fd.mp3", "9afa87089f6f.mp3", "9c0763361a96.mp3", "9c46408a3bc6.mp3", "9e33474a53fe.mp3", "9e6e14d35a6f.mp3", "a187f64b4907.mp3", "a24a20e90a93.mp3", "a2a24c9c96a9.mp3", "a2b5069501cb.mp3", "a542cb150108.mp3", "a6e57e953d1b.mp3", "a827a8d220e6.mp3", "a99ab5628efc.mp3", "a9d9839ccd6e.mp3", "aba8fd98c9ae.mp3", "adfb689897b2.mp3", "ae26b3d8e556.mp3", "ae291c110d68.mp3", "aea593b7655c.mp3", "af49132e63d8.mp3", "af615bc876fe.mp3", "b1caa385c37f.mp3", "b2345e3251c8.mp3", "b314439bc169.mp3", "b3ea09cf2f61.mp3", "b40f69dde2b9.mp3", "b50d7ee560f4.mp3", "b6f3b4b5b8b2.mp3", "b74efe11df62.mp3", "b7d1c96752ab.mp3", "b94ccd6a6bc8.mp3", "b9cb050ca49a.mp3", "ba367af875f8.mp3", "bb7dcf6e8a0c.mp3", "bb9395ba6737.mp3", "bc54434650f0.mp3", "bd985768acc7.mp3", "be258e4796b6.mp3", "beac3deb49b1.mp3", "bedd33fbb834.mp3", "bf694cc3b1ca.mp3", "c3e21dcead1b.mp3", "c5dd606c963d.mp3", "c77c4537eda1.mp3", "c79bdf421714.mp3", "c8e8df895c2c.mp3", "c8e978ccae91.mp3", "c996ce395d35.mp3", "caa72b9bd266.mp3", "cbf4719c36be.mp3", "cd028521bb4c.mp3", "cd988e878666.mp3", "cdac21b30db7.mp3", "cf1e8c14e545.mp3", "cf3ab9e2d9c9.mp3", "cfe0c066bd91.mp3", "d051e23dca66.mp3", "d0942ef7eb56.mp3", "d0dbdfd8edf8.mp3", "d3424392d620.mp3", "d4fe2da9ce98.mp3", "d50188d63226.mp3", "d84642aaa216.mp3", "d9f6e36eb6a2.mp3", "da2d57606604.mp3", "da8e25b56659.mp3", "dbaa5c20a6c1.mp3", "df25ce0aede5.mp3", "e0a91e6db6ff.mp3", "e20c3f1ef75a.mp3", "e31686777fe4.mp3", "e349d735a5fa.mp3", "e38da1afb251.mp3", "e5e46aabdeeb.mp3", "e5f301b0b065.mp3", "e7b73c9ced61.mp3", "e8375d7cd983.mp3", "e91730ab3843.mp3", "e93f77212468.mp3", "eb91d3d8ebee.mp3", "ee74299414f6.mp3", "eefec303079a.mp3", "ef876f008ae5.mp3", "f0423da2f9c6.mp3", "f07c8536082a.mp3", "f2b4898ef404.mp3", "f3f4e55b288c.mp3", "f3f8c824b62c.mp3", "f5cb8b854001.mp3", "f5d9924e3f9e.mp3", "f62b88569fce.mp3", "f735ca3defc1.mp3", "f74e0243d1c7.mp3", "f8dcad058c9c.mp3", "f9b1180f9d08.mp3", "fb86cf94fc5e.mp3", "fc93c13a0868.mp3", "fcfabdb510e1.mp3", "fd330c14f753.mp3", "fd517f86e627.mp3", "fd87f5969eca.mp3", "fe921e845add.mp3", "febbcd772166.mp3", "ff2508c79c66.mp3"];
 (function(){
   const ver=document.getElementById('swver'), off=document.getElementById('offl');
   function vtext(t,bad){ if(!ver)return; ver.textContent=t; ver.classList.toggle('warn',!!bad); }
@@ -751,7 +760,8 @@ const CACHEVER='english-v49';
   let running=false;
   async function precache(){
     if(running||!off)return; running=true;
-    const files=[...new Set(Object.values(AUD))].filter(f=>f&&f.slice(0,5)!=='data:');
+    /* ⭐ 2026-12-11 — 폰 회차(today.html)의 음성도 같이 받아 둔다. 단어집만 열어 둬도 비행기 모드에서 회차가 들린다 */
+    const files=[...new Set(Object.values(AUD).concat(TODAYAUD))].filter(f=>f&&f.slice(0,5)!=='data:');
     if(!files.length){ off.textContent='음성 없음'; return; }
     let c;
     try{ c=await caches.open('english-audio'); }   /* ⚠️ sw.js 의 AUDIO 와 같은 이름이어야 한다 */

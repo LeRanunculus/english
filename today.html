@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#f6f7f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="단어집">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+<title>English Today</title>
+<style>
+:root{color-scheme:light}
+.backlink{display:inline-block;font-size:14px;color:#2563eb;text-decoration:none;margin:0 0 6px;padding:4px 0}
+*{box-sizing:border-box}
+body{margin:0;padding:0;background:#f6f7f9;color:#1b1d21;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Segoe UI",Roboto,sans-serif;
+ -webkit-text-size-adjust:100%}
+#app{max-width:680px;margin:0 auto;padding:16px 14px 64px}
+h1{font-size:19px;margin:2px 0 2px}
+.sub{font-size:13.5px;color:#6b7280;margin-bottom:14px}
+.card{background:#fff;border:1px solid #e3e6ea;border-radius:14px;padding:16px;margin-bottom:12px}
+.step{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #e3e6ea;border-radius:14px;background:#fff;margin-bottom:10px;cursor:pointer}
+.step[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+.step .no{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:#eef2f7;color:#334155;
+ display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.step .ttl{flex:1;min-width:0}
+.step .ttl b{display:block;font-size:15px}
+.step .ttl span{font-size:12.5px;color:#6b7280}
+.step .st{font-size:12.5px;font-weight:700;white-space:nowrap}
+.st.wait{color:#94a3b8}.st.prog{color:#b45309}.st.done{color:#15803d}
+.remain{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:12px;padding:12px 14px;font-size:13px;margin-top:6px}
+.prevline{background:#f8fafc;border:1px solid #e2e8f0;color:#334155;border-radius:12px;padding:10px 13px;font-size:13.5px;margin-bottom:14px;line-height:1.65}
+.prevline b{color:#0f172a}
+.badge{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;background:#eef2f7;color:#475569;font-weight:700}
+.badge.new{background:#e0f2fe;color:#075985}
+.badge.rep{background:#fef3c7;color:#92400e}
+.cls{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;font-weight:700;margin-right:6px}
+.cls-단어{background:#E7F0FA;color:#1e40af}
+.cls-숙어{background:#FFF2CC;color:#92400e}
+.cls-슬랭{background:#FCE4EC;color:#9d174d}
+.cls-스몰토크{background:#E8F5E9;color:#166534}
+.cls-문법{background:#ede9fe;color:#5b21b6}
+.btn{appearance:none;border:1px solid #d5d9e0;background:#fff;color:#1b1d21;border-radius:10px;
+ padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.btn.pri{background:#1b1d21;border-color:#1b1d21;color:#fff}
+.btn.sm{padding:7px 11px;font-size:12.5px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+.bar{height:6px;background:#e9edf2;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:#2563eb;border-radius:99px;transition:width .18s}
+.eng{font-size:24px;font-weight:800;letter-spacing:-.2px;margin:6px 0 2px}
+.ipa{font-size:12.5px;color:#64748b;margin-bottom:8px}
+.mean{font-size:16px;font-weight:700;margin:10px 0 2px}
+.ex{background:#f8fafc;border:1px solid #e8edf3;border-radius:11px;padding:11px 12px;margin-top:10px}
+.ex .e{font-size:15px;font-weight:600}
+.ex .k{font-size:13px;color:#64748b;margin-top:4px}
+.convo{margin-top:10px;border-top:1px dashed #e3e6ea;padding-top:10px}
+.turn{font-size:13.5px;margin:5px 0}
+.turn .sp{display:inline-block;min-width:34px;font-weight:800;color:#475569;font-size:12px}
+.turn .k{color:#94a3b8;font-size:12px}
+.q{font-size:17px;font-weight:700;line-height:1.6;margin:10px 0 6px}
+.qk{font-size:15px;color:#334155;margin:4px 0 12px;line-height:1.65}
+input[type=text]{width:100%;padding:12px;font-size:16px;border:1px solid #cfd5dd;border-radius:11px;background:#fff}
+.mbx{display:flex;flex-direction:column;gap:8px}
+.badge.dom{background:#f0fdf4;color:#166534;border:1px solid #bbf7d0}
+.cd{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em;background:#f1f5f9;border-radius:5px;padding:0 4px;color:#0f172a}
+.mbrow{display:flex;align-items:center;gap:8px}
+.mbl{flex:0 0 auto;min-width:26px;font-weight:800;color:#334155;font-size:17px;text-align:center}
+.mbrow input[type=text]{flex:1 1 auto}
+.opt{display:block;width:100%;text-align:left;padding:12px;font-size:14.5px;border:1px solid #d5d9e0;
+ background:#fff;border-radius:11px;margin-bottom:8px;cursor:pointer}
+.opt.sel{border-color:#1b1d21;background:#f1f5f9}
+/* ⭐ 2026-09-03 — 선택지에 한국어 뜻 병기 (사용자 요청). 영어 선택지만 보고 고르던 것을 없앤다 */
+.opt .ok2{display:block;font-size:14px;color:#475569;margin-top:5px;line-height:1.6}
+.opt.sel .ok2{color:#475569}
+.res{border-radius:12px;padding:14px 15px;margin-top:12px;font-size:15.5px;line-height:1.75}
+.res.ok{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46}
+.res.close{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.res.bad{background:#fef2f2;border:1px solid #fecaca;color:#991b1b}
+/* ⭐⭐ 해설 상자 (2026-09-05 · 사용자 지적) — 그전에는 note 를 .muted(12px · #94a3b8 연한 회색)로
+   찍어서 **회차마다 가장 공들여 쓴 설명이 화면에서 가장 안 읽히는 글씨**였다.
+   여기로 옮기고 15px · 줄간격 1.75 · 진한 글자색으로 올린다. `**굵게**` 는 md() 가 <b> 로 바꾼다. */
+.note{margin-top:12px;background:#fbfcfe;border:1px solid #e4e9f0;border-left:4px solid #94a3b8;
+ border-radius:11px;padding:13px 15px;font-size:15px;line-height:1.8;color:#334155}
+.note b{font-weight:800;color:#0f172a}
+.note .nt{display:block;font-size:12px;font-weight:800;color:#64748b;letter-spacing:.4px;margin-bottom:7px}
+/* ⭐ 2026-09-19 — 해설이 한 덩어리라 안 읽히던 것(사용자 지적). ⭐·⚠️·🔎·💡 앞에서 문단이 끊긴다.
+   문단 사이를 띄우고, 첫 문단 위·마지막 문단 아래 여백은 상자가 이미 갖고 있으므로 없앤다. */
+.note p{margin:0 0 10px}
+.note p:last-child{margin-bottom:0}
+/* 하이픈은 채점에 영향이 없다는 안내 — 감점으로 오해하지 않도록 눈에 띄되 조용한 톤으로 */
+.hyp{margin-top:9px;background:#f6fbf7;border:1px solid #d8ebdf;border-radius:10px;
+ padding:9px 12px;font-size:13.5px;line-height:1.65;color:#3f6b52}
+.hyp b{font-weight:800;color:#26543c}
+.res b{font-weight:800}
+.muted{font-size:12px;color:#94a3b8}
+/* 결과 화면의 「정답 표현 뜻」 — 2026-08-26 추가. 정답만 알려주고 뜻은 안 알려주던 것 보완 */
+.gloss{background:#f5f7ff;border:1px solid #dfe5fb;border-radius:11px;padding:10px 12px;margin-top:10px}
+.gloss .w{font-size:17px;font-weight:800;color:#1e293b}
+.gloss .p{font-size:13.5px;color:#64748b;margin-left:6px;font-weight:500}
+.gloss .m{font-size:15px;color:#334155;margin-top:6px;line-height:1.7}
+textarea{width:100%;min-height:230px;padding:12px;font-size:12.5px;line-height:1.55;
+ border:1px solid #cfd5dd;border-radius:11px;background:#fff;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.silent{background:#fef9c3;border:1px solid #fde68a;color:#854d0e;border-radius:10px;padding:9px 11px;font-size:12px;margin-top:9px}
+.done h2{font-size:22px;margin:4px 0 10px}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.stat div{flex:1;min-width:96px;background:#fff;border:1px solid #e3e6ea;border-radius:12px;padding:11px}
+.stat b{display:block;font-size:20px}
+.stat span{font-size:11.5px;color:#6b7280}
+.nav{display:flex;gap:8px;margin-top:14px}
+.nav .btn{flex:1}
+.btn.tiny{padding:2px 7px;font-size:11px;border-radius:7px;vertical-align:middle}
+.hintbox{margin-top:11px;background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;
+ border-radius:11px;padding:13px 14px;font-size:20px;font-weight:700;letter-spacing:1px;
+ font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:break-word}
+.hintsub{font-size:13px;font-weight:600;color:#3b6fb5;letter-spacing:0;margin-top:6px;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+.chk{margin-top:11px;background:#f8fafc;border:1px solid #e4e9f0;border-radius:11px;padding:10px 11px}
+.chkttl{font-size:13px;font-weight:800;color:#475569;margin-bottom:7px}
+.chkttl span{font-weight:600;color:#94a3b8}
+.chkrow{display:flex;gap:9px;align-items:flex-start;font-size:14px;color:#334155;
+ padding:6px 0;cursor:pointer;line-height:1.6}
+.chkrow input{margin:3px 0 0;flex:0 0 auto;width:17px;height:17px}
+.chkrow.on{color:#15803d}
+.chkrow.on span{text-decoration:line-through;text-decoration-color:#86efac}
+hr.sep{border:0;border-top:1px solid #e8ebef;margin:14px 0}
+/* ⭐ 2026-10-12 — 단어 트랙 (탭 · 빠른 카드식 퀴즈). 단어가 없는 회차에서는 아무 데도 안 쓰인다. */
+.tabs{display:flex;gap:6px;background:#eef1f5;border-radius:12px;padding:4px;margin-bottom:12px}
+.tab{flex:1;appearance:none;border:0;background:transparent;border-radius:9px;padding:10px 8px;
+ font-size:15px;font-weight:700;color:#475569;cursor:pointer;font-family:inherit}
+.tab span{display:inline-block;margin-left:7px;font-size:12.5px;font-weight:600;color:#64748b}
+.tab.on{background:#fff;color:#1b1d21;box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.weng{font-size:30px;font-weight:800;letter-spacing:-.3px;margin:14px 0 8px}
+.wmean{font-size:20px;font-weight:700;line-height:1.5;margin:14px 0 10px}
+.wpos{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;
+ background:#E7F0FA;color:#1e40af;vertical-align:middle}
+.wblank{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:2px;font-weight:800;color:#1e40af}
+.wlen{font-size:14px;color:#475569;margin:10px 0}
+.wopt{font-size:16px;min-height:48px}
+.wopt .wkey{display:inline-block;width:22px;color:#94a3b8;font-weight:700}
+.opt.wok{border-color:#34d399;background:#ecfdf5}
+.opt.wbad{border-color:#f87171;background:#fef2f2}
+.opt:disabled{cursor:default;color:#1b1d21}
+</style>
+<style>textarea{font-size:16px}</style>
+</head>
+<body>
+<div id="app">불러오는 중…</div>
+<script>
+"use strict";
+var META = {"sess": 30, "date": "2026-12-03", "sub": "빠른 확인 10 · 새 표현 3 · 복습 26 · 새 단어(일상·비즈니스·여행)", "prev": "**지난 회차** 62점 · 빠른 확인 9/10 · 단어 54/62 · 문법 4/4<br>💡 단어 쓰기에서 긴 낱말 가운데 철자가 흔들렸어요(accommodation · itinerary)", "qc": [{"id": "K1", "expr": "glow up", "cls": "슬랭", "ans": "확 달라짐, 업그레이드", "opt": ["정신없이 바쁜", "데리러 가다; 사오다; 익히다", "확 달라짐, 업그레이드", "같은 이해를 공유하다"], "ex": "She had a serious glow up this year.", "exk": "걔 올해 진짜 확 달라졌어."}, {"id": "K2", "expr": "How've you been?", "cls": "스몰토크", "ans": "그동안 어떻게 지냈어?", "opt": ["오랜만이야!", "그동안 어떻게 지냈어?", "여긴 어쩐 일이야? / 무슨 일로 왔어?", "서운해하지 말자, 감정 없기다."], "ex": "Long time! How've you been?", "exk": "오랜만이야! 그동안 어떻게 지냈어?"}, {"id": "K3", "expr": "split", "cls": "단어", "ans": "나누다, 더치페이하다", "opt": ["나누다, 더치페이하다", "배고파 죽겠는", "지연된", "삐진, 꽁한"], "ex": "Let's just split the bill.", "exk": "그냥 각자 나눠 내자."}, {"id": "K4", "expr": "head to", "cls": "단어", "ans": "~로 향하다, 가다", "opt": ["시간이 되는; 이용 가능한", "감동받은, 마음이 뭉클한", "간단명료한; 솔직한", "~로 향하다, 가다"], "ex": "Just landed. Heading to the taxi stand.", "exk": "방금 착륙했어. 택시 승강장으로 가는 중이야."}, {"id": "K5", "expr": "tuff", "cls": "슬랭", "ans": "멋진, 간지나는", "opt": ["하는 대로 좀 놔둬 봐", "수상한, 뭔가 이상한", "멋진, 간지나는", "요금"], "ex": "Those sneakers are tuff.", "exk": "그 운동화 멋있다."}, {"id": "K6", "expr": "lock in", "cls": "슬랭", "ans": "딴 데 안 보고 몰두하다, 집중 모드로 들어가다", "opt": ["딴 데 안 보고 몰두하다, 집중 모드로 들어가다", "싸게 잘 산 것, 특가", "품절된, 다 팔린", "배고파 죽겠는"], "ex": "I need to lock in this week.", "exk": "이번 주는 집중 모드로 가야 해."}, {"id": "K7", "expr": "Do I need a prescription for this?", "cls": "스몰토크", "ans": "이거 처방전이 필요한가요?", "opt": ["김으로 예약했어요.", "이거 처방전이 필요한가요?", "일이야, 여행이야?", "오랜만이야!"], "ex": "Do I need a prescription for this?", "exk": "이거 처방전이 필요한가요?"}, {"id": "K8", "expr": "You're on mute.", "cls": "스몰토크", "ans": "음소거 되어 있어요.", "opt": ["얼마나 계세요?", "다듬기만 해 주세요.", "주말에 계획 있어?", "음소거 되어 있어요."], "ex": "You're on mute. We can't hear you.", "exk": "음소거 되어 있어요. 소리가 안 들려요."}, {"id": "K9", "expr": "cooked", "cls": "슬랭", "ans": "망했다, 끝장났다", "opt": ["마음이 상한, 서운한", "멋진, 간지나는", "망했다, 끝장났다", "정신없이 바쁜"], "ex": "I didn't study at all. I'm cooked.", "exk": "공부 하나도 안 했어. 나 망했어."}, {"id": "K10", "expr": "What are you in the mood for?", "cls": "스몰토크", "ans": "뭐 먹고 싶어? / 뭐 하고 싶어?", "opt": ["일이야, 여행이야?", "뭐 먹고 싶어? / 뭐 하고 싶어?", "김으로 예약했어요.", "가능하면 일정을 다시 잡고 싶어요."], "ex": "What are you in the mood for tonight?", "exk": "오늘 저녁 뭐 먹고 싶어?"}], "phone": true};
+var CARDS = [{"w": "It's on me.", "cls": "스몰토크", "mean": "내가 낼게, 내가 살게", "ipa": "/ɪts ɑːn miː/", "kr": "잇츠 온 미", "ex": "Put your card away — it's on me.", "exk": "카드 넣어 둬 — 내가 낼게.", "cv": [["친구", "Let me get the check this time.", "이번엔 내가 계산할게."], ["나", "Put your card away — it's on me.", "카드 넣어 둬 — 내가 낼게."], ["친구", "Okay, next one is on me then.", "알았어, 그럼 다음엔 내가 낼게."]], "chk": {"ans": "내가 낼게, 내가 살게", "opt": ["피팅룸이 어디예요?", "송금은 보통 얼마나 걸려요?", "내가 낼게, 내가 살게", "그냥 둘러보는 거예요, 감사합니다."]}}, {"w": "loop someone in", "cls": "숙어", "mean": "(논의·메일에) 끼워 주다, 공유해 주다", "ipa": "/luːp ˈsʌmwʌn ɪn/", "kr": "루프 썸원 인", "ex": "I'll loop you in on the email thread.", "exk": "그 메일 스레드에 너도 넣어 줄게.", "cv": [["동료", "I haven't heard anything about the new client.", "새 고객 건 아무것도 못 들었어요."], ["나", "Sorry! I'll loop you in on the email thread.", "미안해요! 그 메일 스레드에 넣어 줄게요."], ["동료", "Thanks, that would help a lot.", "고마워요, 그럼 많이 도움 돼요."]], "chk": {"ans": "끼워 주다, 공유해 주다", "opt": ["질릴 대로 질린, 지긋지긋한", "시간이 되는; 이용 가능한", "생각해내다", "끼워 주다, 공유해 주다"]}}, {"w": "Is breakfast included?", "cls": "스몰토크", "mean": "조식 포함인가요?", "ipa": "/ɪz ˈbrekfəst ɪnˈkluːdɪd/", "kr": "이즈 브렉퍼스트 인클루디드", "ex": "Is breakfast included in the price?", "exk": "가격에 조식 포함인가요?", "cv": [["나", "Is breakfast included in the price?", "가격에 조식 포함인가요?"], ["직원", "Yes, it's served from seven to ten.", "네, 7시부터 10시까지 드려요."], ["나", "Perfect, thank you.", "좋네요, 감사합니다."]], "chk": {"ans": "조식 포함인가요?", "opt": ["조식 포함인가요?", "요즘 뭐 하고 지냈어?", "일이야, 여행이야?", "누구 좀 올려보내서 봐주실 수 있을까요?"]}}];
+var QS = [{"id": "q1", "t": "mc", "cls": "스몰토크", "expr": "I'll pass.", "n": 0, "tl": "영→한", "q": "친구: \"We're going for drinks after work. You in?\" — 나: **\"Thanks, but I'll pass.\"** 무슨 뜻일까?", "opt": ["고맙지만 난 됐어", "고마워, 나중에 합류할게", "고마워, 내가 살게", "고마워, 나도 갈게"], "acc": ["고맙지만 난 됐어"], "note": "⭐ 세션 29 카드 표현. 💡 시험에 붙을 때의 pass 와 다르다 — 권유를 부드럽게 거절.", "minpair": false, "mean": "(권유를) 난 됐어, 이번엔 패스할게", "ipa": "/aɪl pæs/", "kr": "아일 패스", "src": "Thanks, but I'll pass. I'm pretty tired.", "srck": "고맙지만 난 됐어. 좀 피곤해서."}, {"id": "q2", "t": "fill", "cls": "숙어", "expr": "grab a bite", "n": 5, "tl": "한→영 빈칸", "q": "빈칸 채우기: Want to ______ before the movie?", "qk": "영화 보기 전에 <b>간단히 뭐 좀 먹을래</b>? (세 낱말)", "acc": ["grab a bite"], "alt": [["grab a quick bite", "quick 을 넣어도 자연스럽습니다."]], "trap": [["grab something", "맞는 말이지만 오늘은 **grab a bite** 자리입니다."], ["grab a bit", "⚠️ bite(한 입) — bit(조금)와 다릅니다.", "X"]], "hopt": ["grab a bit", "grab the bite", "grab bite"], "note": "⭐ 2단계 — 맞히시면 졸업. ⚠️ 세션 24 에 `grab something` 으로 우회하셨습니다. 💡 bite = 한 입.", "mean": "간단히 뭐 좀 먹다", "ipa": "/ˌɡræb ə ˈbaɪt/", "kr": "그랩 어 바이트", "src": "Want to grab a bite before the movie?", "srck": "영화 전에 뭐 좀 먹을래?"}, {"id": "q3", "t": "mc", "cls": "슬랭", "expr": "menty b", "n": 2, "tl": "영→한", "q": "**\"I'm having a menty b over this deadline.\"** 무슨 뜻일까?", "opt": ["마감 때문에 졸리다", "마감 때문에 멘붕이 왔다", "마감 때문에 신이 났다", "마감 때문에 배가 고프다"], "acc": ["마감 때문에 멘붕이 왔다"], "note": "⚠️ 세션 29 에 `mental b` 를 고르셨습니다. 💡 menty b = **mental breakdown** 을 귀엽게 줄인 말 — 철자는 m-e-n-t-y.", "minpair": false, "mean": "멘붕, 멘탈 붕괴 (mental breakdown)", "ipa": "/ˈmenti biː/", "kr": "멘티 비", "src": "I'm having a menty b over this deadline.", "srck": "이 마감 때문에 멘붕이야."}, {"id": "q4", "t": "gram", "cls": "문법", "expr": "문법 2 · look forward to 뒤의 형태", "n": 4, "tl": "문법", "q": "빈칸에 **한 낱말**을 넣으세요.<br><br>See you on Friday! Looking forward to ______ you.", "qk": "금요일에 봐! 너 <b>보는 거</b> 기대하고 있어. (한 낱말)", "chk": ["look forward **to** 의 to 뒤에 오는 형태가 무엇인가"], "acc": ["seeing"], "alt": [["meeting", "형태가 같아 정답입니다(-ing)."]], "trap": [["see", "⚠️ look forward **to** 의 to 는 전치사 → **-ing**.", "X"]], "hopt": ["see", "saw", "to see"], "note": "⭐ 세션 28·29 연속 정답 — 맞히시면 🟢. 💡 look forward to **-ing**."}, {"id": "q5", "t": "dict", "cls": "단어", "expr": "wander", "n": 4, "tl": "🎧 받아쓰기", "q": "", "hint": "우리 그냥 몇 시간 동안 구시가지를 거닐었어.", "acc": ["We just wandered around the old town for hours."], "alt": [], "trap": [["We just wondered around the old town for hours.", "⚠️ **wander**(거닐다) — wonder 는 「궁금해하다」."], ["We wandered around the old town for hours.", "⚠️ 들린 소리에 **just** 가 있습니다."]], "hopt": ["We just wondered around the old town for hours.", "We just wandered around the old town for hour.", "We just wander around the old town for hours."], "note": "⭐ 2단계 — 맞히시면 졸업. 💡 w**a**nder(아) · w**o**nder(어).", "mean": "정처 없이 거닐다", "ipa": "/ˈwɑːndər/", "kr": "완더"}, {"id": "q6", "t": "fill", "cls": "스몰토크", "expr": "How much is the fare?", "n": 2, "tl": "한→영 빈칸", "q": "두 빈칸을 채우세요 — **칸마다 한 낱말**입니다.<br><br>① (버스에서) How much is the ______?<br>② (은행에서) Is there a ______ for this transfer?", "qk": "①「<b>요금</b>이 얼마예요?」(교통) ②「이 송금에 <b>수수료</b> 있어요?」", "blanks": ["①", "②"], "acc": ["fare / fee"], "alt": [], "trap": [["fee / fare", "⚠️⚠️ **둘이 바뀌었습니다** — 교통 요금 = **fare** · 수수료·입장료 = **fee**.", "X"]], "hopt": ["fee / fare", "fair / fee", "fare / fare"], "note": "⚠️ 세션 29 에 버스 요금 자리에 `fee` 를 쓰셨습니다. 💡 fare(버스·택시·비행기 요금) · fee(수수료·회비·입장료) · fair(공정한).", "mean": "요금이 얼마예요?", "ipa": "/haʊ mʌtʃ ɪz ðə fer/", "kr": "하우 머치 이즈 더 페어", "src": "How much is the fare?", "srck": "요금이 얼마예요?"}, {"id": "q7", "t": "convo", "cls": "숙어", "expr": "touch base", "n": 6, "tl": "회화 빈칸", "q": "동료와 회의를 마치며. 빈칸을 채우세요.<br><br>나: Let's ______ next week and see where we are.<br>동료: Sounds good.", "qk": "다음 주에 <b>잠깐 연락해서</b> 진행 상황 보자. (두 낱말)", "acc": ["touch base"], "alt": [], "trap": [["touch the base", "⚠️ 관사 없이 **touch base**."], ["catch up", "맞는 영어지만 「업무 상황 공유」는 **touch base** 입니다."]], "hopt": ["touch the base", "touch bases", "touch basis"], "note": "⭐ 졸업 재시험. 💡 업무 메일에서 `Just touching base on ~`(~ 건으로 연락드려요).", "mean": "간단히 연락해 상황 공유하다", "ipa": "/ˌtʌtʃ ˈbeɪs/", "kr": "터치 베이스", "src": "Let's touch base next week and see where we are.", "srck": "다음 주에 간단히 연락해서 진행 상황 보자."}, {"id": "q8", "t": "mc", "cls": "숙어", "expr": "get the hang of", "n": 2, "tl": "영→한", "q": "**\"Don't worry, you'll get the hang of it.\"** 무슨 뜻일까?", "opt": ["걱정 마, 포기하지 마", "걱정 마, 잠깐만 기다려", "걱정 마, 곧 끝날 거야", "걱정 마, 하다 보면 요령이 생길 거야"], "acc": ["걱정 마, 하다 보면 요령이 생길 거야"], "note": "⚠️ 세션 28·29 에 `hang on` 쪽을 고르셨습니다. 💡 **hang on** = 잠깐 기다려 · **get the hang of it** = 요령이 생기다 — 다른 표현.", "minpair": false, "mean": "(하다 보니) 요령이 생기다, 감을 잡다", "ipa": "/ɡet ðə hæŋ əv/", "kr": "겟 더 행 오브", "src": "Don't worry, you'll get the hang of it.", "srck": "걱정 마, 하다 보면 요령이 생길 거야."}, {"id": "q9", "t": "fill", "cls": "슬랭", "expr": "brainrot", "n": 3, "tl": "한→영 빈칸", "q": "빈칸 채우기: I watched shorts for three hours. Total ______.", "qk": "숏폼을 세 시간 봤어. 완전 <b>뇌 썩는 중</b>. (한 낱말 · 슬랭)", "acc": ["brainrot"], "alt": [["brain rot", "띄어 써도 정답입니다."]], "trap": [["brainlot", "⚠️ r 입니다: brain-**r**ot(세션 25 와 같은 자리)."]], "hopt": ["brainlot", "brainwash", "brain dead"], "note": "⭐ 2단계 — 맞히시면 졸업. 💡 rot = 썩다.", "mean": "(뇌가 썩을 만큼) 시시한 콘텐츠를 계속 보는 것", "ipa": "/ˈbreɪnrɒt/", "kr": "브레인롯", "src": "I watched shorts for three hours. Total brainrot.", "srck": "세 시간 동안 쇼츠만 봤어. 완전 뇌가 썩는 기분이야."}, {"id": "q10", "t": "match", "cls": "숙어", "expr": "on track", "n": 0, "tl": "상황 매칭", "q": "상황: **매니저에게 「금요일까지 끝낼 수 있게 순조롭게 가고 있어요」라고 말하고 싶다.**", "opt": ["We're on track to finish by Friday.", "We're on tracking to finish by Friday.", "We're on the track to finish by Friday.", "We're in track to finish by Friday."], "acc": ["We're on track to finish by Friday."], "note": "⭐ 세션 29 카드 표현. 💡 반대는 `off track`(궤도를 벗어난).", "minpair": true, "mean": "(일이) 순조롭게 진행 중인, 예정대로인", "ipa": "/ɑːn træk/", "kr": "온 트랙", "src": "We're on track to finish by Friday.", "srck": "금요일까지 끝낼 수 있게 순조롭게 가고 있어요."}, {"id": "q11", "t": "fill", "cls": "단어", "expr": "show around", "n": 4, "tl": "한→영 빈칸", "q": "빈칸 채우기: When you visit Seoul, I'll ______ the city.", "qk": "서울 오면 내가 시내 <b>구경시켜 줄게</b>. (세 낱말 · 「너를」이 들어갑니다)", "acc": ["show you around"], "alt": [], "trap": [["show around you", "⚠️ 대명사는 사이에: show **you** around(패턴 25).", "X"], ["guide you around", "맞는 영어지만 오늘은 **show ~ around** 자리입니다."]], "hopt": ["show around you", "show you about", "see you around"], "note": "⭐ 2단계 — 맞히시면 졸업. 💡 show **사람** around + 장소.", "mean": "구경시켜주다, 안내하다", "ipa": "/ˌʃoʊ əˈraʊnd/", "kr": "쇼 어라운드", "src": "I'll show you around the neighborhood.", "srck": "내가 동네 구경시켜줄게."}, {"id": "q12", "t": "gram", "cls": "문법", "expr": "문법 9 · 목적(so that)과 이유(because)", "n": 4, "tl": "문법", "q": "두 빈칸을 채우세요.<br><br>① I left early ______ I could catch the first train.<br>② I was late ______ the train was delayed.", "qk": "①「첫차를 <b>타려고</b> 일찍 나왔어」(두 낱말) ②「기차가 지연돼서 <b>늦었어</b>」(한 낱말)", "chk": ["① 은 목적(~하려고)인가 이유(~ 때문에)인가", "② 는?"], "blanks": ["①", "②"], "acc": ["so that / because"], "alt": [["so / because", "① 은 `so` 하나로도 같은 뜻입니다(구어)."]], "trap": [["because / so that", "⚠️⚠️ **둘이 바뀌었습니다** — 목적(~하려고) = so that · 이유(~ 때문에) = because.", "X"]], "hopt": ["because / so that", "so that / because of", "for / because"], "note": "⭐ 세션 28·29 연속 정답 — 맞히시면 🟢. 💡 목적 so that · 이유 because(+문장) · because of(+명사)."}, {"id": "q13", "t": "dict", "cls": "스몰토크", "expr": "Don't take it personally.", "n": 5, "tl": "🎧 받아쓰기", "q": "", "hint": "기분 나쁘게 받아들이지 마 — 그 사람 원래 누구한테나 그래.", "acc": ["Don't take it personally — he's like that with everyone."], "alt": [], "trap": [["Don't take it personal — he's like that with everyone.", "⚠️ **personally**(-ly)."]], "hopt": ["Don't take it personal — he's like that with everyone.", "Don't take it personally — he's like this with everyone.", "Don't take it personally — he likes that with everyone."], "note": "⭐ 졸업 재시험. 💡 take it personally = 개인적인 공격으로 받아들이다.", "mean": "기분 나쁘게 받아들이지 마.", "ipa": "/dəʊnt teɪk ɪt ˈpɜːsənəli/", "kr": "돈트 테이크 잇 퍼스널리"}, {"id": "q14", "t": "fill", "cls": "단어", "expr": "get around", "n": 3, "tl": "한→영 빈칸", "q": "빈칸 채우기: Is it easy to ______ by bus here?", "qk": "여기는 버스로 <b>돌아다니기</b> 쉬워요? (두 낱말)", "acc": ["get around"], "alt": [], "trap": [["go around", "⚠️ go around 는 「빙 돌아가다」.", "X"], ["travel", "맞는 영어지만 오늘은 **get around** 자리입니다."]], "hopt": ["go around", "get along", "get round about"], "note": "⭐ 2단계 — 맞히시면 졸업. 💡 get around = (교통편으로) 이곳저곳 다니다.", "mean": "(교통편으로) 돌아다니다", "ipa": "/ˌɡet əˈraʊnd/", "kr": "겟 어라운드", "src": "It's easy to get around by subway here.", "srck": "여기선 지하철로 돌아다니기 쉬워."}, {"id": "q15", "t": "match", "cls": "스몰토크", "expr": "Could you take a picture of us?", "n": 0, "tl": "상황 매칭", "q": "상황: **관광지에서 지나가는 사람에게 「저희 사진 좀 찍어 주실 수 있어요?」라고 부탁하고 싶다.**", "opt": ["Could you take us a picture?", "Could you take a picture to us?", "Could you take a picture of us?", "Could you make a picture of us?"], "acc": ["Could you take a picture of us?"], "note": "⭐ 세션 29 카드 표현. 💡 사진은 **take** · ~를 찍다는 **of**.", "minpair": true, "mean": "저희 사진 좀 찍어 주실 수 있어요?", "ipa": "/kʊd juː teɪk ə ˈpɪktʃər əv ʌs/", "kr": "쿠쥬 테이크 어 픽처 오브 어스", "src": "Excuse me, could you take a picture of us?", "srck": "실례지만, 저희 사진 좀 찍어 주실 수 있어요?"}, {"id": "q16", "t": "gram", "cls": "문법", "expr": "문법 11 · 역 이름의 첫 글자", "n": 4, "tl": "문법", "q": "빈칸을 채우세요.<br><br>Let's meet at ______ at seven.", "qk": "7시에 <b>강남역</b>에서 만나자. (두 낱말)", "chk": ["역 이름은 어디까지가 이름인가", "낱말마다 첫 글자를 어떻게 썼는가"], "cs": true, "acc": ["Gangnam Station"], "alt": [], "trap": [["Gangnam station", "⚠️ 역 이름은 뒷 낱말까지: Gangnam **S**tation."], ["gangnam station", "⚠️ 낱말마다 첫 글자를 대문자로."]], "hopt": ["Gangnam station", "gangnam Station", "GangnamStation"], "note": "⭐ 세션 28·29 정답 — 맞히시면 🟢. ⚠️ 세션 29 `Yeonsei Uni` — 철자는 Yonsei, 줄이지 말고 University."}, {"id": "q17", "t": "convo", "cls": "슬랭", "expr": "flex", "n": 4, "tl": "회화 빈칸", "q": "친구와. 빈칸을 채우세요.<br><br>A: Why does he post his new car every single day?<br>B: He just likes to ______.", "qk": "그냥 <b>자랑하는 걸</b> 좋아해. (한 낱말 · 슬랭)", "acc": ["flex"], "alt": [], "trap": [["show off", "맞는 영어이고 뜻도 같습니다. 다만 오늘은 **슬랭** 자리입니다."], ["flexing", "`likes to` 뒤라 원형 **flex**."]], "hopt": ["flexing", "flux", "flick"], "note": "⭐ 2단계 — 맞히시면 졸업. ⚠️ 세션 26 에 `flex`(is always 뒤) — 오늘은 to 뒤라 원형.", "mean": "과시하다, 자랑하다", "ipa": "/fleks/", "kr": "플렉스", "src": "He's always flexing his new gear.", "srck": "걔는 맨날 새 장비 자랑해."}, {"id": "q18", "t": "fill", "cls": "단어", "expr": "drop off", "n": 9, "tl": "한→영 빈칸", "q": "빈칸 채우기: Can you ______ at the airport tomorrow morning?", "qk": "내일 아침에 공항에 <b>나 좀 내려 줄래</b>? (세 낱말)", "acc": ["drop me off"], "alt": [], "trap": [["drop off me", "⚠️ 대명사는 사이에: drop **me** off.", "X"], ["take me", "맞는 영어지만 오늘은 **drop ~ off** 자리입니다."]], "hopt": ["drop off me", "drop me of", "drop me out"], "note": "⭐ 졸업 재시험. 💡 drop off(내려 주다) ↔ pick up(태우러 가다).", "mean": "내려주다, 맡기다", "ipa": "/ˌdrɑːp ˈɔːf/", "kr": "드랍 오프", "src": "Do you want me to drop you off at the airport?", "srck": "공항까지 데려다줄까?"}, {"id": "q19", "t": "fill", "cls": "슬랭", "expr": "fire", "n": 2, "tl": "한→영 빈칸", "q": "빈칸 채우기: That playlist is ______.", "qk": "그 플레이리스트 <b>대박</b>이야. (한 낱말 · 슬랭)", "acc": ["fire"], "alt": [], "trap": [["lit", "맞는 슬랭이고 뜻도 비슷합니다. 다만 오늘은 **fire** 자리입니다."], ["on fire", "⚠️ on fire 는 「사람이 물올랐다」 · 물건이 대박이면 **fire**."]], "hopt": ["on fire", "fired", "fiery"], "note": "🔎 9/11 부터 밀림. 💡 That song is **fire**(대박) · I'm **on fire** today(내가 물올랐다).", "mean": "대박인, 엄청 좋은", "ipa": "/ˈfaɪər/", "kr": "파이어", "src": "That playlist is fire.", "srck": "그 플레이리스트 대박이야."}, {"id": "q20", "t": "convo", "cls": "단어", "expr": "boarding pass", "n": 3, "tl": "회화 빈칸", "q": "공항 탑승구에서. 빈칸을 채우세요.<br><br>직원: Can I see your passport and ______, please?<br>나: Here you go.", "qk": "여권이랑 <b>탑승권</b> 보여 주시겠어요? (두 낱말)", "acc": ["boarding pass"], "alt": [["boarding card", "영국식 표현으로 정답입니다."]], "trap": [["boarding ticket", "⚠️ 탑승권은 **boarding pass**.", "X"], ["ticket", "뜻은 통하지만 공항에서는 **boarding pass**."]], "hopt": ["boarding ticket", "board pass", "bording pass"], "note": "⭐ 2단계 — 맞히시면 졸업.", "mean": "탑승권", "ipa": "/ˈbɔːrdɪŋ pæs/", "kr": "보딩 패스", "src": "Can I see your boarding pass and passport?", "srck": "탑승권과 여권 보여주시겠어요?"}, {"id": "q21", "t": "fill", "cls": "숙어", "expr": "let someone down", "n": 7, "tl": "한→영 빈칸", "q": "빈칸 채우기: I promised I'd help. I don't want to ______ again.", "qk": "도와준다고 약속했잖아. 또 <b>너를 실망시키고</b> 싶지 않아. (세 낱말)", "acc": ["let you down"], "alt": [], "trap": [["let down you", "⚠️ 대명사는 사이에: let **you** down.", "X"], ["disappoint you", "맞는 영어이고 뜻도 같습니다. 다만 오늘은 **let ~ down** 자리입니다."]], "hopt": ["let down you", "let you off", "let you go"], "note": "⭐ 졸업 재시험. 💡 let 사람 down = 실망시키다.", "mean": "실망시키다, 기대를 저버리다", "ipa": "/let ˈsʌmwʌn daʊn/", "kr": "렛 썸원 다운", "src": "I don't want to let you down again.", "srck": "또 실망시키고 싶지 않아."}, {"id": "q22", "t": "gram", "cls": "문법", "expr": "문법 12 · 긴 낱말 철자", "n": 4, "tl": "문법", "q": "빈칸을 채우세요 — **앞부분 `accom` 을 드렸습니다. 낱말 전체를 쓰세요.**<br><br>The price includes flights and accom______.", "qk": "가격에 항공권과 <b>숙소</b>가 포함돼 있어요. (낱말 전체)", "chk": ["m 이 몇 개인가", "가운데 모음이 무엇인가"], "acc": ["accommodation"], "alt": [["modation", "뒷부분만 쓰셔도 정답입니다."]], "trap": [["accomodation", "⚠️ **m 두 개**: acco**mm**odation."], ["accomedation", "⚠️ acco-mm-**o**-dation(가운데 o)."]], "hopt": ["accomodation", "accomedation", "acommodation"], "note": "⚠️ 단어 퀴즈에서 `accomedation`. 💡 a-cc-o-mm-o-dation — c 둘 · m 둘."}, {"id": "q23", "t": "fill", "cls": "단어", "expr": "streamline", "n": 3, "tl": "한→영 빈칸", "q": "빈칸 채우기: I'm trying to ______ my workflow so I don't waste time.", "qk": "시간 낭비 안 하려고 작업 과정을 <b>간소화하려는</b> 중이야. (한 낱말)", "acc": ["streamline"], "alt": [], "trap": [["simplify", "맞는 영어이고 뜻도 가깝습니다. 다만 오늘은 **streamline** 자리입니다."]], "hopt": ["streamlined", "mainstream", "stream"], "note": "🔎 9/14 부터 밀림. 💡 stream(흐름) + line → 군더더기 없이 매끄럽게.", "mean": "간소화하다, 효율화하다", "ipa": "/ˈstriːmlaɪn/", "kr": "스트림라인", "src": "I'm trying to streamline my workflow so I don't waste time.", "srck": "시간 낭비 안 하려고 작업 흐름을 간소화하는 중이야."}, {"id": "q24", "t": "dict", "cls": "스몰토크", "expr": "Could we push the deadline back?", "n": 2, "tl": "🎧 받아쓰기", "q": "", "hint": "마감을 좀 미룰 수 있을까요?", "acc": ["Could we push the deadline back?"], "alt": [], "trap": [["Could we push back the deadline?", "맞는 영어지만 들린 순서는 **push the deadline back** 입니다."]], "hopt": ["Could we push back the deadline?", "Could we push the deadline black?", "Could we pull the deadline back?"], "note": "🔎 9/11 부터 밀림. 💡 push back = 뒤로 미루다(명사는 사이·뒤 둘 다).", "mean": "마감을 좀 미룰 수 있을까요?", "ipa": "/kʊd wi pʊʃ ðə ˈdedlaɪn bæk/", "kr": "쿠드 위 푸시 더 데드라인 백"}, {"id": "q25", "t": "fill", "cls": "단어", "expr": "deposit", "n": 9, "tl": "한→영 빈칸", "q": "빈칸 채우기: They asked for a fifty-dollar ______ at check-in.", "qk": "체크인할 때 50달러 <b>보증금</b>을 달라고 했어. (한 낱말)", "acc": ["deposit"], "alt": [], "trap": [["deposite", "⚠️ 끝에 e 없이 **deposit**."]], "hopt": ["deposite", "depot", "dispose"], "note": "⭐ 졸업 재시험. 💡 deposit = 보증금 · 예금(하다).", "mean": "보증금; 예치금", "ipa": "/dɪˈpɑːzɪt/", "kr": "디파짓", "src": "They asked for a fifty-dollar deposit at check-in.", "srck": "체크인할 때 50달러 보증금을 요구했어."}, {"id": "q26", "t": "convo", "cls": "스몰토크", "expr": "I'm afraid I can't take this on.", "n": 7, "tl": "회화 빈칸", "q": "매니저가 일을 더 맡기려 한다. 빈칸을 채우세요.<br><br>매니저: Can you lead the new project too?<br>나: ______ — I'm already swamped.", "qk": "<b>죄송하지만 이건 맡기 어려울 것 같아요</b> — 이미 정신없이 바빠서요. (일곱 낱말)", "acc": ["I'm afraid I can't take this on"], "alt": [["I'm afraid I can't take it on", "it 으로 받아도 정답입니다."]], "trap": [["I can't take this on", "뜻은 통하지만 앞의 **I'm afraid**(죄송하지만)가 빠지면 딱딱하게 들립니다."]], "hopt": ["I afraid I can't take this on", "I'm afraid I can't take on this", "I'm afraid I can't take this in"], "note": "⭐ 졸업 재시험. 💡 I'm afraid ~ = 죄송하지만 ~ · take on = (일을) 맡다.", "mean": "죄송하지만 이건 맡기 어려울 것 같아요.", "ipa": "/aɪm əˈfreɪd aɪ kænt teɪk ðɪs ɑːn/", "kr": "아임 어프레이드 아이 캔트 테익 디스 온", "src": "I'm afraid I can't take this on.", "srck": "죄송하지만 이건 맡기 어려울 것 같아요."}];
+var AUDIO = {"All the kitchen appliances are new.": "bb9395ba6737.mp3", "Are utilities included in the rent?": "157254a0d2d2.mp3", "Breakfast is complimentary.": "5b84c8b95fe1.mp3", "Can I borrow your charger?": "7bd7680893ab.mp3", "Can I get an aisle seat?": "c8e978ccae91.mp3", "Can I see your boarding pass and passport?": "4e6f3396473f.mp3", "Can I take the leftovers home?": "3e4cd6b984bc.mp3", "Can we extend the deadline by two days?": "90fedaa905d5.mp3", "Can you help me carry the groceries?": "ef876f008ae5.mp3", "Can you send me the itinerary for the trip?": "0ecc039e3378.mp3", "Can you take out the garbage?": "32afa22b90b5.mp3", "Could we get the bill?": "85e06f3d1ba3.mp3", "Could we push the deadline back?": "32d9a4ca285a.mp3", "Could you take a picture of us?": "021933ede9f8.mp3", "Do I need a prescription for this?": "1c1f8f140f3c.mp3", "Do you have any painkillers?": "72650757241d.mp3", "Do you need utensils with that?": "93c8b8f85e3a.mp3", "Do you want me to drop you off at the airport?": "e93f77212468.mp3", "Don't take it personally — he's like that with everyone.": "3e7f31bc08ac.mp3", "Don't take it personally.": "6179b6195054.mp3", "Don't worry, you'll get the hang of it.": "475c53b092fe.mp3", "Excuse me, could you take a picture of us?": "132b60164401.mp3", "He resigned last month.": "5c60e4c4a1f9.mp3", "He's always flexing his new gear.": "191a10b08ccf.mp3", "He's still dealing with a knee injury.": "0cc67fdd4f61.mp3", "How much is the fare?": "3a4f5217175c.mp3", "How've you been?": "71de76049004.mp3", "I always oversleep on Mondays.": "819c4b73cf8b.mp3", "I attached the file to the email.": "e7b73c9ced61.mp3", "I bought a few souvenirs for my family.": "d50188d63226.mp3", "I called maintenance about the broken door.": "0ca966519c1f.mp3", "I didn't study at all. I'm cooked.": "61cd4dcb9c7a.mp3", "I don't have much of an appetite today.": "3f07b5d65d84.mp3", "I don't want to let you down again.": "2926037ddc53.mp3", "I feel a little dizzy.": "956b856158e2.mp3", "I got a bad sunburn at the beach.": "92c37ebb22b2.mp3", "I got a rash from the new soap.": "2e9810b0976d.mp3", "I have a bad cough.": "3029348b3081.mp3", "I have a call with a new client.": "47bc7f5a442f.mp3", "I have a craving for fried chicken.": "9344fc24ffcc.mp3", "I have a dentist appointment at three.": "7f6395d2dbb1.mp3", "I haven't heard anything about the new client.": "b2345e3251c8.mp3", "I love it when the skin is crispy.": "260735a3f081.mp3", "I need to do laundry tonight.": "582f676f9478.mp3", "I need to lock in this week.": "2c7b869bdef1.mp3", "I need to vacuum the living room.": "445735f11bc7.mp3", "I really appreciate your help.": "bf694cc3b1ca.mp3", "I spilled coffee on my shirt.": "50903aa7357b.mp3", "I think I have a fever.": "fe921e845add.mp3", "I think I left my wallet at home.": "27601a617558.mp3", "I took a quick nap after lunch.": "f735ca3defc1.mp3", "I usually do my chores on Sunday.": "aea593b7655c.mp3", "I want to live abroad for a year.": "f9b1180f9d08.mp3", "I watched shorts for three hours. Total brainrot.": "a542cb150108.mp3", "I will send the proposal by Friday.": "70c907625819.mp3", "I'll loop you in on the email thread.": "4730103e40ae.mp3", "I'll pass.": "53952c6c1e91.mp3", "I'll revise it and send it back.": "5d23beb7f573.mp3", "I'll show you around the neighborhood.": "b9cb050ca49a.mp3", "I'm afraid I can't take this on.": "f62b88569fce.mp3", "I'm allergic to peanuts.": "07a1ecc93ef3.mp3", "I'm going in for a checkup next week.": "8103a6631205.mp3", "I'm having a menty b over this deadline.": "eb91d3d8ebee.mp3", "I'm still on probation for three months.": "579282ab9bc7.mp3", "I'm totally exhausted after that hike.": "cf3ab9e2d9c9.mp3", "I'm trying to streamline my workflow so I don't waste time.": "f74e0243d1c7.mp3", "Is breakfast included in the price?": "c5dd606c963d.mp3", "Is breakfast included?": "d051e23dca66.mp3", "Is this dish very spicy?": "25d538b29cdc.mp3", "It is your turn to do the dishes.": "7810454c2d8b.mp3", "It took me a week to recover.": "6fe1eaa14fe6.mp3", "It's easy to get around by subway here.": "8bbc8492dd9a.mp3", "It's on me.": "2e1826800a68.mp3", "It's small but cozy.": "c3e21dcead1b.mp3", "Just landed. Heading to the taxi stand.": "8bbad2674554.mp3", "Let me get the check this time.": "118ac3f36384.mp3", "Let's just split the bill.": "338a067292d9.mp3", "Let's share an appetizer first.": "6be47aad855c.mp3", "Let's touch base next week and see where we are.": "8df0b24c55b2.mp3", "Long time! How've you been?": "31d4d7b38322.mp3", "My ankle is a bit swollen.": "df25ce0aede5.mp3", "My colleague covered for me today.": "71b3e713c389.mp3", "My landlord finally fixed the heater.": "e91730ab3843.mp3", "My lease ends in March.": "c996ce395d35.mp3", "My legs are sore from the hike.": "692481388c37.mp3", "My neighbor plays the drums at night.": "58dd1eff71dc.mp3", "My presentation is on Monday morning.": "57fa71f06667.mp3", "My roommate keeps the place really clean.": "7f891ef12a35.mp3", "My sister is a vegetarian.": "33d97b75afb7.mp3", "My suitcase is too heavy to lift.": "29a67f2732ca.mp3", "Okay, next one is on me then.": "aba8fd98c9ae.mp3", "Our headquarters is in Singapore.": "febbcd772166.mp3", "Our neighborhood is pretty quiet.": "64e5efe969e0.mp3", "Our revenue grew a lot this year.": "9e33474a53fe.mp3", "Our server was really friendly.": "00bed42cef9a.mp3", "Perfect, thank you.": "3e800fe04757.mp3", "Please submit the report by noon.": "e5e46aabdeeb.mp3", "Put your card away — it's on me.": "3a75cdef5e20.mp3", "She finally got a promotion.": "ba367af875f8.mp3", "She had a serious glow up this year.": "1b58feb73333.mp3", "Sorry! I'll loop you in on the email thread.": "71b37237bf2f.mp3", "Sorry, my room is a bit messy.": "da8e25b56659.mp3", "Thanks, but I'll pass. I'm pretty tired.": "03c3ad040978.mp3", "Thanks, that would help a lot.": "3201d39b083a.mp3", "That playlist is fire.": "50f579c4ff92.mp3", "That silence was so awkward.": "8526d3a67468.mp3", "The beach was full of tourists.": "c77c4537eda1.mp3", "The bus was full of passengers.": "dbaa5c20a6c1.mp3", "The company will reimburse your travel costs.": "063f2755ca53.mp3", "The fries were too greasy.": "ae291c110d68.mp3", "The hostel was clean and affordable.": "7052d90eee40.mp3", "The living room is really spacious.": "f5cb8b854001.mp3", "The new system is much more efficient.": "e5f301b0b065.mp3", "The new tenant moves in next week.": "98541629b2fd.mp3", "The portions here are huge.": "a2b5069501cb.mp3", "The price includes flights and accommodation.": "bd985768acc7.mp3", "The rent is due on the first.": "4a75a0c6fca1.mp3", "The salary is good but the hours are long.": "a827a8d220e6.mp3", "The scenery on the drive was amazing.": "af49132e63d8.mp3", "The soup was a little bland.": "98415a59e79b.mp3", "The steak was overcooked.": "015753a00e24.mp3", "The tower is the most famous landmark in the city.": "cd028521bb4c.mp3", "The train leaves from platform 4.": "f3f4e55b288c.mp3", "They asked for a fifty-dollar deposit at check-in.": "9e6e14d35a6f.mp3", "They assigned me to the new project.": "8658a918f4c3.mp3", "They canceled our flight this morning.": "d3424392d620.mp3", "They renovated the bathroom last year.": "e31686777fe4.mp3", "They upgraded us to a bigger room.": "033dd2857865.mp3", "This ice cream has a really rich flavor.": "be258e4796b6.mp3", "Those sneakers are tuff.": "786dbf58ea91.mp3", "Want to grab a bite before the movie?": "b50d7ee560f4.mp3", "We crossed the border by bus.": "a9d9839ccd6e.mp3", "We had to call a plumber.": "cbf4719c36be.mp3", "We have a quarterly review next week.": "cdac21b30db7.mp3", "We just wandered around the old town for hours.": "2f790c12ade5.mp3", "We need approval from every stakeholder.": "2d423ec6d9a6.mp3", "We need to buy some furniture.": "70fe6f6aff32.mp3", "We took a ferry to the island.": "b40f69dde2b9.mp3", "We're on track to finish by Friday.": "d0942ef7eb56.mp3", "What are you in the mood for tonight?": "6f4760940888.mp3", "What are you in the mood for?": "da2d57606604.mp3", "What are your symptoms?": "67c71782e02a.mp3", "What is on the agenda today?": "fb86cf94fc5e.mp3", "What time is convenient for you?": "3bac96498fbd.mp3", "What's the main ingredient in this sauce?": "69fe010ffb60.mp3", "Which department do you work in?": "fd517f86e627.mp3", "Which route is faster to the hotel?": "747b158ed1ec.mp3", "Yes, it's served from seven to ten.": "7d8b1c3c5d8c.mp3", "You're on mute.": "bedd33fbb834.mp3", "You're on mute. We can't hear you.": "52149449592b.mp3", "abroad": "6e7f0fc6c372.mp3", "accommodation": "92074f5707e8.mp3", "affordable": "4709b46906c8.mp3", "agenda": "d0dbdfd8edf8.mp3", "aisle": "beac3deb49b1.mp3", "allergic": "9afa87089f6f.mp3", "appetite": "b7d1c96752ab.mp3", "appetizer": "b74efe11df62.mp3", "appliance": "5cab5659510b.mp3", "appointment": "b1caa385c37f.mp3", "appreciate": "3ca0896bdecd.mp3", "assign": "4de8aa8803f1.mp3", "attach": "915e375d95d7.mp3", "awkward": "a6e57e953d1b.mp3", "bill": "e8375d7cd983.mp3", "bland": "a2a24c9c96a9.mp3", "boarding pass": "6d33298f85e5.mp3", "border": "2de42fbb0030.mp3", "borrow": "485ec278821f.mp3", "brainrot": "42ed470318a1.mp3", "cancel": "10aec35353f9.mp3", "checkup": "5dba2bcc93ed.mp3", "chores": "042935b602b0.mp3", "client": "62608e08adc2.mp3", "colleague": "2799d44695d2.mp3", "complimentary": "53b7dab6b022.mp3", "convenient": "1156105b5513.mp3", "cooked": "90a8e99996aa.mp3", "cough": "1213c62fceee.mp3", "cozy": "906268e393d8.mp3", "craving": "bb7dcf6e8a0c.mp3", "crispy": "af615bc876fe.mp3", "department": "459d9fca17e3.mp3", "deposit": "ff2508c79c66.mp3", "dishes": "65fc91051cdc.mp3", "dizzy": "f0423da2f9c6.mp3", "drop off": "e20c3f1ef75a.mp3", "efficient": "54f7b01b04b1.mp3", "exhausted": "e349d735a5fa.mp3", "extend": "e0a91e6db6ff.mp3", "ferry": "46171b077997.mp3", "fever": "6c1562051db6.mp3", "fire": "015f28b9df1b.mp3", "flavor": "7b963e485a0c.mp3", "flex": "897a77935142.mp3", "furniture": "fd87f5969eca.mp3", "garbage": "c8e8df895c2c.mp3", "get around": "931205ab2370.mp3", "get the hang of": "4e5847bad679.mp3", "glow up": "6ee94ca0aebc.mp3", "grab a bite": "22a56cb74573.mp3", "greasy": "f07c8536082a.mp3", "groceries": "70dae963ec72.mp3", "head to": "575ad36da57f.mp3", "headquarters": "3c8925c7fb2d.mp3", "ingredient": "1a1ecbaae5ad.mp3", "injury": "7ff983fb58f7.mp3", "itinerary": "5bb4cc2c63b2.mp3", "landlord": "fcfabdb510e1.mp3", "landmark": "cfe0c066bd91.mp3", "laundry": "fd330c14f753.mp3", "lease": "1adc13cf053c.mp3", "leftovers": "e38da1afb251.mp3", "let someone down": "37c8a59bdf18.mp3", "lock in": "f3f8c824b62c.mp3", "loop someone in": "fc93c13a0868.mp3", "maintenance": "57cb773ae7a8.mp3", "menty b": "8db63dda4b35.mp3", "messy": "53d346e6fe72.mp3", "nap": "4d3b2b4b063b.mp3", "neighbor": "73415497e8b3.mp3", "neighborhood": "133b931a29da.mp3", "on track": "3e8fd2cbdb81.mp3", "overcooked": "08c0b6543b4e.mp3", "oversleep": "a99ab5628efc.mp3", "painkiller": "7327a1e2d4c5.mp3", "passenger": "4e85eddf8868.mp3", "platform": "34a6e5d64ade.mp3", "plumber": "74d3077c3d99.mp3", "portion": "ee74299414f6.mp3", "presentation": "2486923a98e7.mp3", "probation": "a24a20e90a93.mp3", "promotion": "f8dcad058c9c.mp3", "proposal": "b314439bc169.mp3", "quarterly": "4aeebd4aa1ce.mp3", "rash": "d84642aaa216.mp3", "recover": "d4fe2da9ce98.mp3", "reimburse": "caa72b9bd266.mp3", "renovate": "816e23d10ff5.mp3", "rent": "b6f3b4b5b8b2.mp3", "resign": "f2b4898ef404.mp3", "revenue": "67362dfbd0df.mp3", "revise": "572c00e18470.mp3", "roommate": "f5d9924e3f9e.mp3", "route": "9c46408a3bc6.mp3", "salary": "28aa83831563.mp3", "scenery": "6935ba9186f4.mp3", "server": "cf1e8c14e545.mp3", "show around": "01c7353aa9b4.mp3", "sore": "a187f64b4907.mp3", "souvenir": "59b7823a02e5.mp3", "spacious": "797565fdf47f.mp3", "spicy": "cd988e878666.mp3", "spill": "83e30f61fbdb.mp3", "split": "eefec303079a.mp3", "stakeholder": "51b6c6d78b36.mp3", "streamline": "bc54434650f0.mp3", "submit": "c79bdf421714.mp3", "suitcase": "15b7493d0730.mp3", "sunburn": "b94ccd6a6bc8.mp3", "swollen": "b3ea09cf2f61.mp3", "symptom": "d9f6e36eb6a2.mp3", "tenant": "adfb689897b2.mp3", "touch base": "58bc67eb22c3.mp3", "tourist": "9c0763361a96.mp3", "tuff": "63a6c0a607d3.mp3", "upgrade": "ae26b3d8e556.mp3", "utensils": "69f125dfb1fe.mp3", "utilities": "49c4de3eba53.mp3", "vacuum": "797df040de7f.mp3", "vegetarian": "2b65cd61d1dd.mp3", "wallet": "402c5a6fe4c0.mp3", "wander": "13fa12a96922.mp3"};
+var GAIN = {"All the kitchen appliances are new.": 0, "Are utilities included in the rent?": 0, "Breakfast is complimentary.": 0, "Can I borrow your charger?": 0, "Can I get an aisle seat?": 0, "Can I see your boarding pass and passport?": 1.7, "Can I take the leftovers home?": 0, "Can we extend the deadline by two days?": 0, "Can you help me carry the groceries?": 0, "Can you send me the itinerary for the trip?": 0, "Can you take out the garbage?": 0, "Could we get the bill?": 0, "Could we push the deadline back?": 1.9, "Could you take a picture of us?": 0, "Do I need a prescription for this?": 0, "Do you have any painkillers?": 0, "Do you need utensils with that?": 0, "Do you want me to drop you off at the airport?": 0.3, "Don't take it personally — he's like that with everyone.": 2.1, "Don't take it personally.": 1.3, "Don't worry, you'll get the hang of it.": 0, "Excuse me, could you take a picture of us?": 0, "He resigned last month.": 0, "He's always flexing his new gear.": 3.3, "He's still dealing with a knee injury.": 0, "How much is the fare?": 2.3, "How've you been?": 2.3, "I always oversleep on Mondays.": 0, "I attached the file to the email.": 0, "I bought a few souvenirs for my family.": 0, "I called maintenance about the broken door.": 0, "I didn't study at all. I'm cooked.": 1.1, "I don't have much of an appetite today.": 0, "I don't want to let you down again.": -0.1, "I feel a little dizzy.": 0, "I got a bad sunburn at the beach.": 0, "I got a rash from the new soap.": 0, "I have a bad cough.": 0, "I have a call with a new client.": 0, "I have a craving for fried chicken.": 0, "I have a dentist appointment at three.": 0, "I haven't heard anything about the new client.": 0, "I love it when the skin is crispy.": 0, "I need to do laundry tonight.": 0, "I need to lock in this week.": 0.3, "I need to vacuum the living room.": 0, "I really appreciate your help.": 0, "I spilled coffee on my shirt.": 0, "I think I have a fever.": 0, "I think I left my wallet at home.": 0, "I took a quick nap after lunch.": 0, "I usually do my chores on Sunday.": 0, "I want to live abroad for a year.": 0, "I watched shorts for three hours. Total brainrot.": 0, "I will send the proposal by Friday.": 0, "I'll loop you in on the email thread.": 0, "I'll pass.": 0, "I'll revise it and send it back.": 0, "I'll show you around the neighborhood.": -0.7, "I'm afraid I can't take this on.": 0.2, "I'm allergic to peanuts.": 0, "I'm going in for a checkup next week.": 0, "I'm having a menty b over this deadline.": 0.3, "I'm still on probation for three months.": 0, "I'm totally exhausted after that hike.": 0, "I'm trying to streamline my workflow so I don't waste time.": 0.3, "Is breakfast included in the price?": 0, "Is breakfast included?": 0, "Is this dish very spicy?": 0, "It is your turn to do the dishes.": 0, "It took me a week to recover.": 0, "It's easy to get around by subway here.": 1.7, "It's on me.": 0, "It's small but cozy.": 0, "Just landed. Heading to the taxi stand.": 1.7, "Let me get the check this time.": 0, "Let's just split the bill.": 4.0, "Let's share an appetizer first.": 0, "Let's touch base next week and see where we are.": 1.3, "Long time! How've you been?": 2.1, "My ankle is a bit swollen.": 0, "My colleague covered for me today.": 0, "My landlord finally fixed the heater.": 0, "My lease ends in March.": 0, "My legs are sore from the hike.": 0, "My neighbor plays the drums at night.": 0, "My presentation is on Monday morning.": 0, "My roommate keeps the place really clean.": 0, "My sister is a vegetarian.": 0, "My suitcase is too heavy to lift.": 0, "Okay, next one is on me then.": 0, "Our headquarters is in Singapore.": 0, "Our neighborhood is pretty quiet.": 0, "Our revenue grew a lot this year.": 0, "Our server was really friendly.": 0, "Perfect, thank you.": 0, "Please submit the report by noon.": 0, "Put your card away — it's on me.": 0, "She finally got a promotion.": 0, "She had a serious glow up this year.": 1.5, "Sorry! I'll loop you in on the email thread.": 0, "Sorry, my room is a bit messy.": 0, "Thanks, but I'll pass. I'm pretty tired.": 0, "Thanks, that would help a lot.": 0, "That playlist is fire.": 2.0, "That silence was so awkward.": 0, "The beach was full of tourists.": 0, "The bus was full of passengers.": 0, "The company will reimburse your travel costs.": 0, "The fries were too greasy.": 0, "The hostel was clean and affordable.": 0, "The living room is really spacious.": 0, "The new system is much more efficient.": 0, "The new tenant moves in next week.": 0, "The portions here are huge.": 0, "The price includes flights and accommodation.": 0, "The rent is due on the first.": 0, "The salary is good but the hours are long.": 0, "The scenery on the drive was amazing.": 0, "The soup was a little bland.": 0, "The steak was overcooked.": 0, "The tower is the most famous landmark in the city.": 0, "The train leaves from platform 4.": 0, "They asked for a fifty-dollar deposit at check-in.": 1.9, "They assigned me to the new project.": 0, "They canceled our flight this morning.": 0, "They renovated the bathroom last year.": 0, "They upgraded us to a bigger room.": 0, "This ice cream has a really rich flavor.": 0, "Those sneakers are tuff.": 2.0, "Want to grab a bite before the movie?": 1.1, "We crossed the border by bus.": 0, "We had to call a plumber.": 0, "We have a quarterly review next week.": 0, "We just wandered around the old town for hours.": 0.4, "We need approval from every stakeholder.": 0, "We need to buy some furniture.": 0, "We took a ferry to the island.": 0, "We're on track to finish by Friday.": 0, "What are you in the mood for tonight?": 0.0, "What are you in the mood for?": 1.0, "What are your symptoms?": 0, "What is on the agenda today?": 0, "What time is convenient for you?": 0, "What's the main ingredient in this sauce?": 0, "Which department do you work in?": 0, "Which route is faster to the hotel?": 0, "Yes, it's served from seven to ten.": 0, "You're on mute.": 0, "You're on mute. We can't hear you.": 0, "abroad": 0, "accommodation": 0, "affordable": 0, "agenda": 0, "aisle": 0, "allergic": 0, "appetite": 0, "appetizer": 0, "appliance": 0, "appointment": 0, "appreciate": 0, "assign": 0, "attach": 0, "awkward": 0, "bill": 0, "bland": 0, "boarding pass": 0.3, "border": 0, "borrow": 0, "brainrot": 0, "cancel": 0, "checkup": 0, "chores": 0, "client": 0, "colleague": 0, "complimentary": 0, "convenient": 0, "cooked": 2.9, "cough": 0, "cozy": 0, "craving": 0, "crispy": 0, "department": 0, "deposit": 2.8, "dishes": 0, "dizzy": 0, "drop off": 0.8, "efficient": 0, "exhausted": 0, "extend": 0, "ferry": 0, "fever": 0, "fire": 2.4, "flavor": 0, "flex": 3.5, "furniture": 0, "garbage": 0, "get around": 1.1, "get the hang of": 0, "glow up": 1.1, "grab a bite": 1.7, "greasy": 0, "groceries": 0, "head to": 1.7, "headquarters": 0, "ingredient": 0, "injury": 0, "itinerary": 0, "landlord": 0, "landmark": 0, "laundry": 0, "lease": 0, "leftovers": 0, "let someone down": 1.1, "lock in": 1.9, "loop someone in": 0, "maintenance": 0, "menty b": 2.3, "messy": 0, "nap": 0, "neighbor": 0, "neighborhood": 0, "on track": 0, "overcooked": 0, "oversleep": 0, "painkiller": 0, "passenger": 0, "platform": 0, "plumber": 0, "portion": 0, "presentation": 0, "probation": 0, "promotion": 0, "proposal": 0, "quarterly": 0, "rash": 0, "recover": 0, "reimburse": 0, "renovate": 0, "rent": 0, "resign": 0, "revenue": 0, "revise": 0, "roommate": 0, "route": 0, "salary": 0, "scenery": 0, "server": 0, "show around": 0.4, "sore": 0, "souvenir": 0, "spacious": 0, "spicy": 0, "spill": 0, "split": 4.0, "stakeholder": 0, "streamline": 1.6, "submit": 0, "suitcase": 0, "sunburn": 0, "swollen": 0, "symptom": 0, "tenant": 0, "touch base": 2.7, "tourist": 0, "tuff": 3.3, "upgrade": 0, "utensils": 0, "utilities": 0, "vacuum": 0, "vegetarian": 0, "wallet": 0, "wander": 2.3};
+var WCARDS = [{"w": "vacuum", "pos": "동", "mean": "청소기를 돌리다", "ipa": "/ˈvækjuːm/", "kr": "배큠", "ex": "I need to vacuum the living room.", "exk": "거실 청소기 돌려야 해.", "dom": "일상"}, {"w": "headquarters", "pos": "명", "mean": "본사", "ipa": "/ˈhedkwɔːrtərz/", "kr": "헤드쿼터스", "ex": "Our headquarters is in Singapore.", "exk": "우리 본사는 싱가포르에 있어요.", "dom": "비즈니스"}, {"w": "suitcase", "pos": "명", "mean": "여행 가방", "ipa": "/ˈsuːtkeɪs/", "kr": "숫케이스", "ex": "My suitcase is too heavy to lift.", "exk": "내 여행 가방이 너무 무거워서 못 들겠어.", "dom": "여행"}, {"w": "wallet", "pos": "명", "mean": "지갑", "ipa": "/ˈwɑːlɪt/", "kr": "월릿", "ex": "I think I left my wallet at home.", "exk": "지갑을 집에 두고 온 것 같아.", "dom": "일상"}, {"w": "assign", "pos": "동", "mean": "배정하다, 맡기다", "ipa": "/əˈsaɪn/", "kr": "어사인", "ex": "They assigned me to the new project.", "exk": "나를 새 프로젝트에 배정했어.", "dom": "비즈니스"}, {"w": "platform", "pos": "명", "mean": "(기차역) 승강장", "ipa": "/ˈplætfɔːrm/", "kr": "플랫폼", "ex": "The train leaves from platform 4.", "exk": "기차는 4번 승강장에서 출발해요.", "dom": "여행"}, {"w": "oversleep", "pos": "동", "mean": "늦잠 자다", "ipa": "/ˌoʊvərˈsliːp/", "kr": "오버슬립", "ex": "I always oversleep on Mondays.", "exk": "난 월요일마다 늦잠 자.", "dom": "일상"}, {"w": "reimburse", "pos": "동", "mean": "(쓴 비용을) 돌려주다, 환급하다", "ipa": "/ˌriːɪmˈbɜːrs/", "kr": "리임버스", "ex": "The company will reimburse your travel costs.", "exk": "회사가 출장 비용을 돌려줄 거예요.", "dom": "비즈니스"}];   /* ⭐ 2026-10-12 단어 트랙 — 이 회차 새 단어 카드 */
+var WQ = [{"word": "platform", "pos": "명", "mean": "(기차역) 승강장", "ex": "The train leaves from platform 4.", "exk": "기차는 4번 승강장에서 출발해요.", "ipa": "/ˈplætfɔːrm/", "kr": "플랫폼", "kind": "pick", "new": true, "stage": 0, "dir": "B", "ans": "platform", "opt": ["block", "intersection", "platform", "estimate"], "id": "W1"}, {"word": "wallet", "pos": "명", "mean": "지갑", "ex": "I think I left my wallet at home.", "exk": "지갑을 집에 두고 온 것 같아.", "ipa": "/ˈwɑːlɪt/", "kr": "월릿", "kind": "pick", "new": true, "stage": 0, "dir": "B", "ans": "wallet", "opt": ["amenities", "wallet", "detour", "bargain"], "id": "W2"}, {"word": "reimburse", "pos": "동", "mean": "(쓴 비용을) 돌려주다, 환급하다", "ex": "The company will reimburse your travel costs.", "exk": "회사가 출장 비용을 돌려줄 거예요.", "ipa": "/ˌriːɪmˈbɜːrs/", "kr": "리임버스", "kind": "pick", "new": true, "stage": 0, "dir": "B", "ans": "reimburse", "opt": ["leak", "browse", "reimburse", "book"], "id": "W3"}, {"word": "vacuum", "pos": "동", "mean": "청소기를 돌리다", "ex": "I need to vacuum the living room.", "exk": "거실 청소기 돌려야 해.", "ipa": "/ˈvækjuːm/", "kr": "배큠", "kind": "pick", "new": true, "stage": 0, "dir": "A", "ans": "청소기를 돌리다", "opt": ["항의하다, 불만을 말하다", "둘러보다", "연기하다, 미루다", "청소기를 돌리다"], "id": "W4"}, {"word": "suitcase", "pos": "명", "mean": "여행 가방", "ex": "My suitcase is too heavy to lift.", "exk": "내 여행 가방이 너무 무거워서 못 들겠어.", "ipa": "/ˈsuːtkeɪs/", "kr": "숫케이스", "kind": "pick", "new": true, "stage": 0, "dir": "A", "ans": "여행 가방", "opt": ["여력, 여유", "환불; 환불해 주다", "우회로; 돌아서 가다", "여행 가방"], "id": "W5"}, {"word": "assign", "pos": "동", "mean": "배정하다, 맡기다", "ex": "They assigned me to the new project.", "exk": "나를 새 프로젝트에 배정했어.", "ipa": "/əˈsaɪn/", "kr": "어사인", "kind": "pick", "new": true, "stage": 0, "dir": "A", "ans": "배정하다, 맡기다", "opt": ["미루다", "나누다, 더치페이하다", "배정하다, 맡기다", "맞다; 맞음새"], "id": "W6"}, {"word": "oversleep", "pos": "동", "mean": "늦잠 자다", "ex": "I always oversleep on Mondays.", "exk": "난 월요일마다 늦잠 자.", "ipa": "/ˌoʊvərˈsliːp/", "kr": "오버슬립", "kind": "pick", "new": true, "stage": 0, "dir": "A", "ans": "늦잠 자다", "opt": ["둘러보다", "나누다, 더치페이하다", "맞다; 맞음새", "늦잠 자다"], "id": "W7"}, {"word": "headquarters", "pos": "명", "mean": "본사", "ex": "Our headquarters is in Singapore.", "exk": "우리 본사는 싱가포르에 있어요.", "ipa": "/ˈhedkwɔːrtərz/", "kr": "헤드쿼터스", "kind": "pick", "new": true, "stage": 0, "dir": "B", "ans": "headquarters", "opt": ["receipt", "layover", "amenities", "headquarters"], "id": "W8"}, {"word": "itinerary", "pos": "명", "mean": "여행 일정(표)", "ex": "Can you send me the itinerary for the trip?", "exk": "여행 일정표 좀 보내 줄래?", "ipa": "/aɪˈtɪnəreri/", "kr": "아이티너레리", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "itinerary", "opt": ["itinerary", "detour", "bargain", "refund"], "id": "W9"}, {"word": "plumber", "pos": "명", "mean": "배관공", "ex": "We had to call a plumber.", "exk": "배관공을 불러야 했어.", "ipa": "/ˈplʌmər/", "kr": "플러머", "kind": "write", "new": false, "stage": 2, "form": "plumber", "id": "W10"}, {"word": "submit", "pos": "동", "mean": "제출하다", "ex": "Please submit the report by noon.", "exk": "정오까지 보고서를 제출해 주세요.", "ipa": "/səbˈmɪt/", "kr": "서브밋", "kind": "pick", "new": false, "stage": 0, "dir": "B", "ans": "submit", "opt": ["submit", "fit", "reschedule", "book"], "id": "W11"}, {"word": "overcooked", "pos": "형", "mean": "너무 익힌", "ex": "The steak was overcooked.", "exk": "스테이크가 너무 익었어.", "ipa": "/ˌoʊvərˈkʊkt/", "kr": "오버쿡트", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "너무 익힌", "opt": ["정신없이 바쁜", "너무 익힌", "환기가 안 돼 답답한", "아쉽고 시무룩한"], "id": "W12"}, {"word": "dizzy", "pos": "형", "mean": "어지러운", "ex": "I feel a little dizzy.", "exk": "좀 어지러워.", "ipa": "/ˈdɪzi/", "kr": "디지", "kind": "write", "new": false, "stage": 2, "form": "dizzy", "id": "W13"}, {"word": "landlord", "pos": "명", "mean": "집주인", "ex": "My landlord finally fixed the heater.", "exk": "집주인이 드디어 난방기를 고쳐 줬어.", "ipa": "/ˈlændlɔːrd/", "kr": "랜드로드", "kind": "write", "new": false, "stage": 2, "form": "landlord", "id": "W14"}, {"word": "convenient", "pos": "형", "mean": "편리한, (시간이) 편한", "ex": "What time is convenient for you?", "exk": "몇 시가 편하세요?", "ipa": "/kənˈviːniənt/", "kr": "컨비니언트", "kind": "write", "new": false, "stage": 2, "form": "convenient", "id": "W15"}, {"word": "allergic", "pos": "형", "mean": "알레르기가 있는", "ex": "I'm allergic to peanuts.", "exk": "나 땅콩 알레르기 있어.", "ipa": "/əˈlɜːrdʒɪk/", "kr": "얼러직", "kind": "write", "new": false, "stage": 2, "form": "allergic", "id": "W16"}, {"word": "sunburn", "pos": "명", "mean": "햇볕에 탐, 화상", "ex": "I got a bad sunburn at the beach.", "exk": "해변에서 햇볕에 심하게 탔어.", "ipa": "/ˈsʌnbɜːrn/", "kr": "선번", "kind": "pick", "new": false, "stage": 0, "dir": "B", "ans": "sunburn", "opt": ["intersection", "refund", "layover", "sunburn"], "id": "W17"}, {"word": "ferry", "pos": "명", "mean": "여객선, 배", "ex": "We took a ferry to the island.", "exk": "우리는 배를 타고 섬에 갔어.", "ipa": "/ˈferi/", "kr": "페리", "kind": "pick", "new": false, "stage": 0, "dir": "A", "ans": "여객선, 배", "opt": ["교차로, 사거리", "여객선, 배", "한 구획, 블록", "싸게 잘 산 것, 특가"], "id": "W18"}, {"word": "injury", "pos": "명", "mean": "부상", "ex": "He's still dealing with a knee injury.", "exk": "걔 아직 무릎 부상 때문에 고생 중이야.", "ipa": "/ˈɪndʒəri/", "kr": "인저리", "kind": "write", "new": false, "stage": 2, "form": "injury", "id": "W19"}, {"word": "spacious", "pos": "형", "mean": "넓은, 널찍한", "ex": "The living room is really spacious.", "exk": "거실이 진짜 넓어.", "ipa": "/ˈspeɪʃəs/", "kr": "스페이셔스", "kind": "write", "new": false, "stage": 2, "form": "spacious", "id": "W20"}, {"word": "crispy", "pos": "형", "mean": "바삭한", "ex": "I love it when the skin is crispy.", "exk": "껍질이 바삭할 때가 제일 좋아.", "ipa": "/ˈkrɪspi/", "kr": "크리스피", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "crispy", "opt": ["awesome", "stuffy", "irritated", "crispy"], "id": "W21"}, {"word": "appliance", "pos": "명", "mean": "가전제품", "ex": "All the kitchen appliances are new.", "exk": "주방 가전이 전부 새것이야.", "ipa": "/əˈplaɪəns/", "kr": "어플라이언스", "kind": "write", "new": false, "stage": 2, "form": "appliances", "id": "W22"}, {"word": "sore", "pos": "형", "mean": "(근육·목이) 아픈, 쑤시는", "ex": "My legs are sore from the hike.", "exk": "등산 때문에 다리가 쑤셔.", "ipa": "/sɔːr/", "kr": "소어", "kind": "write", "new": false, "stage": 2, "form": "sore", "id": "W23"}, {"word": "server", "pos": "명", "mean": "(식당) 종업원, 서빙 직원", "ex": "Our server was really friendly.", "exk": "우리 테이블 종업원이 진짜 친절했어.", "ipa": "/ˈsɜːrvər/", "kr": "서버", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "server", "opt": ["customs", "server", "block", "estimate"], "id": "W24"}, {"word": "messy", "pos": "형", "mean": "지저분한, 어질러진", "ex": "Sorry, my room is a bit messy.", "exk": "미안, 내 방이 좀 지저분해.", "ipa": "/ˈmesi/", "kr": "메시", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "messy", "opt": ["stuffy", "messy", "bummed", "worth"], "id": "W25"}, {"word": "symptom", "pos": "명", "mean": "증상", "ex": "What are your symptoms?", "exk": "증상이 어떠세요?", "ipa": "/ˈsɪmptəm/", "kr": "심텀", "kind": "write", "new": false, "stage": 2, "form": "symptoms", "id": "W26"}, {"word": "souvenir", "pos": "명", "mean": "기념품", "ex": "I bought a few souvenirs for my family.", "exk": "가족 주려고 기념품 몇 개 샀어.", "ipa": "/ˌsuːvəˈnɪr/", "kr": "수버니어", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "기념품", "opt": ["기념품", "영수증", "편의시설·비품", "경유 대기"], "id": "W27"}, {"word": "passenger", "pos": "명", "mean": "승객", "ex": "The bus was full of passengers.", "exk": "버스가 승객으로 꽉 찼어.", "ipa": "/ˈpæsɪndʒər/", "kr": "패신저", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "승객", "opt": ["세관", "승객", "여력, 여유", "견적; 추정하다"], "id": "W28"}, {"word": "checkup", "pos": "명", "mean": "건강검진", "ex": "I'm going in for a checkup next week.", "exk": "다음 주에 건강검진 받으러 가.", "ipa": "/ˈtʃekʌp/", "kr": "체크업", "kind": "write", "new": false, "stage": 2, "form": "checkup", "id": "W29"}, {"word": "renovate", "pos": "동", "mean": "리모델링하다, 개조하다", "ex": "They renovated the bathroom last year.", "exk": "작년에 화장실을 리모델링했대.", "ipa": "/ˈrenəveɪt/", "kr": "레노베이트", "kind": "write", "new": false, "stage": 2, "form": "renovated", "id": "W30"}, {"word": "extend", "pos": "동", "mean": "연장하다, 늘리다", "ex": "Can we extend the deadline by two days?", "exk": "마감을 이틀 연장할 수 있을까요?", "ipa": "/ɪkˈstend/", "kr": "익스텐드", "kind": "write", "new": false, "stage": 2, "form": "extend", "id": "W31"}, {"word": "complimentary", "pos": "형", "mean": "무료로 제공되는", "ex": "Breakfast is complimentary.", "exk": "조식은 무료예요.", "ipa": "/ˌkɑːmplɪˈmentri/", "kr": "캄플리멘트리", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "무료로 제공되는", "opt": ["답답한, 짜증 나는", "짜증 난", "최고인, 굉장한", "무료로 제공되는"], "id": "W32"}, {"word": "borrow", "pos": "동", "mean": "빌리다", "ex": "Can I borrow your charger?", "exk": "충전기 좀 빌려도 돼?", "ipa": "/ˈbɑːroʊ/", "kr": "바로우", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "빌리다", "opt": ["빌리다", "일정을 다시 잡다", "예약하다", "항의하다, 불만을 말하다"], "id": "W33"}, {"word": "exhausted", "pos": "형", "mean": "기진맥진한", "ex": "I'm totally exhausted after that hike.", "exk": "그 등산 하고 나니 완전 녹초야.", "ipa": "/ɪɡˈzɔːstɪd/", "kr": "이그조스티드", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "기진맥진한", "opt": ["시간이 되는; 이용 가능한", "답답한, 짜증 나는", "감동받은, 마음이 뭉클한", "기진맥진한"], "id": "W34"}, {"word": "probation", "pos": "명", "mean": "수습 기간", "ex": "I'm still on probation for three months.", "exk": "아직 3개월 수습 중이야.", "ipa": "/proʊˈbeɪʃn/", "kr": "프로베이션", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "probation", "opt": ["probation", "customs", "receipt", "bandwidth"], "id": "W35"}, {"word": "promotion", "pos": "명", "mean": "승진", "ex": "She finally got a promotion.", "exk": "걔 드디어 승진했어.", "ipa": "/prəˈmoʊʃn/", "kr": "프러모션", "kind": "write", "new": false, "stage": 2, "form": "promotion", "id": "W36"}, {"word": "appointment", "pos": "명", "mean": "(진료·상담) 예약", "ex": "I have a dentist appointment at three.", "exk": "세 시에 치과 예약이 있어.", "ipa": "/əˈpɔɪntmənt/", "kr": "어포인트먼트", "kind": "write", "new": false, "stage": 2, "form": "appointment", "id": "W37"}, {"word": "rent", "pos": "명", "mean": "월세, 집세", "ex": "The rent is due on the first.", "exk": "월세는 1일까지 내야 해.", "ipa": "/rent/", "kr": "렌트", "kind": "pick", "new": false, "stage": 0, "dir": "A", "ans": "월세, 집세", "opt": ["편의시설·비품", "교차로, 사거리", "월세, 집세", "우회로; 돌아서 가다"], "id": "W38"}, {"word": "utilities", "pos": "명", "mean": "공과금(전기·수도·가스)", "ex": "Are utilities included in the rent?", "exk": "공과금이 월세에 포함돼 있나요?", "ipa": "/juːˈtɪlətiz/", "kr": "유틸리티즈", "kind": "write", "new": false, "stage": 2, "form": "utilities", "id": "W39"}, {"word": "stakeholder", "pos": "명", "mean": "이해관계자", "ex": "We need approval from every stakeholder.", "exk": "모든 이해관계자의 승인이 필요해요.", "ipa": "/ˈsteɪkhoʊldər/", "kr": "스테이크홀더", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "stakeholder", "opt": ["bandwidth", "appointment", "spot", "stakeholder"], "id": "W40"}, {"word": "department", "pos": "명", "mean": "부서", "ex": "Which department do you work in?", "exk": "어느 부서에서 일하세요?", "ipa": "/dɪˈpɑːrtmənt/", "kr": "디파트먼트", "kind": "pick", "new": false, "stage": 0, "dir": "A", "ans": "부서", "opt": ["세관", "영수증", "부서", "경유 대기"], "id": "W41"}, {"word": "efficient", "pos": "형", "mean": "효율적인", "ex": "The new system is much more efficient.", "exk": "새 시스템이 훨씬 효율적이에요.", "ipa": "/ɪˈfɪʃnt/", "kr": "이피션트", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "efficient", "opt": ["efficient", "crowded", "relieved", "delayed"], "id": "W42"}, {"word": "flavor", "pos": "명", "mean": "맛, 풍미", "ex": "This ice cream has a really rich flavor.", "exk": "이 아이스크림 맛이 진짜 진해.", "ipa": "/ˈfleɪvər/", "kr": "플레이버", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "맛, 풍미", "opt": ["괜찮은 장소, 자리", "한 구획, 블록", "맛, 풍미", "환불; 환불해 주다"], "id": "W43"}, {"word": "appreciate", "pos": "동", "mean": "고맙게 여기다", "ex": "I really appreciate your help.", "exk": "도와줘서 정말 고마워요.", "ipa": "/əˈpriːʃieɪt/", "kr": "어프리시에이트", "kind": "write", "new": false, "stage": 2, "form": "appreciate", "id": "W44"}, {"word": "furniture", "pos": "명", "mean": "가구", "ex": "We need to buy some furniture.", "exk": "가구를 좀 사야 해.", "ipa": "/ˈfɜːrnɪtʃər/", "kr": "퍼니처", "kind": "write", "new": false, "stage": 2, "form": "furniture", "id": "W45"}, {"word": "salary", "pos": "명", "mean": "연봉, 월급", "ex": "The salary is good but the hours are long.", "exk": "연봉은 좋은데 근무 시간이 길어.", "ipa": "/ˈsæləri/", "kr": "샐러리", "kind": "write", "new": false, "stage": 2, "form": "salary", "id": "W46"}, {"word": "resign", "pos": "동", "mean": "사직하다", "ex": "He resigned last month.", "exk": "걔 지난달에 사직했어.", "ipa": "/rɪˈzaɪn/", "kr": "리자인", "kind": "write", "new": false, "stage": 2, "form": "resigned", "id": "W47"}, {"word": "vegetarian", "pos": "명", "mean": "채식주의자", "ex": "My sister is a vegetarian.", "exk": "우리 언니는 채식주의자야.", "ipa": "/ˌvedʒəˈteriən/", "kr": "베저테리언", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "채식주의자", "opt": ["견적; 추정하다", "채식주의자", "괜찮은 장소, 자리", "싸게 잘 산 것, 특가"], "id": "W48"}, {"word": "spill", "pos": "동", "mean": "쏟다, 엎지르다", "ex": "I spilled coffee on my shirt.", "exk": "셔츠에 커피를 쏟았어.", "ipa": "/spɪl/", "kr": "스필", "kind": "pick", "new": false, "stage": 0, "dir": "B", "ans": "spill", "opt": ["negotiate", "complain", "spill", "fit"], "id": "W49"}, {"word": "abroad", "pos": "부", "mean": "해외에서, 해외로", "ex": "I want to live abroad for a year.", "exk": "1년 동안 해외에서 살아 보고 싶어.", "ipa": "/əˈbrɔːd/", "kr": "어브로드", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "abroad", "opt": ["nearby", "remote", "spicy", "abroad"], "id": "W50"}, {"word": "awkward", "pos": "형", "mean": "어색한", "ex": "That silence was so awkward.", "exk": "그 침묵 진짜 어색했어.", "ipa": "/ˈɔːkwərd/", "kr": "어쿼드", "kind": "pick", "new": false, "stage": 0, "dir": "B", "ans": "awkward", "opt": ["reliable", "bummed", "awkward", "pricey"], "id": "W51"}, {"word": "quarterly", "pos": "형", "mean": "분기별의", "ex": "We have a quarterly review next week.", "exk": "다음 주에 분기별 검토가 있어요.", "ipa": "/ˈkwɔːrtərli/", "kr": "쿼털리", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "분기별의", "opt": ["믿을 만한, 신뢰가 가는", "빠듯한", "~할 가치가 있는", "분기별의"], "id": "W52"}, {"word": "scenery", "pos": "명", "mean": "경치, 풍경", "ex": "The scenery on the drive was amazing.", "exk": "가는 길 경치가 끝내줬어.", "ipa": "/ˈsiːnəri/", "kr": "시너리", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "경치, 풍경", "opt": ["경치, 풍경", "예약", "증상", "건강검진"], "id": "W53"}, {"word": "landmark", "pos": "명", "mean": "명소, 상징적인 건물", "ex": "The tower is the most famous landmark in the city.", "exk": "그 탑이 그 도시에서 제일 유명한 명소야.", "ipa": "/ˈlændmɑːrk/", "kr": "랜드마크", "kind": "pick", "new": false, "stage": 0, "dir": "A", "ans": "명소, 상징적인 건물", "opt": ["도착", "명소, 상징적인 건물", "초과 근무, 야근", "이웃"], "id": "W54"}, {"word": "garbage", "pos": "명", "mean": "쓰레기", "ex": "Can you take out the garbage?", "exk": "쓰레기 좀 내다 버려 줄래?", "ipa": "/ˈɡɑːrbɪdʒ/", "kr": "가비지", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "쓰레기", "opt": ["숙소", "가전제품", "도착", "쓰레기"], "id": "W55"}, {"word": "client", "pos": "명", "mean": "고객, 거래처", "ex": "I have a call with a new client.", "exk": "새 고객이랑 통화가 있어.", "ipa": "/ˈklaɪənt/", "kr": "클라이언트", "kind": "pick", "new": false, "stage": 0, "dir": "B", "ans": "client", "opt": ["client", "utilities", "spot", "appetizer"], "id": "W56"}, {"word": "appetite", "pos": "명", "mean": "식욕", "ex": "I don't have much of an appetite today.", "exk": "오늘은 입맛이 별로 없어.", "ipa": "/ˈæpɪtaɪt/", "kr": "애피타이트", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "식욕", "opt": ["연봉, 월급", "식욕", "세입자", "예산"], "id": "W57"}, {"word": "spicy", "pos": "형", "mean": "매운", "ex": "Is this dish very spicy?", "exk": "이 요리 많이 매워요?", "ipa": "/ˈspaɪsi/", "kr": "스파이시", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "spicy", "opt": ["starving", "tentative", "spicy", "hurt"], "id": "W58"}, {"word": "painkiller", "pos": "명", "mean": "진통제", "ex": "Do you have any painkillers?", "exk": "진통제 있어요?", "ipa": "/ˈpeɪnkɪlər/", "kr": "페인킬러", "kind": "write", "new": false, "stage": 2, "form": "painkillers", "id": "W59"}, {"word": "fever", "pos": "명", "mean": "열", "ex": "I think I have a fever.", "exk": "나 열이 나는 것 같아.", "ipa": "/ˈfiːvər/", "kr": "피버", "kind": "write", "new": false, "stage": 2, "form": "fever", "id": "W60"}, {"word": "aisle", "pos": "명", "mean": "통로, 통로 쪽 자리", "ex": "Can I get an aisle seat?", "exk": "통로 쪽 자리로 주실 수 있어요?", "ipa": "/aɪl/", "kr": "아일", "kind": "write", "new": false, "stage": 2, "form": "aisle", "id": "W61"}, {"word": "dishes", "pos": "명", "mean": "설거지(할 그릇)", "ex": "It is your turn to do the dishes.", "exk": "이번엔 네가 설거지할 차례야.", "ipa": "/ˈdɪʃɪz/", "kr": "디시즈", "kind": "pick", "new": false, "stage": 0, "dir": "B", "ans": "dishes", "opt": ["dishes", "souvenir", "proposal", "ingredient"], "id": "W62"}, {"word": "neighbor", "pos": "명", "mean": "이웃", "ex": "My neighbor plays the drums at night.", "exk": "이웃이 밤에 드럼을 쳐.", "ipa": "/ˈneɪbər/", "kr": "네이버", "kind": "write", "new": false, "stage": 2, "form": "neighbor", "id": "W63"}, {"word": "nap", "pos": "명", "mean": "낮잠", "ex": "I took a quick nap after lunch.", "exk": "점심 먹고 잠깐 낮잠 잤어.", "ipa": "/næp/", "kr": "냅", "kind": "pick", "new": false, "stage": 0, "dir": "A", "ans": "낮잠", "opt": ["본사", "동료", "낮잠", "숙소"], "id": "W64"}, {"word": "laundry", "pos": "명", "mean": "빨래", "ex": "I need to do laundry tonight.", "exk": "오늘 밤에 빨래해야 해.", "ipa": "/ˈlɔːndri/", "kr": "론드리", "kind": "write", "new": false, "stage": 2, "form": "laundry", "id": "W65"}, {"word": "neighborhood", "pos": "명", "mean": "동네", "ex": "Our neighborhood is pretty quiet.", "exk": "우리 동네는 꽤 조용해.", "ipa": "/ˈneɪbərhʊd/", "kr": "네이버후드", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "neighborhood", "opt": ["neighborhood", "contract", "destination", "promotion"], "id": "W66"}, {"word": "portion", "pos": "명", "mean": "(음식) 1인분의 양", "ex": "The portions here are huge.", "exk": "여기 양이 엄청 많아.", "ipa": "/ˈpɔːrʃn/", "kr": "포션", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "portion", "opt": ["utensils", "symptom", "portion", "contract"], "id": "W67"}, {"word": "bill", "pos": "명", "mean": "계산서", "ex": "Could we get the bill?", "exk": "계산서 좀 주시겠어요?", "ipa": "/bɪl/", "kr": "빌", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "계산서", "opt": ["계산서", "부상", "재료", "월세, 집세"], "id": "W68"}, {"word": "ingredient", "pos": "명", "mean": "재료", "ex": "What's the main ingredient in this sauce?", "exk": "이 소스 주재료가 뭐예요?", "ipa": "/ɪnˈɡriːdiənt/", "kr": "인그리디언트", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "재료", "opt": ["몹시 먹고 싶은 마음", "재료", "채식주의자", "고객, 거래처"], "id": "W69"}, {"word": "accommodation", "pos": "명", "mean": "숙소", "ex": "The price includes flights and accommodation.", "exk": "가격에 항공권이랑 숙소가 포함돼 있어.", "ipa": "/əˌkɑːməˈdeɪʃn/", "kr": "어카머데이션", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "accommodation", "opt": ["injury", "checkup", "currency", "accommodation"], "id": "W70"}, {"word": "colleague", "pos": "명", "mean": "(직장) 동료", "ex": "My colleague covered for me today.", "exk": "오늘 동료가 내 일을 대신 해 줬어.", "ipa": "/ˈkɑːliːɡ/", "kr": "칼리그", "kind": "write", "new": false, "stage": 2, "form": "colleague", "id": "W71"}, {"word": "lease", "pos": "명", "mean": "임대 계약", "ex": "My lease ends in March.", "exk": "내 임대 계약은 3월에 끝나.", "ipa": "/liːs/", "kr": "리스", "kind": "write", "new": false, "stage": 2, "form": "lease", "id": "W72"}, {"word": "route", "pos": "명", "mean": "경로, 길", "ex": "Which route is faster to the hotel?", "exk": "호텔까지 어느 길이 더 빨라요?", "ipa": "/ruːt/", "kr": "루트", "kind": "pick", "new": false, "stage": 0, "dir": "B", "ans": "route", "opt": ["rash", "route", "sightseeing", "arrival"], "id": "W73"}, {"word": "chores", "pos": "명", "mean": "집안일", "ex": "I usually do my chores on Sunday.", "exk": "난 보통 일요일에 집안일을 해.", "ipa": "/tʃɔːrz/", "kr": "초어즈", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "집안일", "opt": ["집주인", "집안일", "예산", "열"], "id": "W74"}, {"word": "rash", "pos": "명", "mean": "(피부) 발진", "ex": "I got a rash from the new soap.", "exk": "새 비누 때문에 발진이 났어.", "ipa": "/ræʃ/", "kr": "래시", "kind": "write", "new": false, "stage": 2, "form": "rash", "id": "W75"}, {"word": "revise", "pos": "동", "mean": "수정하다, 고치다", "ex": "I'll revise it and send it back.", "exk": "수정해서 다시 보낼게요.", "ipa": "/rɪˈvaɪz/", "kr": "리바이즈", "kind": "write", "new": false, "stage": 2, "form": "revise", "id": "W76"}, {"word": "upgrade", "pos": "동", "mean": "등급을 올려 주다", "ex": "They upgraded us to a bigger room.", "exk": "더 큰 방으로 업그레이드해 줬어.", "ipa": "/ʌpˈɡreɪd/", "kr": "업그레이드", "kind": "write", "new": false, "stage": 2, "form": "upgraded", "id": "W77"}, {"word": "border", "pos": "명", "mean": "국경", "ex": "We crossed the border by bus.", "exk": "우리는 버스로 국경을 넘었어.", "ipa": "/ˈbɔːrdər/", "kr": "보더", "kind": "pick", "new": false, "stage": 0, "dir": "B", "ans": "border", "opt": ["wallet", "souvenir", "border", "currency"], "id": "W78"}, {"word": "groceries", "pos": "명", "mean": "장 본 것, 식료품", "ex": "Can you help me carry the groceries?", "exk": "장 본 것 같이 들어 줄래?", "ipa": "/ˈɡroʊsəriz/", "kr": "그로서리즈", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "장 본 것, 식료품", "opt": ["업무량", "발진", "매출, 수익", "장 본 것, 식료품"], "id": "W79"}, {"word": "recover", "pos": "동", "mean": "회복하다", "ex": "It took me a week to recover.", "exk": "회복하는 데 일주일 걸렸어.", "ipa": "/rɪˈkʌvər/", "kr": "리커버", "kind": "write", "new": false, "stage": 2, "form": "recover", "id": "W80"}, {"word": "appetizer", "pos": "명", "mean": "전채 요리", "ex": "Let's share an appetizer first.", "exk": "전채 요리 하나 먼저 나눠 먹자.", "ipa": "/ˈæpɪtaɪzər/", "kr": "애피타이저", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "appetizer", "opt": ["appointment", "nap", "appetizer", "craving"], "id": "W81"}, {"word": "craving", "pos": "명", "mean": "몹시 먹고 싶은 마음", "ex": "I have a craving for fried chicken.", "exk": "치킨이 너무 당겨.", "ipa": "/ˈkreɪvɪŋ/", "kr": "크레이빙", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "craving", "opt": ["symptom", "plumber", "craving", "wallet"], "id": "W82"}, {"word": "greasy", "pos": "형", "mean": "기름진, 느끼한", "ex": "The fries were too greasy.", "exk": "감자튀김이 너무 기름졌어.", "ipa": "/ˈɡriːsi/", "kr": "그리시", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "기름진, 느끼한", "opt": ["기름진, 느끼한", "지연된", "배고파 죽겠는", "비싼"], "id": "W83"}, {"word": "tourist", "pos": "명", "mean": "관광객", "ex": "The beach was full of tourists.", "exk": "해변이 관광객으로 가득했어.", "ipa": "/ˈtʊrɪst/", "kr": "투어리스트", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "tourist", "opt": ["arrival", "tourist", "neighbor", "presentation"], "id": "W84"}, {"word": "attach", "pos": "동", "mean": "첨부하다, 붙이다", "ex": "I attached the file to the email.", "exk": "메일에 파일 첨부했어요.", "ipa": "/əˈtætʃ/", "kr": "어태치", "kind": "write", "new": false, "stage": 2, "form": "attached", "id": "W85"}, {"word": "cozy", "pos": "형", "mean": "아늑한", "ex": "It's small but cozy.", "exk": "작지만 아늑해.", "ipa": "/ˈkoʊzi/", "kr": "코지", "kind": "write", "new": false, "stage": 2, "form": "cozy", "id": "W86"}, {"word": "utensils", "pos": "명", "mean": "식기 (숟가락·포크 등)", "ex": "Do you need utensils with that?", "exk": "수저 필요하세요?", "ipa": "/juːˈtenslz/", "kr": "유텐슬즈", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "식기", "opt": ["전채 요리", "열", "식기", "초과 근무, 야근"], "id": "W87"}, {"word": "cancel", "pos": "동", "mean": "취소하다", "ex": "They canceled our flight this morning.", "exk": "오늘 아침에 우리 비행기를 취소했어.", "ipa": "/ˈkænsl/", "kr": "캔슬", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "취소하다", "opt": ["일정을 다시 잡다", "취소하다", "교환하다; 교환", "우선순위를 정하다"], "id": "W88"}, {"word": "maintenance", "pos": "명", "mean": "(건물) 관리, 유지보수", "ex": "I called maintenance about the broken door.", "exk": "고장 난 문 때문에 관리실에 전화했어.", "ipa": "/ˈmeɪntənəns/", "kr": "메인터넌스", "kind": "write", "new": false, "stage": 2, "form": "maintenance", "id": "W89"}, {"word": "proposal", "pos": "명", "mean": "제안서", "ex": "I will send the proposal by Friday.", "exk": "금요일까지 제안서 보낼게요.", "ipa": "/prəˈpoʊzl/", "kr": "프러포절", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "제안서", "opt": ["제안서", "동네", "부상", "배관공"], "id": "W90"}, {"word": "revenue", "pos": "명", "mean": "매출, 수익", "ex": "Our revenue grew a lot this year.", "exk": "올해 우리 매출이 많이 늘었어요.", "ipa": "/ˈrevənuː/", "kr": "레버뉴", "kind": "pick", "new": false, "stage": 0, "dir": "A", "ans": "매출, 수익", "opt": ["경로, 길", "승진", "초안", "매출, 수익"], "id": "W91"}, {"word": "swollen", "pos": "형", "mean": "부은", "ex": "My ankle is a bit swollen.", "exk": "발목이 좀 부었어.", "ipa": "/ˈswoʊlən/", "kr": "스월런", "kind": "write", "new": false, "stage": 2, "form": "swollen", "id": "W92"}, {"word": "affordable", "pos": "형", "mean": "(가격이) 부담 없는", "ex": "The hostel was clean and affordable.", "exk": "그 호스텔은 깨끗하고 가격도 괜찮았어.", "ipa": "/əˈfɔːrdəbl/", "kr": "어포더블", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "affordable", "opt": ["thrilled", "affordable", "faulty", "annoyed"], "id": "W93"}, {"word": "cough", "pos": "명", "mean": "기침", "ex": "I have a bad cough.", "exk": "기침이 심해.", "ipa": "/kɔːf/", "kr": "코프", "kind": "write", "new": false, "stage": 2, "form": "cough", "id": "W94"}, {"word": "presentation", "pos": "명", "mean": "발표", "ex": "My presentation is on Monday morning.", "exk": "내 발표는 월요일 아침이야.", "ipa": "/ˌpriːzenˈteɪʃn/", "kr": "프레젠테이션", "kind": "pick", "new": false, "stage": 0, "dir": "A", "ans": "발표", "opt": ["발표", "관광", "임대 계약", "배관공"], "id": "W95"}, {"word": "bland", "pos": "형", "mean": "싱거운, 밍밍한", "ex": "The soup was a little bland.", "exk": "수프가 좀 싱거웠어.", "ipa": "/blænd/", "kr": "블랜드", "kind": "pick", "new": false, "stage": 1, "dir": "B", "ans": "bland", "opt": ["bland", "thrilled", "straightforward", "frustrated"], "id": "W96"}, {"word": "roommate", "pos": "명", "mean": "같은 집에 사는 사람, 동거인", "ex": "My roommate keeps the place really clean.", "exk": "내 룸메이트가 집을 진짜 깨끗하게 써.", "ipa": "/ˈruːmmeɪt/", "kr": "룸메이트", "kind": "write", "new": false, "stage": 2, "form": "roommate", "id": "W97"}, {"word": "agenda", "pos": "명", "mean": "안건, 회의 순서", "ex": "What is on the agenda today?", "exk": "오늘 안건이 뭐예요?", "ipa": "/əˈdʒendə/", "kr": "어젠다", "kind": "pick", "new": false, "stage": 0, "dir": "B", "ans": "agenda", "opt": ["probation", "agenda", "promotion", "raise"], "id": "W98"}, {"word": "leftovers", "pos": "명", "mean": "남은 음식", "ex": "Can I take the leftovers home?", "exk": "남은 음식 싸 가도 돼요?", "ipa": "/ˈleftoʊvərz/", "kr": "레프트오버즈", "kind": "pick", "new": false, "stage": 1, "dir": "A", "ans": "남은 음식", "opt": ["남은 음식", "발표", "1인분의 양", "진통제"], "id": "W99"}, {"word": "tenant", "pos": "명", "mean": "세입자", "ex": "The new tenant moves in next week.", "exk": "새 세입자가 다음 주에 들어와.", "ipa": "/ˈtenənt/", "kr": "테넌트", "kind": "write", "new": false, "stage": 2, "form": "tenant", "id": "W100"}];        /* ⭐ 2026-10-12 단어 트랙 — 빠른 카드식 퀴즈 (새 단어 + 도래 복습 · 상한은 wordtrack.CAP) */
+var QC = (META && META.qc) || [];   /* ⭐ 2026-11-25 문장 1단계 빠른 확인(뜻 고르기) — ② 복습 앞에 */
+/* ⭐ 2026-12-11 폰 버전 (pwa/today.html). build.py 가 같은 템플릿으로 한 벌 더 만든다.
+   다른 점은 셋뿐이다 — ① AUDIO 값이 base64 가 아니라 audio/ 의 파일 이름(4.7MB → 수백 KB, 단어집과 캐시 공유)
+   ② 결과 「공유」 버튼 ③ 단어집으로 돌아가는 링크. 문항·판정·결과 텍스트는 PC 와 한 글자도 다르지 않아야 한다. */
+var PHONE = !!(META && META.phone);
+/* iOS 는 Web Audio 를 무음 스위치에 묶는다(무음이면 소리 0). playback 으로 바꾸면 무음 모드에서도 들린다 (Safari 17+). */
+if(PHONE){ try{ if(navigator.audioSession) navigator.audioSession.type = "playback"; }catch(e){} }
+
+/* ⭐⭐⭐ 2026-09-18 회차식 전환 — 진행 저장 키가 날짜에서 **회차 번호**로 바뀌었다.
+   예전 키는 "eng:today:YYYY-MM-DD" 였다. 사용자는 자리를 자주 비우고 한 회차를 며칠에 걸쳐
+   푸는데, 날짜 키에서는 **자정을 넘기는 순간 다른 회차가 되어 진행이 통째로 날아갔다.**
+   회차 번호로 바꾸면 며칠이 걸리든 같은 회차다.
+   ⚠️ 옛 "eng:today:*" 키도 아래에서 같이 지운다 — 전환 전 잔재가 용량만 먹는다. */
+var SESS = META.sess;
+var KEY = "eng:sess:" + SESS;
+var SESSLABEL = "세션 " + SESS;
+/* ⚠️ 탭 제목에 날짜를 박지 말 것 (2026-09-18) — tpl_head.html 의 <title> 에
+   `English Today — 2026-08-25 복습 집중 1일차` 가 박혀 있어서, 회차식 전환 뒤에도
+   브라우저 탭에만 석 달 전 날짜가 계속 떴다. README #12(경로·날짜 하드코딩 금지)와 같은 건이다. */
+document.title = "English Today — " + SESSLABEL;
+var app = document.getElementById("app");
+var view = "home";
+
+/* ⭐⭐ 2026-08-25 — 문항 구성 서명.
+   문항 id 는 q1..qN 위치 기반이라, 같은 회차에서 문항을 다시 빌드하면
+   옛 답이 **다른 문항에** 그대로 붙는다. 실측: 순서만 바꿔 재빌드했더니 26문항 전부 어긋난 채
+   "26/26 완료" 가 뜨고, 그 결과 텍스트를 붙여넣으면 단어장 SRS 가 통째로 잘못 갱신된다.
+   → 저장할 때 문항 구성의 서명을 같이 넣고, 로드할 때 다르면 **그 상태는 버린다.**
+   서명이 아예 없는 옛 저장분도 버린다(어떤 문항 구성이었는지 알 수 없으므로). */
+function sigOf(){
+  var s = QS.length + "/" + CARDS.length;
+  for(var i=0;i<QS.length;i++){
+    var q = QS[i];
+    s += "|" + q.id + ":" + q.t + ":" + q.expr;
+  }
+  /* 빠른 확인이 있는 회차만 서명에 넣는다(없는 회차의 서명은 예전과 같다) */
+  if(QC.length){ s += "|QC"; for(var c=0;c<QC.length;c++) s += ":" + QC[c].expr; }
+  var h = 5381;
+  for(var j=0;j<s.length;j++){ h = (((h * 33) ^ s.charCodeAt(j)) >>> 0); }
+  return QS.length + "-" + h.toString(36);
+}
+var SIG = sigOf();
+var stateDropped = false;   /* 홈 화면에 사실대로 한 줄 알린다 — 조용히 지우지 않는다 */
+
+/* ---------- state ---------- */
+/* ans = 첫 제출 판정(확정 · 절대 덮어쓰지 않는다) / re = 재시도 기록(점수·SRS 와 무관)
+   hint = 힌트를 본 문항 (맞혀도 🟡 로 캡 — 점수를 부풀릴 수 없다) */
+function fresh(){ return { cardIdx:0, cardsDone:false, ans:{}, re:{}, hint:{}, qIdx:0, retry:null, cc:{}, qc:{} }; }
+var S = fresh();
+
+function loadState(){
+  try{
+    var ls = window.localStorage;
+    if(!ls) return;
+    var kill=[];
+    for(var i=0;i<ls.length;i++){
+      var k = ls.key(i);
+      if(k && (k.indexOf("eng:sess:")===0 || k.indexOf("eng:today:")===0) && k!==KEY) kill.push(k);
+    }
+    for(var j=0;j<kill.length;j++) ls.removeItem(kill[j]);
+    var raw = ls.getItem(KEY);
+    if(raw){
+      var o = JSON.parse(raw);
+      if(o && typeof o==="object"){
+        if(o.sig !== SIG){          /* ⭐ 문항이 바뀌었다 — 옛 답을 새 문항에 붙이지 않는다 */
+          ls.removeItem(KEY);
+          stateDropped = true;
+          return;
+        }
+        S.cardIdx = o.cardIdx|0;
+        S.cardsDone = !!o.cardsDone;
+        S.ans = (o.ans && typeof o.ans==="object") ? o.ans : {};
+        S.re  = (o.re  && typeof o.re ==="object") ? o.re  : {};
+        S.hint = (o.hint && typeof o.hint==="object") ? o.hint : {};
+        S.qIdx = o.qIdx|0;
+        S.retry = (o.retry && Object.prototype.toString.call(o.retry)==="[object Array]") ? o.retry : null;
+        S.cc = (o.cc && typeof o.cc==="object") ? o.cc : {};
+        S.qc = (o.qc && typeof o.qc==="object") ? o.qc : {};
+      }
+    }
+  }catch(e){ console.warn("load fail", e && e.message); }
+}
+function saveState(){
+  try{
+    window.localStorage.setItem(KEY, JSON.stringify({
+      sig:SIG, cardIdx:S.cardIdx, cardsDone:S.cardsDone,
+      ans:S.ans, re:S.re, hint:S.hint, qIdx:S.qIdx, retry:S.retry, cc:S.cc, qc:S.qc
+    }));
+  }catch(e){ console.warn("save fail", e && e.message); }
+}
+
+/* ---------- audio (Web Audio only) ---------- */
+var actx = null, bufs = {}, audioDead = false;
+function ctx(){
+  if(!actx){
+    var C = window.AudioContext || window.webkitAudioContext;
+    if(!C) return null;
+    actx = new C();
+  }
+  return actx;
+}
+/* ⭐ 2026-08-25 — AudioContext 는 탭이 가려지거나 한동안 안 쓰면 "suspended" 로 잠긴다.
+   그 상태에서 start() 는 에러 없이 조용히 아무 소리도 안 낸다. 2026-08-24 회차에서
+   받아쓰기 4문항 중 3개가 이것 때문에 백지가 됐다. 재생 전마다 반드시 깨운다. */
+function wake(cb){
+  var c = ctx();
+  if(!c){ audioDead = true; showAudioHelp(); return; }
+  if(c.state === "running"){ cb(c); return; }
+  try{
+    var p = c.resume();
+    if(p && p.then){
+      p.then(function(){ audioDead = false; hideAudioHelp(); cb(c); },
+             function(){ audioDead = true; showAudioHelp(); });
+    } else { cb(c); }
+  }catch(e){ audioDead = true; showAudioHelp(); }
+}
+function showAudioHelp(){ var n = document.getElementById("audiohelp"); if(n) n.style.display = "block"; }
+function hideAudioHelp(){ var n = document.getElementById("audiohelp"); if(n) n.style.display = "none"; }
+function audioHelpHtml(){
+  return '<div class="silent" id="audiohelp" style="display:none">\u{1F507} 소리가 안 나요. '
+       + '<button class="btn sm" onclick="unlockAudio()">소리 켜기</button> 를 누른 뒤 다시 재생해 보세요.</div>';
+}
+function unlockAudio(){
+  var c = ctx();
+  if(!c) return;
+  try{
+    var p = c.resume();
+    var done = function(){
+      audioDead = (c.state !== "running");
+      if(!audioDead) hideAudioHelp();
+      var n = document.getElementById("audiohelp");
+      if(n && audioDead) n.innerHTML = "\u{1F507} 여전히 소리가 안 납니다. 화면을 닫았다 다시 열어 주세요.";
+    };
+    if(p && p.then) p.then(done, done); else done();
+  }catch(e){}
+}
+/* 첫 사용자 터치 한 번으로 미리 깨워 둔다 — 자동재생 정책을 통과시키는 표준 방법 */
+(function(){
+  var once = function(){
+    try{ var c = ctx(); if(c && c.state !== "running") c.resume(); }catch(e){}
+  };
+  ["pointerdown","touchstart","keydown"].forEach(function(ev){
+    document.addEventListener(ev, once, true);
+  });
+})();
+function b2ab(b64){
+  var bin = atob(b64), n = bin.length, u = new Uint8Array(n);
+  for(var i=0;i<n;i++) u[i] = bin.charCodeAt(i);
+  return u.buffer;
+}
+/* 음성 바이트를 얻는다. PC = 박혀 있는 base64, 폰 = audio/<해시>.mp3 (서비스워커가 cache-first 로 준다) */
+function loadAB(text, ok, bad){
+  if(!PHONE){ ok(b2ab(AUDIO[text])); return; }
+  fetch("audio/" + AUDIO[text]).then(function(r){
+    if(!r || !r.ok) throw new Error("audio " + (r && r.status));
+    return r.arrayBuffer();
+  }).then(ok, function(){ showAudioMiss(); bad(); });
+}
+function showAudioMiss(){
+  var n = document.getElementById("audiohelp");
+  if(!n) return;
+  n.innerHTML = "\u{1F4F6} 음성을 못 받았어요. 인터넷에 연결된 상태에서 다시 눌러 주세요.";
+  n.style.display = "block";
+}
+/* ⭐⭐ 2026-10-29 — 음성이 겹치던 버그 (사용자 제보).
+   예전 play() 는 부를 때마다 새 BufferSource 를 만들고 **이미 울리는 소리를 멈추지 않았다.**
+   단어 퀴즈에서 판정 음성 → 0.8초 뒤 자동 넘김 → 다음 문항 자동 재생이 겹쳤고,
+   🔊 예문을 듣다 「바로 다음」을 눌러도 겹쳤다. 카드의 「대화 전체 듣기」는 다른 화면으로 가도 예약이 남아 울렸다.
+   → ① 새 재생 전에 stopAll() — 한 번에 한 소리만
+     ② 재생 요청마다 번호(playTok). 첫 재생은 decodeAudioData 를 기다리는데, 그사이 다른 요청이 오면
+        늦게 끝난 앞 디코딩은 소리를 내지 않는다
+     ③ 화면을 옮길 때(go · 카드 넘김 · 단어 다음) stopAll() + 대화 예약 취소
+     ④ audioBusyMs() — 지금 울리는 소리가 몇 ms 남았는지. 단어 퀴즈 자동 넘김이 그만큼 기다린다
+   ⚠️ 2026-09-18 의 「첫 재생 이중 발화」 수정(used 플래그)은 그대로 둔다 — 그 위에 더한 것이다. */
+var curSrcs = [], playTok = 0, playEndAt = 0;
+function stopAll(){
+  playTok++;
+  for(var i=0;i<curSrcs.length;i++){
+    try{ curSrcs[i].onended = null; curSrcs[i].stop(0); }catch(e){}
+    try{ curSrcs[i].disconnect(); }catch(e){}
+  }
+  curSrcs = [];
+  playEndAt = 0;
+}
+function audioBusyMs(){
+  if(!curSrcs.length || !actx) return 0;
+  var left = (playEndAt - actx.currentTime) * 1000;
+  return left > 0 ? left : 0;
+}
+function play(text, rate, onend){
+  if(!AUDIO[text]) return;
+  rate = rate || 1;
+  stopAll();
+  var tok = playTok;
+  wake(function(c){
+    var go = function(buf){
+      if(tok !== playTok) return;            /* 그사이 다른 재생·화면 이동이 있었다 — 늦게 온 소리는 버린다 */
+      try{
+        var s = c.createBufferSource();
+        s.buffer = buf;
+        s.playbackRate.value = rate;
+        var db = (typeof GAIN[text] === "number") ? GAIN[text] : 0;
+        var g = c.createGain();
+        g.gain.value = Math.pow(10, db/20);
+        s.connect(g); g.connect(c.destination);
+        s.onended = function(){
+          var k = curSrcs.indexOf(s); if(k >= 0) curSrcs.splice(k, 1);
+          if(tok === playTok && typeof onend === "function") onend();
+        };
+        curSrcs.push(s);
+        s.start(0);
+        playEndAt = c.currentTime + (buf.duration || 0) / rate;
+        /* start() 는 suspended 상태에서도 에러를 안 낸다 — 상태로 직접 확인한다 */
+        if(c.state !== "running"){ audioDead = true; showAudioHelp(); }
+        else { hideAudioHelp(); }
+      }catch(e){ console.warn("play fail", e && e.message); showAudioHelp(); }
+    };
+    if(bufs[text]){ go(bufs[text]); return; }
+    /* ⭐⭐ 2026-09-18 — 첫 재생이 두 번 울리던 버그: decodeAudioData 는 콜백·Promise 를 둘 다 발화할 수 있다.
+       어느 쪽이 먼저 오든 **한 번만** 처리한다(used). 받아쓰기 첫 청취가 +6dB 로 크던 원인이었다. */
+    try{
+      var used = false;
+      var once = function(b){ if(used) return; used = true; bufs[text] = b; go(b); };
+      var failed = function(){ if(used) return; used = true; showAudioHelp(); };
+      loadAB(text, function(ab){
+        try{
+          var p = c.decodeAudioData(ab, once, failed);
+          if(p && p.then) p.then(once, failed);
+        }catch(e){ console.warn("decode fail", e && e.message); failed(); }
+      }, function(){ used = true; });
+    }catch(e){ console.warn("decode fail", e && e.message); showAudioHelp(); }
+  });
+}
+function hasAudio(t){ return !!AUDIO[t]; }
+/* 대화 전체를 순서대로 — ⭐ 2026-10-29: 고정 간격(3.2초) 예약이 긴 턴과 겹치고 화면을 옮겨도 남던 것을 고쳤다.
+   이제 **앞 턴이 끝나면** 0.35초 뒤 다음 턴. 화면을 옮기거나 다른 소리를 틀면 이어지지 않는다. */
+var convoTimers = [], convoTok = 0;
+function cancelConvo(){
+  convoTok++;
+  for(var t=0;t<convoTimers.length;t++){ clearTimeout(convoTimers[t]); }
+  convoTimers = [];
+}
+function playConvo(idx){
+  cancelConvo();
+  var c = CARDS[idx];
+  if(!c || !c.cv) return;
+  var my = convoTok, k = 0;
+  var lines = [];
+  for(var i=0;i<c.cv.length;i++){ if(hasAudio(c.cv[i][1])) lines.push(c.cv[i][1]); }
+  var step = function(){
+    if(my !== convoTok || k >= lines.length) return;
+    var line = lines[k++];
+    play(line, 1, function(){ if(my === convoTok) convoTimers.push(setTimeout(step, 350)); });
+  };
+  step();
+}
+function quiet(){ stopAll(); cancelConvo(); }
+
+/* ---------- grading ---------- */
+var NUMW = {"0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six","7":"seven",
+"8":"eight","9":"nine","10":"ten","11":"eleven","12":"twelve","13":"thirteen","14":"fourteen",
+"15":"fifteen","20":"twenty","30":"thirty","40":"forty","50":"fifty"};
+var CONTR = {"ill":"i will","im":"i am","ive":"i have","id":"i would","idve":"i would have",
+"youre":"you are","youve":"you have","youll":"you will","youd":"you would",
+"hes":"he is","shes":"she is","its":"it is","were":"we are","weve":"we have","wed":"we would",
+"theyre":"they are","theyve":"they have","theyd":"they would","thats":"that is","whats":"what is",
+"heres":"here is","theres":"there is","hows":"how is","whos":"who is","wheres":"where is","lets":"let us","dont":"do not","doesnt":"does not",
+"didnt":"did not","cant":"cannot","couldnt":"could not","wont":"will not","wouldnt":"would not",
+"isnt":"is not","arent":"are not","wasnt":"was not","werent":"were not","havent":"have not",
+"hasnt":"has not","hadnt":"had not","shouldnt":"should not","aint":"is not"};
+function toks(s){
+  s = String(s == null ? "" : s);
+  s = s.replace(/[‘’ʼ′']/g, "");     /* apostrophes first */
+  s = s.toLowerCase();
+  s = s.replace(/[‐-―−]/g, " ").replace(/-/g, " ");
+  s = s.replace(/[^a-z0-9\s]/g, " ");
+  var raw = s.split(/\s+/), out = [];
+  for(var i=0;i<raw.length;i++){
+    var w = raw[i];
+    if(!w) continue;
+    if(CONTR[w]){ var pieces = CONTR[w].split(" "); for(var k=0;k<pieces.length;k++) out.push(pieces[k]); continue; }
+    if(NUMW[w]){ out.push(NUMW[w]); continue; }
+    out.push(w);
+  }
+  return out;
+}
+function norm(s){ return toks(s).join(" "); }
+/* 대문자 패턴 문항(q.cs)은 대소문자를 살려서 비교한다 */
+function normCS(s){
+  s = String(s == null ? "" : s);
+  s = s.replace(/[‘’ʼ′']/g, "");
+  s = s.replace(/[‐-―−]/g, " ").replace(/-/g, " ");
+  s = s.replace(/[^A-Za-z0-9\s]/g, " ");
+  return s.split(/\s+/).filter(function(w){ return !!w; }).join(" ");
+}
+function nrm(q, s){ return (q && q.cs) ? normCS(s) : norm(s); }
+function editDist(a, b){
+  var m = a.length, n = b.length, prev = [], cur = [], i, j;
+  for(j=0;j<=n;j++) prev[j] = j;
+  for(i=1;i<=m;i++){
+    cur[0] = i;
+    for(j=1;j<=n;j++){
+      cur[j] = Math.min(prev[j]+1, cur[j-1]+1, prev[j-1] + (a[i-1]===b[j-1] ? 0 : 1));
+    }
+    for(j=0;j<=n;j++) prev[j] = cur[j];
+  }
+  return prev[n];
+}
+function inList(q, a, list){
+  if(!list) return false;
+  var na = nrm(q, a);
+  for(var i=0;i<list.length;i++){ if(nrm(q, list[i]) === na) return true; }
+  return false;
+}
+function findTrap(q, a, traps){
+  if(!traps) return null;
+  var na = nrm(q, a);
+  for(var i=0;i<traps.length;i++){ if(nrm(q, traps[i][0]) === na) return traps[i]; }
+  return null;
+}
+/* ⭐⭐ 2026-11-23 — 사용자 검수(세션 26): 「내가 쓴 답과 화면이 말해 주는 것이 맞는가」.
+   고친 것 넷 —
+   ① 목록에 없는 답을 **전부 🟡**로 띄웠다(`cathch on` 도 「부분 정답」). → 정답과 겹치는 낱말이 절반 미만이면 ❌.
+   ② 받아쓰기·빈칸에서 「단어 1개 차이」라고만 하고 **어디가 다른지** 안 알려 줬다(`incase` 는 「2개 차이」로 셌다).
+      → 낱말 단위로 맞춰 보고 「빠짐 · 더 들어감 · 바뀜 · 띄어쓰기」를 그대로 보여 준다.
+   ③ 받아쓰기에서 **목표 표현은 정확한데** 다른 낱말 하나로 🟡 였다(채점에서는 O 로 교정해 왔다 — 화면과 채점이 어긋났다).
+      → 목표 표현(q.key 또는 q.expr)이 통째로 들어 있고 다른 곳이 3낱말 이하면 ✅ + 다른 곳 안내.
+   ④ 대문자 문항에서 `OSAKA` 에 「대문자가 틀렸습니다」— 재려던 첫 글자 대문자는 맞았다. → 첫 글자가 맞으면 ✅ + 표기 안내.
+   그리고 trap 에 세 번째 칸 `"X"` 를 적으면 🟡 가 아니라 ❌ 로 띄운다(뜻이 뒤집힌 답·다른 표현 — 채점에서 X 로 돌리던 것). */
+function tokDiff(aT, bT){
+  /* aT = 내 답 낱말, bT = 정답 낱말 → 정답 순서대로 묶음 목록 [{t:"miss"|"extra"|"swap"|"space", a:[…], b:[…]}] */
+  var m = aT.length, n = bT.length, L = [], i, j;
+  for(i=0;i<=m;i++){ L.push([]); for(j=0;j<=n;j++) L[i].push(0); }
+  for(i=m-1;i>=0;i--) for(j=n-1;j>=0;j--)
+    L[i][j] = aT[i] === bT[j] ? L[i+1][j+1] + 1 : Math.max(L[i+1][j], L[i][j+1]);
+  var out = [], A = [], B = [];
+  function flush(){
+    if(!A.length && !B.length) return;
+    var t = (A.length && B.length) ? (A.join("") === B.join("") ? "space" : "swap") : (A.length ? "extra" : "miss");
+    out.push({ t:t, a:A, b:B }); A = []; B = [];
+  }
+  i = 0; j = 0;
+  while(i < m || j < n){
+    if(i < m && j < n && aT[i] === bT[j]){ flush(); i++; j++; }
+    else if(j < n && (i >= m || L[i][j+1] >= L[i+1][j])){ B.push(bT[j]); j++; }
+    else { A.push(aT[i]); i++; }
+  }
+  flush();
+  return out;
+}
+function diffText(d){
+  var p = [];
+  for(var k=0;k<d.length;k++){
+    var x = d[k];
+    /* 낱말은 toks() 를 거쳐 a-z0-9 뿐이다 — ** 로 굵게(showRes 가 rich() 로 이스케이프한다) */
+    if(x.t === "space") p.push("띄어쓰기 **" + x.a.join(" ") + "** → **" + x.b.join(" ") + "**");
+    else if(x.t === "swap") p.push("바뀜 **" + x.a.join(" ") + "** → **" + x.b.join(" ") + "**");
+    else if(x.t === "miss") p.push("빠짐 **" + x.b.join(" ") + "**");
+    else p.push("더 들어감 **" + x.a.join(" ") + "**");
+  }
+  return p.join(" · ");
+}
+function diffSize(d){ var n = 0; for(var k=0;k<d.length;k++) n += Math.max(d[k].a.length, d[k].b.length, 1); return n; }
+function hasSeq(hay, nd){
+  if(!nd.length) return false;
+  for(var i=0;i+nd.length<=hay.length;i++){
+    var ok = true;
+    for(var k=0;k<nd.length;k++){ if(hay[i+k] !== nd[k]){ ok = false; break; } }
+    if(ok) return true;
+  }
+  return false;
+}
+/* 목표 표현 낱말 — q.key 가 있으면 그것, 없으면 q.expr 가 정답 안에 통째로 있을 때만 */
+function keyToks(q){
+  var acc = toks(q.acc[0]);
+  var k = toks(q.key || q.expr || "");
+  return (k.length && hasSeq(acc, k)) ? k : [];
+}
+/* 빈칸이 여러 개인 문항(q.blanks) — 답·정답을 「 / 」 로 나눠 칸마다 맞춰 본다 */
+function splitBl(s){ return String(s == null ? "" : s).split("/").map(function(x){ return x.trim(); }); }
+function blankReport(q, a){
+  var mine = splitBl(a), cands = [q.acc[0]].concat((q.alt||[]).map(function(x){ return x[0]; }));
+  var rows = [], nok = 0;
+  for(var k=0;k<q.blanks.length;k++){
+    var ok = false, want = splitBl(q.acc[0])[k] || "";
+    for(var c=0;c<cands.length;c++){ var w = splitBl(cands[c])[k]; if(w != null && nrm(q, w) === nrm(q, mine[k] || "")){ ok = true; break; } }
+    if(ok) nok++;
+    rows.push(q.blanks[k] + " " + (ok ? "✅" : "❌") + " " + (mine[k] || "—") + (ok ? "" : " (정답 **" + want + "**)"));
+  }
+  return { nok:nok, html: rows.join("<br>") };
+}
+function capFirstOK(a, b){
+  /* 낱말마다 첫 글자의 대소문자가 같은가(나머지 글자는 안 본다) */
+  var x = normCS(a).split(" "), y = normCS(b).split(" ");
+  if(x.length !== y.length) return false;
+  for(var i=0;i<x.length;i++){
+    var c = x[i].charAt(0), d = y[i].charAt(0);
+    if((c === c.toUpperCase()) !== (d === d.toUpperCase())) return false;
+  }
+  return true;
+}
+function judge(q, a){
+  if(q.t === "mc" || q.t === "match"){
+    return (String(a).trim() === String(q.acc[0]).trim())
+      ? { r:"CORRECT", why:"" }
+      : { r:"WRONG", why:"정답: " + q.acc[0] };
+  }
+  if(!String(a||"").replace(/[\/—\s]/g, "")) return { r:"WRONG", why:"정답: " + q.acc[0] };
+  if(inList(q, a, q.acc)) return { r:"CORRECT", why: q.blanks ? blankReport(q, a).html : "" };
+  if(inList(q, a, (q.alt||[]).map(function(x){ return x[0]; }))){
+    var hit = null;
+    for(var i=0;i<(q.alt||[]).length;i++){ if(nrm(q, q.alt[i][0]) === nrm(q, a)) hit = q.alt[i]; }
+    return { r:"CORRECT", why: hit ? hit[1] : "" };
+  }
+  var tr = findTrap(q, a, q.trap);
+  if(tr) return { r: tr[2] === "X" ? "WRONG" : "CLOSE", why: tr[1] + " · 정답: " + q.acc[0] };
+  if(q.cs && norm(a) === norm(q.acc[0])){
+    if(capFirstOK(a, q.acc[0]))
+      return { r:"CORRECT", why:"첫 글자 대문자 ✓ — 다만 문장 안에서는 나머지 글자를 소문자로 씁니다: **" + q.acc[0] + "**" };
+    return { r:"CLOSE", why:"단어는 맞지만 **첫 글자** 대문자가 틀렸습니다 · 정답: " + q.acc[0] };
+  }
+  if(q.blanks){
+    var br = blankReport(q, a);
+    if(br.nok > 0) return { r:"CLOSE", why: br.html };
+    return { r:"WRONG", why: br.html };
+  }
+  var aT = toks(a), bT = toks(q.acc[0]), d = tokDiff(aT, bT), dn = diffSize(d), kt = keyToks(q);
+  if(q.t === "dict"){
+    if(kt.length && hasSeq(aT, kt) && dn <= 3)
+      return { r:"CORRECT", why:"목표 표현 **" + q.expr + "** ✓ · 들은 문장과 다른 곳 — " + diffText(d) };
+    if(dn <= 3) return { r:"CLOSE", why:"들은 문장과 다른 곳 — " + diffText(d) + "<br>원문: " + q.acc[0] };
+    return { r:"WRONG", why:"원문: " + q.acc[0] };
+  }
+  /* 빈칸·회화·문법 — 목록에 없는 답.
+     🟡 는 셋만: 철자 한 글자 · 목표 표현이 통째로 들어 있음 · 한 낱말만 다름. 나머지는 ❌ + 다른 곳 안내 */
+  var na = norm(a), nb = norm(q.acc[0]);
+  if(nb.length >= 4 && editDist(na, nb) <= 1)
+    return { r:"CLOSE", why:"철자가 한 글자 다릅니다 · 정답: " + q.acc[0] };
+  if(kt.length && hasSeq(aT, kt))
+    return { r:"CLOSE", why:"목표 표현 **" + q.expr + "** ✓ · 정답과 다른 곳 — " + diffText(d) + " · 정답: " + q.acc[0] };
+  /* ⭐ 2026-11-25 — 정답이 한두 낱말이면 「한 낱말만 다름」은 **통째로 다른 답**이다(세션 27 문법 2 `answer` 가 🟡 로 떴다).
+     정답이 세 낱말 이상일 때만 「한 낱말 차이」를 🟡 로 본다(`keep on eye on` 같은 것). */
+  /* 단, 정답 낱말이 다 있고 **한 낱말만 더 들어간** 답(check it out · wandered around)은 짧은 정답이어도 🟡 */
+  var onlyExtra = (d.length === 1 && d[0].t === "extra");
+  if(dn <= 1 && (bT.length >= 3 || onlyExtra))
+    return { r:"CLOSE", why:"한 낱말이 다릅니다 — " + diffText(d) + " · 정답: " + q.acc[0] };
+  var share = 0, used = {};
+  for(var x=0;x<aT.length;x++){
+    for(var y=0;y<bT.length;y++){ if(!used[y] && aT[x] === bT[y]){ used[y] = 1; share++; break; } }
+  }
+  return { r:"WRONG", why: (share ? "정답과 다른 곳 — " + diffText(d) + " · " : "") + "정답: " + q.acc[0] };
+}
+function mark(r){ return r === "CORRECT" ? "✅" : (r === "CLOSE" ? "\u{1F7E1}" : "❌"); }
+
+/* ---------- helpers ---------- */
+function esc(s){
+  return String(s == null ? "" : s)
+    .replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")
+    .replace(/"/g,"&quot;").replace(/'/g,"&#39;");
+}
+/* ⭐ 2026-08-26 — onclick 속성 안에 JS 문자열 리터럴을 넣을 때는 반드시 이걸 쓴다.
+   JSON.stringify 만 쓰면 큰따옴표가 그대로 나가서
+       onclick="play("What brings you here?")"
+   가 되고, HTML 은 첫 따옴표에서 속성값을 끊는다 → onclick 에 play( 하나만 남는다.
+   클릭하면 "Uncaught SyntaxError: Unexpected end of input" 만 나고 소리가 안 난다.
+   8/24 에 받아쓰기가 백지가 된 것도, 8/26 에 「표현만 듣기 / 원문 문장 듣기」가
+   먹통이던 것도 전부 이것 때문이었다. esc() 로 &quot; 로 바꿔 두면
+   HTML 이 속성값을 먼저 디코드한 뒤 JS 로 넘기므로 정상 동작한다. */
+function aj(s){ return esc(JSON.stringify(String(s == null ? "" : s))); }
+/* ⭐⭐ 2026-09-19 (2차) — `&nbsp;` 가 **글자로** 보이던 것 (사용자 지적).
+   `esc()` 가 `&` → `&amp;` 로 바꾸므로 작성자가 쓴 `&nbsp;` 는 `&amp;nbsp;` 가 되어
+   화면에 「&nbsp;」라는 **글자 여섯 개**로 찍힌다. `q` 가 raw 이던 때는 멀쩡했으므로
+   **`rich()` 도입이 만든 회귀**다. → 이스케이프된 엔티티를 되살린다(`<b>`·`<br>` 와 같은 방식).
+   ⚠️ **안전하다** — `&lt;` 나 `&#60;` 이 되살아나도 그것은 **글자 `<`** 로 렌더될 뿐이고,
+      브라우저는 **엔티티에서 나온 `<` 로 태그를 열지 않는다.**
+   ⚠️⚠️ **되살리는 순서가 중요하다.** `rich()` 에서는 반드시 `<b>`·`<br>` 를 되살린 **뒤에** 돌린다.
+      먼저 돌리면 작성자가 글자로 보이길 바라고 쓴 `&lt;b&gt;` 가 `&lt;b&gt;` 로 되살아나고,
+      그 뒤 b/br 규칙에 걸려 **진짜 태그가 열린다.** 순서를 바꾸지 말 것. */
+function unesc(t){
+  return String(t).replace(/&amp;(nbsp|amp|lt|gt|quot|apos|#\d+|#[xX][0-9A-Fa-f]+);/g, "&$1;");
+}
+/* ⭐ md() — 2026-09-05. note·trap 설명은 `**굵게**` 마크다운으로 써 왔는데 esc() 만 거쳐서
+   화면에는 별표가 그대로 찍혔다(강조가 오히려 노이즈였다). **먼저 이스케이프한 뒤** 별표만 <b> 로 바꾼다.
+   ⚠️ 순서를 바꾸지 말 것 — 원문에 태그가 있어도 이미 &lt; 로 죽어 있다. */
+function md(s){
+  return unesc(esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>"));
+}
+/* ⭐⭐ 2026-09-19 — 문제문에 `<b>` 가 **글자로** 보이던 것 (사용자 지적).
+   원인은 자리마다 처리가 달랐던 것이다: `q` 는 HTML 을 그대로 넣었고(태그가 살고),
+   `qk` 는 `esc()` 를 거쳤다(태그가 죽어 글자로 찍힌다). qdata 는 양쪽에 `<b>` 를 쓰므로
+   **같은 표기가 한쪽에서만 깨졌다.** 작성자가 `<b>` 를 쓰든 `**` 를 쓰든 굵게 나오게 한다.
+   ⚠️ 허용 태그는 **b·br 뿐**이고 나머지는 전부 이스케이프된 채 남는다 — 작성자가 실수로
+   넣은 태그가 화면을 깨뜨릴 수 없다. `q`·`qk`·`chk`·`note` 전부 이것을 쓴다. */
+function rich(s){
+  var t = esc(s).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>");
+  t = t.replace(/&lt;(\/?)(b|br)\s*\/?&gt;/gi, function(m, sl, tag){
+    return "<" + sl + tag.toLowerCase() + ">";
+  });
+  /* ⭐ 2026-11-23 — 해설·trap·홈 문구에 쓴 `영어` 백틱이 **글자 그대로** 찍혔다(검수 · 홈 화면 캡처).
+     백틱 한 쌍을 영어 표시 글씨(.cd)로 바꾼다. 안의 글자는 이미 이스케이프돼 있다. */
+  t = t.replace(/`([^`]+)`/g, '<span class="cd">$1</span>');
+  return unesc(t);      /* ⚠️ 반드시 b/br 을 되살린 **뒤** — 위 unesc() 주석 참조 */
+}
+/* ⭐⭐ 2026-09-19 — 「📘 이 문항에서 볼 것」이 한 덩어리라 안 읽히던 것 (사용자 지적).
+   해설은 대개 ⭐(잘된 것) · ⚠️(주의) · 🔎(진단) · 💡(팁) 네 갈래인데 전부 한 문단에 붙어 있었다.
+   **그 표시 앞에서 문단을 끊는다** — 작성자가 qdata 를 고칠 필요가 없다.
+   ⚠️ `⭐⭐⭐` 처럼 겹친 것은 **한 덩어리로** 잡아야 문단이 세 개로 쪼개지지 않는다.
+   ⚠️⚠️ **구분자 문자를 쓰지 말 것** (2026-09-19 · 첫 구현은 NUL(U+0000)을 끼워 넣고 split 했다).
+   HTML 파서는 `<script>` 안의 U+0000 을 U+FFFD 로 바꾸는데, 넣는 쪽과 쪼개는 쪽이 **같이** 바뀌어
+   jsdom 에서는 멀쩡히 돈다. 그런데 업로드 경로나 미니파이어가 제어문자를 **제거**하면
+   `split("")` 이 되어 **글자마다 쪼개진다.** 검증을 통과한 채로 화면만 깨지는 종류다.
+   → 아예 문자열을 건드리지 않고 **표시의 위치만 찾아 잘라낸다.** */
+/* ⭐ 2026-11-25 — 결과 화면 해설 줄이기(사용자: 「필요 없는 말 제거」).
+   ⭐·🔎 문단은 **문항을 왜 이렇게 냈는지**(첫 출제 · 졸업 후보 · 몇 월부터 밀림)라 공부에 쓸모가 없다 → 뺀다.
+   ⚠️(지난번 내 실수) · 💡(기억할 것) · ✅ · 🔧 만 남긴다.
+   그리고 바로 위 뜻 상자(.gloss)가 이미 보여 주는 「💡 **표현** = 뜻 ·」 머리는 지운다(같은 뜻이 두 번 나왔다). */
+function noteForRes(q){
+  var t = String(q.note || "");
+  if(!t) return "";
+  var re = /(?:⭐|⚠️|🔎|💡|✅|🔧)+/g, starts = [], m;
+  while((m = re.exec(t)) !== null) starts.push(m.index);
+  if(!starts.length || starts[0] !== 0) starts.unshift(0);
+  var keep = [], gloss = !!(q.mean && q.t !== "dict");
+  for(var i=0;i<starts.length;i++){
+    var p = t.slice(starts[i], i + 1 < starts.length ? starts[i + 1] : t.length).trim();
+    if(!p || /^(⭐|🔎)/.test(p)) continue;
+    if(gloss && /^💡/.test(p)){
+      var head = p.match(/^💡\s*\*\*([^*]+)\*\*\s*=\s*[^·]*(·\s*)?/);
+      if(head && norm(head[1]) === norm(q.expr)){
+        p = p.slice(head[0].length).trim();
+        if(!p) continue;
+        p = "💡 " + p;
+      }
+    }
+    keep.push(p);
+  }
+  return keep.join(" ");
+}
+function noteHTML(s){
+  var t = String(s == null ? "" : s);
+  var re = /(?:⭐|⚠️|🔎|💡|✅|🔧)+/g, starts = [], m;
+  /* 겹친 표시(⭐⭐⭐)는 `+` 가 한 덩어리로 잡으므로 위치가 하나만 잡힌다 */
+  while((m = re.exec(t)) !== null) starts.push(m.index);
+  if(!starts.length || starts[0] !== 0) starts.unshift(0);
+  var out = "";
+  for(var i=0;i<starts.length;i++){
+    var end = (i + 1 < starts.length) ? starts[i + 1] : t.length;
+    var p = t.slice(starts[i], end).trim();
+    if(p) out += "<p>" + rich(p) + "</p>";
+  }
+  return out;
+}
+/* 받아쓰기 「N단어」 — 사용자가 실제로 칠 단어 수. 공백으로만 자른다. */
+function wordCount(s){
+  var t = String(s == null ? "" : s).trim();
+  return t ? t.split(/\s+/).filter(function(w){ return w !== "/"; }).length : 0;
+}
+function badge(n){
+  return n > 0
+    ? '<span class="badge rep">\u{1F501} ' + (n+1) + '번째</span>'
+    : '<span class="badge new">\u{1F195} 처음</span>';
+}
+/* ⭐ 2026-08-25 — S.ans 키가 아니라 **QS 를 순회**한다.
+   옛 코드는 저장분에 남은 문항까지 세서, 문항 수가 줄면 26/20 = 130점 같은 게 나왔다. */
+function answered(){
+  var n=0;
+  for(var i=0;i<QS.length;i++){ if(S.ans[QS[i].id]) n++; }
+  return n;
+}
+function score(){
+  var ok=0;
+  for(var i=0;i<QS.length;i++){
+    var r = S.ans[QS[i].id];
+    if(r && r.r === "CORRECT") ok++;
+  }
+  return ok;
+}
+function quizDone(){ return answered() >= QS.length; }
+function toTop(){ try{ window.scrollTo(0,0); }catch(e){} }
+function go(v){ quiet(); view = v; render(); toTop(); }
+
+/* ---------- home ---------- */
+var NOCARDS = (CARDS.length === 0);   /* 신규 0개인 회차 — 복습만 */
+/* 문항 구성은 회차마다 다르다 — 「표현 22 · 문법 4」를 글자로 박아 두지 말 것 */
+var NGRAM = (function(){ var n=0; for(var i=0;i<QS.length;i++){ if(QS[i].cls === "문법") n++; } return n; })();
+var NEXPR = QS.length - NGRAM;
+function renderHome(){
+  var c1 = NOCARDS ? '<span class="st done">— 건너뜀</span>'
+        : (S.cardsDone ? '<span class="st done">✅ 완료</span>'
+        : (S.cardIdx > 0 ? '<span class="st prog">' + S.cardIdx + ' / ' + CARDS.length + '</span>'
+                         : '<span class="st wait">⬜ 대기</span>'));
+  var na = answered();
+  var c2 = quizDone() ? '<span class="st done">✅ 완료</span>'
+        : (na > 0 ? '<span class="st prog">' + na + ' / ' + QS.length + '</span>'
+                  : '<span class="st wait">⬜ 대기</span>');
+  var c3 = quizDone() ? '<span class="st prog">지금 하세요</span>' : '<span class="st wait">\u{1F512} 잠김</span>';
+
+  var h = '';
+  if(PHONE) h += '<a class="backlink" href="./">← 단어집</a>';
+  h += '<h1>English Today</h1>';
+  h += '<div class="sub">' + SESSLABEL + ' · ' + META.sub + '</div>';
+  /* ⚠️ 2026-09-19 — 여기도 raw 였다. `q`/`qk` 와 **같은 함정**이라 `rich()` 로 통일한다.
+     PREV 에 `**굵게**` 를 쓰면 글자로 보이고, `<b>` 를 쓰면 살아서 — 작성자가 어느 쪽을 쓰느냐에 따라
+     결과가 달라졌다. 이제 어느 쪽을 써도 굵게 나온다. */
+  h += '<div class="prevline">' + rich(META.prev) + '</div>';
+  if(stateDropped){
+    h += '<div class="prevline"><b>⚠️ 이 회차 문항이 다시 만들어져서 이전 진행 기록을 지웠습니다.</b> '
+       + '옛 답을 다른 문항에 붙이면 결과가 어긋나기 때문입니다 — 1번 문항부터 다시 시작해 주세요.</div>';
+  }
+  /* ⭐ 2026-10-12 — 단어 트랙 탭. 단어가 없는 회차는 탭을 안 띄운다(예전 화면 그대로). */
+  if(HASW){
+    var wa = wAnswered();
+    h += '<div class="tabs" role="tablist">'
+       + '<button class="tab' + (tab === "s" ? ' on' : '') + '" role="tab" onclick="setTab(\'s\')">문장'
+       + '<span>' + (quizDone() ? '✅' : na + '/' + QS.length) + '</span></button>'
+       + '<button class="tab' + (tab === "w" ? ' on' : '') + '" role="tab" onclick="setTab(\'w\')">단어'
+       + '<span>' + (wDone() ? '✅' : wa + '/' + WQ.length) + '</span></button></div>';
+    if(wDropped){
+      h += '<div class="prevline"><b>⚠️ 이 회차 단어 퀴즈가 다시 만들어져서 이전 단어 진행 기록을 지웠습니다.</b> '
+         + '단어 퀴즈는 처음부터 다시 풀어 주세요(문장 쪽 진행은 그대로입니다).</div>';
+    }
+  }
+  if(HASW && tab === "w"){
+    var wa2 = wAnswered(), wst = wStat();
+    var w1 = !WCARDS.length ? '<span class="st done">— 건너뜀</span>'
+           : (WS.cardsDone ? '<span class="st done">✅ 완료</span>'
+           : (WS.cardIdx > 0 ? '<span class="st prog">' + WS.cardIdx + ' / ' + WCARDS.length + '</span>'
+                             : '<span class="st wait">⬜ 대기</span>'));
+    var w2 = wDone() ? '<span class="st done">✅ 완료</span>'
+           : (wa2 > 0 ? '<span class="st prog">' + wa2 + ' / ' + WQ.length + '</span>' : '<span class="st wait">⬜ 대기</span>');
+    h += !WCARDS.length
+       ? '<div class="step" aria-disabled="true"><div class="no">1</div><div class="ttl"><b>새 단어 카드</b>'
+         + '<span>이번 회차는 새 단어 없음 · 건너뜁니다</span></div>' + w1 + '</div>'
+       : '<div class="step" onclick="go(\'wcards\')"><div class="no">1</div><div class="ttl"><b>새 단어 카드</b>'
+         + '<span>카드 ' + WCARDS.length + '장 넘기기</span></div>' + w1 + '</div>';
+    h += '<div class="step" onclick="go(\'wquiz\')"><div class="no">2</div><div class="ttl"><b>단어 퀴즈</b>'
+       + '<span>' + WQ.length + '문항 (새 ' + wst.nNew + ' · 복습 ' + (WQ.length - wst.nNew)
+       + (wNWrite() ? ' · 쓰기 ' + wNWrite() : '') + ')</span></div>' + w2 + '</div>';
+  } else {
+  h += NOCARDS
+     ? '<div class="step" aria-disabled="true"><div class="no">1</div><div class="ttl"><b>새 표현 학습</b>'
+       + '<span>이번 회차는 새 표현 없음 · 건너뜁니다</span></div>' + c1 + '</div>'
+     : '<div class="step" onclick="go(\'cards\')"><div class="no">1</div><div class="ttl"><b>새 표현 학습</b>'
+       + '<span>카드 ' + CARDS.length + '장 넘기기</span></div>' + c1 + '</div>';
+  h += '<div class="step" onclick="go(\'quiz\')"><div class="no">2</div><div class="ttl"><b>복습 문제</b>'
+     + '<span>' + (QC.length ? '빠른 확인 ' + QC.length + ' + ' : '') + QS.length + '문항 (표현 ' + NEXPR + ' · 문법 ' + NGRAM + ')</span></div>' + c2 + '</div>';
+  }
+  h += quizDone()
+     ? '<div class="step" onclick="go(\'send\')"><div class="no">3</div><div class="ttl"><b>결과를 채팅으로 보내기</b><span>텍스트를 복사해 채팅에 붙여넣기</span></div>' + c3 + '</div>'
+     : '<div class="step" aria-disabled="true"><div class="no">3</div><div class="ttl"><b>결과를 채팅으로 보내기</b><span>② 을 끝내면 열립니다</span></div>' + c3 + '</div>';
+  /* ⭐ 2026-11-25 — 「이번 회차 남은 것」 상자와 맨 아래 안내 문단을 뺐다(사용자: 필요 없는 말 제거).
+     남은 양은 탭(문장 n/26 · 단어 n/60)과 단계 상태가 이미 보여 주고, 붙여넣기 안내는 ③ 화면에 있다. */
+  app.innerHTML = h;
+}
+
+/* ---------- step 1 : cards ---------- */
+/* ⭐ 2026-10-29 — 카드 확인. 세션 22 에 카드로만 한 번 본 신규 다섯이 사흘 뒤 첫 출제에서 1/5 였다.
+   단어 트랙처럼 카드를 다 넘기면 그 자리에서 뜻 고르기를 1문항씩 한다(기록만 · SRS 에는 안 넣음).
+   build.py 가 카드마다 c.chk = {opt:[뜻 넷], ans:뜻} 를 만든다. 결과 텍스트에 [카드확인] 구역으로 붙는다. */
+var ccLock = false;
+function ccList(){ var a=[]; for(var i=0;i<CARDS.length;i++){ if(CARDS[i].chk) a.push(CARDS[i]); } return a; }
+function ccFirst(){ var a = ccList(); for(var i=0;i<a.length;i++){ if(!S.cc[a[i].w]) return i; } return -1; }
+function ccPick(el){
+  if(ccLock) return;
+  var a = ccList(), i = ccFirst(); if(i < 0) return;
+  var c = a[i], v = el.getAttribute("data-v"), r = (v === c.chk.ans) ? "O" : "X";
+  if(!S.cc[c.w]) S.cc[c.w] = { a:v, r:r };
+  saveState(); ccLock = true;
+  var ns = app.querySelectorAll(".ccopt");
+  for(var k=0;k<ns.length;k++){
+    ns[k].disabled = true;
+    var x = ns[k].getAttribute("data-v");
+    if(x === c.chk.ans) ns[k].className = "opt ccopt wok"; else if(x === v) ns[k].className = "opt ccopt wbad";
+  }
+  var fb = document.getElementById("ccfb");
+  if(fb) fb.innerHTML = '<div class="res ' + (r === "O" ? "ok" : "bad") + '"><b>' + (r === "O" ? "✅ 정답" : "❌ 오답 — 정답 · " + esc(c.chk.ans)) + '</b></div>';
+  setTimeout(function(){ ccLock = false; if(view === "cards") render(); }, r === "O" ? 800 : 1800);
+}
+function renderCardCheck(){
+  var a = ccList(), i = ccFirst(), c = a[i];
+  var h = '<div class="row spread"><div class="muted">STEP ① 카드 확인 · ' + (i+1) + ' / ' + a.length + '</div>'
+        + '<button class="btn sm" onclick="go(\'home\')">홈</button></div>';
+  h += '<div class="card"><span class="badge new">\u{1F195} 방금 본 표현</span>';
+  h += '<div class="weng">' + esc(c.w) + '</div>';
+  h += '<div class="qk">뜻을 고르세요 — 맞혀도 틀려도 다음 회차에 바로 다시 나옵니다.</div><div id="opts">';
+  for(var k=0;k<c.chk.opt.length;k++){
+    h += '<button class="opt ccopt" data-v="' + esc(c.chk.opt[k]) + '" onclick="ccPick(this)"><span class="wkey">' + (k+1) + '</span> ' + esc(c.chk.opt[k]) + '</button>';
+  }
+  h += '</div><div id="ccfb"></div></div>';
+  app.innerHTML = h;
+  if(hasAudio(c.w)) play(c.w);
+}
+function ccLines(){
+  var a = ccList(), L = [], ok = 0, n = 0;
+  for(var i=0;i<a.length;i++){ var r = S.cc[a[i].w]; if(r){ n++; if(r.r === "O") ok++; } }
+  if(!n) return L;
+  L.push("[카드확인] " + SESSLABEL + " · " + ok + "/" + n);
+  for(var j=0;j<a.length;j++){
+    var x = S.cc[a[j].w]; if(!x) continue;
+    L.push("C" + (j+1) + " | " + a[j].w + " | " + String(x.a).replace(/\|/g, "/") + " | " + (x.r === "O" ? "✅" : "❌ (정답: " + a[j].chk.ans + ")"));
+  }
+  return L;
+}
+function renderCards(){
+  if(S.cardIdx >= CARDS.length && ccFirst() >= 0){ return renderCardCheck(); }
+  if(S.cardIdx >= CARDS.length){
+    S.cardsDone = true; saveState();
+    var h0 = '<h1>✅ 카드 ' + CARDS.length + '장 완주</h1>';
+    h0 += '<div class="sub">STEP ② 복습 문제로 넘어가세요.</div>';
+    h0 += '<div class="nav"><button class="btn" onclick="S.cardIdx=0;render()">다시 보기</button>'
+        + '<button class="btn pri" onclick="go(\'quiz\')">복습 문제 시작</button></div>';
+    h0 += '<div class="nav"><button class="btn" onclick="go(\'home\')">홈으로</button></div>';
+    app.innerHTML = h0; return;
+  }
+  var c = CARDS[S.cardIdx];
+  var h = '<div class="row spread"><div class="muted">STEP ① 새 표현 · ' + (S.cardIdx+1) + ' / ' + CARDS.length + '</div>'
+        + '<button class="btn sm" onclick="go(\'home\')">홈</button></div>';
+  h += '<div class="bar"><i style="width:' + Math.round((S.cardIdx+1)/CARDS.length*100) + '%"></i></div>';
+  h += '<div class="card">';
+  h += '<span class="cls cls-' + c.cls + '">' + c.cls + '</span>' + badge(0);
+  h += '<div class="eng">' + esc(c.w) + '</div>';
+  h += '<div class="ipa">' + esc(c.ipa) + ' · ' + esc(c.kr) + '</div>';
+  if(hasAudio(c.w) || hasAudio(c.ex)){
+    h += '<div class="row">';
+    if(hasAudio(c.w)) h += '<button class="btn sm" onclick="play(' + aj(c.w) + ')">▶ 표현</button>';
+    if(hasAudio(c.ex)) h += '<button class="btn sm" onclick="play(' + aj(c.ex) + ')">▶ 예문</button>';
+    if(hasAudio(c.ex)) h += '<button class="btn sm" onclick="play(' + aj(c.ex) + ',0.75)">\u{1F422} 느리게</button>';
+    h += '</div>';
+    h += audioHelpHtml();
+  }else{
+    h += '<div class="silent">\u{1F507} 이 표현은 아직 음성이 없어요 — <b>_음성생성.py</b> 를 더블클릭하면 만들어집니다.</div>';
+  }
+  h += '<div class="mean">' + esc(c.mean) + '</div>';
+  h += '<div class="ex"><div class="e">' + esc(c.ex) + '</div><div class="k">' + esc(c.exk) + '</div></div>';
+  if(c.cv && c.cv.length){
+    h += '<div class="convo">';
+    var withAudio = 0;
+    for(var i=0;i<c.cv.length;i++){
+      var line = c.cv[i][1];
+      h += '<div class="turn"><span class="sp">' + esc(c.cv[i][0]) + '</span>' + esc(line);
+      if(hasAudio(line)){
+        withAudio++;
+        h += ' <button class="btn sm tiny" onclick="play(' + aj(line) + ')">▶</button>'
+           + ' <button class="btn sm tiny" onclick="play(' + aj(line) + ',0.75)">\u{1F422}</button>';
+      }
+      h += '<div class="k" style="margin-left:34px">' + esc(c.cv[i][2]) + '</div></div>';
+    }
+    if(withAudio === c.cv.length && withAudio > 0){
+      h += '<div class="row" style="margin-top:8px"><button class="btn sm" onclick="playConvo(' + S.cardIdx + ')">▶ 대화 전체 듣기</button></div>';
+    }
+    h += '</div>';
+  }
+  h += '</div>';
+  h += '<div class="nav">';
+  h += '<button class="btn"' + (S.cardIdx === 0 ? ' disabled' : '') + ' onclick="prevCard()">← 이전</button>';
+  h += '<button class="btn pri" onclick="nextCard()">' + (S.cardIdx === CARDS.length-1 ? '카드 끝내기' : '다음 →') + '</button>';
+  h += '</div>';
+  app.innerHTML = h;
+  if(hasAudio(c.w)) play(c.w);
+}
+function nextCard(){ quiet(); S.cardIdx++; saveState(); render(); toTop(); }
+function prevCard(){ if(S.cardIdx>0){ quiet(); S.cardIdx--; saveState(); render(); toTop(); } }
+
+/* ---------- step 2 : quiz ---------- */
+function firstUnanswered(){
+  var pool = S.retry || null;
+  for(var i=0;i<QS.length;i++){
+    var id = QS[i].id;
+    if(pool){
+      if(pool.indexOf(id) < 0) continue;
+      if(!S.re[id]) return i;          /* 재시도 모드 — 재시도 기록이 없는 것 */
+    } else {
+      if(!S.ans[id]) return i;          /* 본 풀이 — 첫 제출이 없는 것 */
+    }
+  }
+  return -1;
+}
+/* ---------- ⭐ 2026-11-25 문장 1단계 빠른 확인 ----------
+   ② 복습 앞에 1단계(오래 밀린 순) 표현의 뜻 고르기 10문항. 맞으면 2단계로(grade_quick.py) · 점수(26문항)와 무관.
+   자동으로 넘어가지 않는다(단어 퀴즈와 같다 — 사용자: 자동 넘김 불편). 숫자 1~4 로 고르고 Enter 로 다음. */
+var qcLock = false;
+function qcAnswered(){ var n=0; for(var i=0;i<QC.length;i++){ if(S.qc[QC[i].id]) n++; } return n; }
+function qcFirst(){ for(var i=0;i<QC.length;i++){ if(!S.qc[QC[i].id]) return i; } return -1; }
+function qcPick(el){
+  if(qcLock) return;
+  var i = qcFirst(); if(i < 0) return;
+  var c = QC[i], v = el.getAttribute("data-v"), r = (v === c.ans) ? "O" : "X";
+  S.qc[c.id] = { a:v, r:r }; saveState(); qcLock = true;
+  var ns = app.querySelectorAll(".qcopt");
+  for(var k=0;k<ns.length;k++){
+    ns[k].disabled = true;
+    var x = ns[k].getAttribute("data-v");
+    if(x === c.ans) ns[k].className = "opt qcopt wok"; else if(x === v) ns[k].className = "opt qcopt wbad";
+  }
+  var fb = document.getElementById("qcfb");
+  if(fb){
+    var h = '<div class="res ' + (r === "O" ? "ok" : "bad") + '"><b>' + (r === "O" ? "✅ 정답" : "❌ 오답") + '</b><br><b>'
+          + esc(c.expr) + '</b> — ' + esc(c.ans);
+    if(c.ex) h += '<div class="ex" style="margin-top:8px"><div class="e">' + esc(c.ex) + '</div><div class="k">' + esc(c.exk || "") + '</div></div>';
+    h += '</div><div class="row" style="margin-top:8px">';
+    if(c.ex && hasAudio(c.ex)) h += '<button class="btn sm" onclick="play(' + aj(c.ex) + ')">\u{1F50A} 예문</button>';
+    h += '</div><div class="nav"><button class="btn pri" id="qcnext" onclick="qcNext()">다음 →</button></div>';
+    fb.innerHTML = h;
+  }
+}
+function qcNext(){ qcLock = false; quiet(); if(view === "quiz") render(); }
+function renderQC(){
+  qcLock = false;
+  var i = qcFirst(), c = QC[i];
+  var h = '<div class="row spread"><div class="muted">STEP ② 빠른 확인 · ' + (i+1) + ' / ' + QC.length + '</div>'
+        + '<button class="btn sm" onclick="go(\'home\')">홈</button></div>';
+  h += '<div class="bar"><i style="width:' + Math.round(i/QC.length*100) + '%"></i></div>';
+  h += '<div class="card"><span class="badge rep">\u{1F501} 한동안 못 본 표현</span>';
+  h += '<div class="weng">' + esc(c.expr) + '</div>';
+  if(hasAudio(c.expr)) h += '<div class="row"><button class="btn sm" onclick="play(' + aj(c.expr) + ')">\u{1F50A} 다시 듣기</button></div>';
+  h += '<div class="qk">뜻을 고르세요 — 맞히면 다음엔 직접 쓰는 문제로 올라갑니다.</div><div id="opts">';
+  for(var k=0;k<c.opt.length;k++){
+    h += '<button class="opt qcopt" data-v="' + esc(c.opt[k]) + '" onclick="qcPick(this)"><span class="wkey">' + (k+1) + '</span> ' + esc(c.opt[k]) + '</button>';
+  }
+  h += '</div><div id="qcfb"></div></div>';
+  app.innerHTML = h;
+  if(hasAudio(c.expr)) play(c.expr);
+}
+function qcLines(){
+  var L = [], ok = 0, n = 0;
+  for(var i=0;i<QC.length;i++){ var r = S.qc[QC[i].id]; if(r){ n++; if(r.r === "O") ok++; } }
+  if(!n) return L;
+  L.push("[빠른확인] " + SESSLABEL + " · " + ok + "/" + n);
+  for(var j=0;j<QC.length;j++){
+    var x = S.qc[QC[j].id]; if(!x) continue;
+    L.push(QC[j].id + " | " + QC[j].expr + " | " + String(x.a).replace(/\|/g, "/") + " | " + (x.r === "O" ? "✅" : "❌ (정답: " + QC[j].ans + ")"));
+  }
+  return L;
+}
+document.addEventListener("keydown", function(e){
+  if(view !== "quiz" || S.retry || !QC.length) return;
+  if(qcLock && e.key === "Enter"){ e.preventDefault(); qcNext(); return; }
+  if(qcLock || qcFirst() < 0) return;
+  var n = parseInt(e.key, 10);
+  if(n >= 1 && n <= 4){ var b = app.querySelectorAll(".qcopt")[n-1]; if(b){ e.preventDefault(); qcPick(b); } }
+});
+/* ⭐ 2026-11-18 — 세션 23·24 에 새 표현 카드를 두 회차 연속 건너뛰었다(0/2). 카드 확인도 못 거쳐 첫 출제가 약했다.
+   카드를 안 본 채 문제를 처음 시작하면 한 번 묻는다. 「건너뛰기」를 누르면 그 회차엔 다시 안 묻는다. */
+var cardNag = false;
+function renderQuiz(){
+  if(!NOCARDS && !S.cardsDone && answered() === 0 && qcAnswered() === 0 && !cardNag){
+    var h0 = '<div class="card"><h2>\u{1F195} 새 표현 카드 ' + CARDS.length + '장이 남았어요</h2>'
+           + '<div class="sub">카드를 넘기면 바로 <b>뜻 확인</b>이 나오고, 다음 회차 첫 시험이 훨씬 쉬워집니다(1~2분).</div>'
+           + '<div class="nav"><button class="btn pri" onclick="go(\'cards\')">카드 먼저 보기</button>'
+           + '<button class="btn" onclick="cardNag=true;render()">건너뛰고 문제 풀기</button></div></div>';
+    app.innerHTML = h0; return;
+  }
+  if(!S.retry && qcFirst() >= 0) return renderQC();
+  var i = firstUnanswered();
+  if(i < 0){
+    if(S.retry){ S.retry = null; render(); return; }
+    go("done"); return;
+  }
+  S.qIdx = i; saveState();
+  var q = QS[i];
+  var na = answered();
+  var h = '<div class="row spread"><div class="muted">STEP ② 복습 · ' + (na+1) + ' / ' + QS.length + '</div>'
+        + '<button class="btn sm" onclick="go(\'home\')">홈</button></div>';
+  h += '<div class="bar"><i style="width:' + Math.round(na/QS.length*100) + '%"></i></div>';
+  h += '<div class="card">';
+  h += '<span class="cls cls-' + q.cls + '">' + q.cls + '</span>' + badge(q.n) + ' <span class="badge">' + q.tl + '</span>';
+  if(q.t === "dict"){
+    h += '<div class="q">\u{1F3A7} 듣고 그대로 받아쓰세요</div>';
+    /* ⚠️ 2026-08-26 — 단어 수는 **원문 공백 기준**으로 센다.
+       toks() 는 축약형을 펴고(I'm → i am) 하이픈을 쪼개서(fifty-dollar → fifty dollar)
+       사용자가 실제로 타이핑할 단어 수와 어긋난다. 4문항 중 2문항이 틀린 수를 알려주고 있었다
+       (annoyed 8단어 → 9, deposit 8단어 → 10). 받아쓰기에서 단어 수는 중요한 단서라
+       틀리면 도움이 아니라 방해다. */
+    h += '<div class="qk">힌트 · ' + esc(q.hint) + ' (' + wordCount(q.acc[0]) + '단어)</div>';
+    h += '<div class="row"><button class="btn sm" onclick="play(' + aj(q.acc[0]) + ')">\u{1F501} 다시 듣기</button>'
+       + '<button class="btn sm" onclick="play(' + aj(q.acc[0]) + ',0.75)">\u{1F422} 느리게</button></div>';
+    h += audioHelpHtml();
+  } else {
+    h += '<div class="q">' + rich(q.q) + '</div>';
+    if(q.qk) h += '<div class="qk">' + rich(q.qk) + '</div>';
+  }
+  if(q.t === "mc" || q.t === "match"){
+    /* ⭐ 2026-10-29 — 한 군데만 다른 선택지(문장 속 고르기)가 「같은 답이 두 개」로 보였다(사용자 검수).
+       build.py 가 정한 q.minpair 이면 일부러 그렇게 만든 문항이라고 알린다. */
+    if(q.minpair) h += '<div class="qk minpair">\u{1F4A1} 네 문장은 <b>한 군데씩만</b> 다릅니다 — 천천히 비교해 보세요.</div>';
+    h += '<div id="opts">';
+    /* ⭐ 2026-09-03 — 선택지에 한국어 뜻을 함께 띄운다 (사용자 요청).
+       `optk[k]` 가 있으면 선택지 아래 작은 글씨로 붙인다. 영어 선택지(match)에서
+       뜻을 몰라 찍는 일을 없애려는 것이다.
+       ⚠️ data-v 는 **영어 원문만** 담는다 — mc·match 는 원문 그대로 비교하므로
+          여기에 한국어를 섞으면 채점이 통째로 깨진다. */
+    for(var k=0;k<q.opt.length;k++){
+      h += '<button class="opt" data-v="' + esc(q.opt[k]) + '" onclick="pick(this)">' + esc(q.opt[k])
+         + ((q.optk && q.optk[k]) ? '<span class="ok2">' + esc(q.optk[k]) + '</span>' : '')
+         + '</button>';
+    }
+    h += '</div>';
+  } else {
+    if(q.hopt && S.hint[q.id]){
+      /* ⭐ 2026-11-25 — 「보기로 바꾸기」를 누른 문항: 정답 + 오답 셋을 고른다(🟡 로 기록 · 사용자 결정) */
+      h += '<div class="qk minpair">\u{1F504} 보기로 바꿨습니다 — 고르면 \u{1F7E1} 로 기록됩니다.</div><div id="opts">';
+      var ho = hoptList(q);
+      for(var hk=0;hk<ho.length;hk++){
+        h += '<button class="opt" data-v="' + esc(ho[hk]) + '" onclick="pick(this)">' + esc(ho[hk]) + '</button>';
+      }
+      h += '</div>';
+    } else if(q.blanks){
+      /* ⭐ 2026-11-23 — 빈칸이 둘 이상이면 칸마다 따로 쓴다(사용자 요청). 한 칸에 「①② 순서로 띄어 쓰기」는 없앴다. */
+      h += '<div class="mbx">';
+      for(var b=0;b<q.blanks.length;b++){
+        h += '<label class="mbrow"><span class="mbl">' + esc(q.blanks[b]) + '</span>'
+           + '<input type="text" class="mbi" id="inp' + b + '" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="' + esc(q.blanks[b]) + ' 빈칸" '
+           + 'onkeydown="mbKey(event,' + b + ')"></label>';
+      }
+      h += '</div>';
+    } else {
+      h += '<input type="text" id="inp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 입력">';
+    }
+    h += checklist(q);
+  }
+  h += hintBtn(q);
+  h += '<div class="nav"><button class="btn pri" id="sub" onclick="submit()">확인</button>';
+  if(q.t !== "mc" && q.t !== "match")
+    h += q.hopt
+       ? '<button class="btn" id="hintb" onclick="useHint()"' + (S.hint[q.id] ? ' disabled' : '') + '>\u{1F504} 보기로 바꾸기</button>'
+       : '<button class="btn" id="hintb" onclick="useHint()"' + (S.hint[q.id] ? ' disabled' : '') + '>\u{1F4A1} 힌트</button>';
+  h += '<button class="btn" onclick="skipQ()">모르겠음</button></div>';
+  h += '</div>';
+  app.innerHTML = h;
+}
+
+/* ⭐ 힌트 — 2026-08-25 추가.
+   8/24 회차에서 26문항 중 9개가 「모르겠음」(백지)이었다. 백지로 넘기면 배우는 게 0이라,
+   첫 글자와 단어 수만 열어 반쯤이라도 꺼내보게 한다.
+   힌트를 본 문항은 맞혀도 🟡 로 캡을 씌우므로 점수를 부풀릴 수 없다. */
+function maskOf(s){
+  var words = String(s).trim().split(/\s+/), out = [];
+  for(var i=0;i<words.length;i++){
+    var w = words[i], m = "", seen = false;
+    for(var j=0;j<w.length;j++){
+      var ch = w[j];
+      if(/[A-Za-z0-9]/.test(ch)){ m += seen ? "_" : ch; seen = true; }
+      else { m += ch; }
+    }
+    out.push(m);
+  }
+  return out.join(" ");
+}
+/* ⭐⭐ 문법 문항의 힌트는 첫 글자를 열지 않는다 (2026-09-01 추가).
+   문법 문항은 「어떤 형태를 꺼내는가」가 곧 정답이라, 첫 글자를 열면 그게 답안지가 된다.
+   실제로 네 회차 연속 확인이 막혔다:
+     · 8/26 패턴 20 — `H_ g___ m_ a h____-__.` 를 보고 썼다 → 연속 정답으로 못 셈
+     · 8/31 패턴 13·24 — `t__`(the) · `h__`(has) 가 열려 목표 형태가 그대로 공개
+     · 8/31②  패턴 13·22·25 — `a_`(an) · `i___ w______`(isn't working)
+              · 어순 자체를 묻는 문항인데 낱말 첫 글자가 **순서대로** 나열됐다
+   패턴 22 는 이것 때문에 「연속 2」에서 세 회차째 멈춰 있다.
+   → 문법 문항은 **단어 수만** 알려 준다. 낱말 길이도 알리지 않는다
+     (`a` 냐 `an` 이냐가 밑줄 개수로 새기 때문). 나머지 유형은 종전대로 첫 글자를 연다. */
+/* ⭐ 2026-10-12 — 문항별 힌트 문구 `hint_body` (문법 문항 전용).
+   세션 21 q23(패턴 17 · home 앞 to)에서 자동 문구가 「1낱말」을 알려 **trap(`to home`)을 지웠다** —
+   낱말 수 자체가 답을 주는 문항이 있다. 그런 문항은 qdata 에 `hint_body` 를 적으면 자동 문구 대신 그것을 쓴다.
+   `rich()` 를 거치므로 `**굵게**` 를 쓸 수 있다. 없으면 종전대로 낱말 수만 알린다. */
+function hintText(q){
+  if(q.t === "gram" && q.hint_body){
+    return { body: "\u{1F4A1} " + rich(q.hint_body),
+             sub: "문법 문항은 형태 자체가 정답이라 글자를 열지 않습니다 · "
+                  + "이 문항은 맞혀도 \u{1F7E1} 로 기록됩니다" };
+  }
+  if(q.t === "gram"){
+    var n = wordCount(q.acc[0]);
+    return { body: "\u{1F4A1} 빈칸에 들어갈 말은 <b>" + n + "낱말</b>입니다.",
+             sub: "문법 문항은 형태 자체가 정답이라 글자를 열지 않습니다 · "
+                  + "이 문항은 맞혀도 \u{1F7E1} 로 기록됩니다" };
+  }
+  return { body: "\u{1F4A1} " + esc(maskOf(q.acc[0])),
+           sub: "첫 글자만 열었습니다 · 이 문항은 맞혀도 \u{1F7E1} 로 기록됩니다" };
+}
+function hintHtml(q){
+  var t = hintText(q);
+  return t.body + '<div class="hintsub">' + t.sub + '</div>';
+}
+function hintBtn(q){
+  if(q.t === "mc" || q.t === "match" || q.hopt) return "";
+  if(S.hint[q.id]) return '<div class="hintbox" id="hintbox">' + hintHtml(q) + '</div>';
+  return '<div class="hintbox" id="hintbox" style="display:none"></div>';
+}
+/* ⭐ 2026-11-25 — 힌트 → 「보기로 바꾸기」(사용자 결정). 세션 26: 첫 글자 힌트를 연 7문항 중 자력 정답 0
+   (모르겠음 셋 · 다른 표현 하나). 막힌 자리에서 아무것도 못 남기던 것을 **알아보기**라도 하게 한다.
+   q.hopt = 오답 셋(qdata). 선택지 순서는 문항마다 고정(새로 그려도 같은 자리). */
+function hoptList(q){
+  var a = [q.acc[0]].concat(q.hopt || []), seed = 0, id = String(q.id);
+  for(var i=0;i<id.length;i++) seed = (seed * 31 + id.charCodeAt(i)) >>> 0;
+  var k = (seed + a.length) % a.length, out = a.slice(1);
+  out.splice(k, 0, a[0]);
+  return out;
+}
+function useHint(){
+  var q = curQ();
+  if(!q) return;
+  S.hint[q.id] = true; saveState();
+  if(q.hopt){ picked = null; render(); return; }
+  var n = document.getElementById("hintbox");
+  if(n){
+    n.style.display = "block";
+    n.innerHTML = hintHtml(q);
+  }
+  var b = document.getElementById("hintb");
+  if(b) b.disabled = true;
+}
+
+/* 제출 전 자기 점검 — 2026-08-25 축소.
+   8/24 회차 근거: 대문자 항목은 실제로 걸렸다(Incheon Airport, 4번 만의 첫 정답).
+   그런데 관사 항목은 띄워 놓고도 그대로 빠뜨렸고, 26문항 중 9문항이 「모르겠음」이라
+   형식 점검이 걸릴 문장 자체가 없었다. → 형태가 곧 정답인 문법 문항에만 남긴다. */
+function checklist(q){
+  if(q.t !== "gram") return "";
+  var items = (q.chk && q.chk.length) ? q.chk
+            : ["명사 앞에 a / the 를 썼나", "고유명사는 대문자", "동사가 있나"];
+  var h = '<div class="chk"><div class="chkttl">이 문항이 보는 것 <span>· 점수와 무관합니다</span></div>';
+  for(var i=0;i<items.length;i++){
+    h += '<label class="chkrow"><input type="checkbox" onchange="this.parentNode.classList.toggle(\'on\', this.checked)">'
+       + '<span>' + rich(items[i]) + '</span></label>';
+  }
+  h += '</div>';
+  return h;
+}
+var picked = null;
+function pick(el){
+  picked = el.getAttribute("data-v");
+  var ns = app.querySelectorAll(".opt");
+  for(var i=0;i<ns.length;i++) ns[i].className = "opt";
+  el.className = "opt sel";
+}
+function curQ(){ return QS[S.qIdx]; }
+function submit(){
+  var q = curQ(), a;
+  if(q.hopt && S.hint[q.id] && q.t !== "mc" && q.t !== "match"){
+    if(picked === null){ return; }
+    a = picked;
+    if(String(a) !== String(q.acc[0])){
+      var tr = findTrap(q, a, q.trap);
+      finish(q, a, { r:"WRONG", why: (tr ? tr[1] + " · " : "") + "정답: " + q.acc[0] });
+      return;
+    }
+    finish(q, a, judge(q, a));
+    return;
+  }
+  if(q.t === "mc" || q.t === "match"){
+    if(picked === null){ return; }
+    a = picked;
+  } else {
+    if(q.blanks){
+      var vs = [], any = false;
+      for(var b=0;b<q.blanks.length;b++){
+        var e2 = document.getElementById("inp" + b), v = e2 ? String(e2.value).replace(/\//g, " ").trim() : "";
+        if(v) any = true;
+        vs.push(v || "—");
+      }
+      if(!any) return;
+      a = vs.join(" / ");
+    } else {
+      var el = document.getElementById("inp");
+      a = el ? el.value : "";
+      if(!String(a).trim()) return;
+    }
+  }
+  finish(q, a, judge(q, a));
+}
+/* 빈칸 여러 개 — Enter 는 다음 칸으로, 마지막 칸에서는 확인 */
+function mbKey(e, b){
+  if(e.key !== "Enter") return;
+  e.preventDefault();
+  var nx = document.getElementById("inp" + (b + 1));
+  if(nx){ try{ nx.focus(); }catch(x){} } else submit();
+}
+function skipQ(){
+  var q = curQ();
+  finish(q, "(모르겠음)", { r:"WRONG", why:"정답: " + q.acc[0] });
+}
+function finish(q, a, res){
+  if(res.r === "ASK"){
+    /* ⚠️ 2026-08-25 — 예전에는 여기서 window.cowork.askClaude 를 불렀는데,
+       ① 결과를 쓰지도 않고 버렸고 ② 부를 때마다 콘솔에 SyntaxError 를 뱉었다
+       (8/24 회차 디버그 로그에 6번 찍혔다). 실행 시점 AI 에 떠넘기지 않고
+       미리 채워 둔 acc/alt/trap 으로만 판정한다. 목록에 없으면 보수적으로 🟡. */
+    res = { r:"CLOSE", why:"미리 적어 둔 정답·대안 목록에 없는 답입니다 · 정답: " + q.acc[0] };
+  }
+  if(S.hint[q.id] && res.r === "CORRECT"){
+    /* 힌트를 보고 맞힌 것은 산출이 아니다 — 🟡 로 캡 */
+    res = { r:"CLOSE", why: q.hopt ? "보기를 보고 골랐습니다. 다음엔 직접 써 보세요 — 정답: " + q.acc[0]
+                                  : "힌트를 보고 맞혔습니다. 다음엔 힌트 없이 한 번 더 — 정답: " + q.acc[0] };
+  }
+  if(S.retry){
+    /* 재시도는 따로 기록한다 — 첫 제출 판정(S.ans)은 절대 건드리지 않는다 */
+    S.re[q.id] = { a:String(a), r:res.r };
+  } else if(!S.ans[q.id]){
+    S.ans[q.id] = { a:String(a), r:res.r, why:res.why };
+  }
+  picked = null;
+  saveState();
+  showRes(q, a, res);
+}
+function showRes(q, a, res){
+  var cn = res.r === "CORRECT" ? "ok" : (res.r === "CLOSE" ? "close" : "bad");
+  var h = '<div class="card">';
+  h += '<span class="cls cls-' + q.cls + '">' + q.cls + '</span> <span class="badge">' + q.tl + '</span>';
+  h += '<div class="res ' + cn + '"><b>' + mark(res.r) + ' ' + (res.r === "CORRECT" ? "정답" : (res.r === "CLOSE" ? "부분 정답" : "오답")) + '</b><br>';
+  h += '내 답 · ' + esc(a) + '<br>';
+  if(res.r !== "CORRECT" || res.why) h += rich(res.why || ("정답: " + q.acc[0]));
+  h += '</div>';
+  /* ⭐ 2026-08-26 — 정답 표현의 뜻·발음.
+     그전에는 정답 단어만 알려주고 「그게 무슨 뜻인지」는 안 알려줬다.
+     결과 화면은 답이 이미 다 보이는 자리라 아무것도 새지 않는다.
+     받아쓰기(dict)는 문장 전체가 정답이라 「표현의 뜻」이 겉돌아서 뺐다(사용자 선택). */
+  if(q.mean && q.t !== "dict"){
+    h += '<div class="gloss"><div><span class="w">' + esc(q.expr) + '</span>'
+       + (q.kr ? '<span class="p">' + esc(q.kr) + (q.ipa ? ' · ' + esc(q.ipa) : '') + '</span>' : '')
+       + '</div><div class="m">' + esc(q.mean) + '</div></div>';
+  }
+  /* ⭐ 2026-09-05 — 해설을 .muted(12px 연회색)에서 .note(15px) 로. 가장 중요한 설명이 가장 안 읽히는 글씨였다. */
+  var nt = noteForRes(q);
+  if(nt) h += '<div class="note"><span class="nt">\u{1F4D8} 정리</span>' + noteHTML(nt) + '</div>';
+  /* ⭐ 2026-09-19 — 하이픈은 `toks()` 가 공백으로 바꾸므로 **채점에 아무 영향이 없다**(있어도 없어도 정답).
+     그런데 해설이 「하이픈만 빠졌습니다」라고 적으면 감점된 것처럼 읽힌다(사용자 지적).
+     정답에 하이픈이 있을 때만 **감점이 아님을 한 줄로 못박는다.** */
+  if(/[-‐-―−]/.test(String(q.acc[0])))
+    h += '<div class="hyp">\u{1F4A1} 하이픈(-)은 채점하지 않습니다 — 붙여 쓰든 띄어 쓰든 정답입니다. '
+       + '원문 표기는 <b>' + esc(q.acc[0]) + '</b> 입니다.</div>';
+  h += '<div class="row" style="margin-top:10px">';
+  if(hasAudio(q.acc[0])) h += '<button class="btn sm" onclick="play(' + aj(q.acc[0]) + ')">▶ 정답 듣기</button>';
+  if(q.expr && hasAudio(q.expr) && !(hasAudio(q.acc[0]) && norm(q.expr) === norm(q.acc[0])))
+    h += '<button class="btn sm" onclick="play(' + aj(q.expr) + ')">▶ 표현만 듣기</button>';
+  if(q.src && q.src !== q.acc[0] && hasAudio(q.src))
+    h += '<button class="btn sm" onclick="play(' + aj(q.src) + ')">▶ 원문 문장 듣기</button>'
+       + '<button class="btn sm" onclick="play(' + aj(q.src) + ',0.75)">\u{1F422} 느리게</button>';
+  h += '</div>';
+  if(q.src && q.src !== q.acc[0])
+    h += '<div class="ex" style="margin-top:8px"><div class="e">' + esc(q.src) + '</div>'
+       + (q.srck ? '<div class="k">' + esc(q.srck) + '</div>' : '') + '</div>';
+  h += '<div class="nav"><button class="btn pri" onclick="render()">다음 문항 →</button></div>';
+  h += '</div>';
+  app.innerHTML = h;
+  toTop();
+}
+
+/* ---------- done ---------- */
+function renderDone(){
+  var wrong = [];
+  for(var i=0;i<QS.length;i++){
+    var r = S.ans[QS[i].id];
+    if(r && r.r !== "CORRECT") wrong.push(QS[i].id);
+  }
+  var h = '<div class="done">';
+  h += '<h2>\u{1F389} ' + SESSLABEL + ' 끝</h2>';
+  h += '<div class="stat">';
+  h += '<div><b>' + score() + ' / ' + QS.length + '</b><span>점수 (' + Math.round(score()/QS.length*100) + '점)</span></div>';
+  h += '<div><b>' + wrong.length + '</b><span>틀리거나 헷갈린 문항</span></div>';
+  if(QC.length){ var qok = 0; for(var qi=0;qi<QC.length;qi++){ var qq = S.qc[QC[qi].id]; if(qq && qq.r === "O") qok++; }
+    h += '<div><b>' + qok + ' / ' + QC.length + '</b><span>빠른 확인</span></div>'; }
+  if(QS.length - answered()) h += '<div><b>' + (QS.length - answered()) + '</b><span>아직 안 푼 문항</span></div>';
+  h += '</div>';
+  if(!NOCARDS && !S.cardsDone) h += '<div class="remain">STEP ① 카드가 ' + (CARDS.length - S.cardIdx) + '장 남았어요.</div>';
+  if(retryCount()){
+    var rok = 0;
+    for(var ri=0;ri<QS.length;ri++){
+      var rr0 = S.re[QS[ri].id];
+      if(rr0 && rr0.r === "CORRECT") rok++;
+    }
+    h += '<div class="card"><div class="muted"><b>재시도 ' + rok + ' / ' + retryCount() + ' 정답</b> · 점수·복습일정에는 반영되지 않습니다.</div></div>';
+  }
+  if(HASW && !wDone())
+    h += '<div class="remain">단어 퀴즈가 남았어요 (' + wAnswered() + ' / ' + WQ.length + '). '
+       + (wAnswered() > 0 ? '지금 보내면 <b>푼 것까지만</b> 결과에 들어갑니다.</div>'
+                          : '안 하고 보내면 결과에 <b>단어 구역이 빠집니다</b>(단어 생략).</div>')
+       + '<div class="nav"><button class="btn" onclick="setTab(\'w\');go(\'wquiz\')">단어 퀴즈 하러 가기</button></div>';
+  h += '<div class="nav"><button class="btn pri" onclick="go(\'send\')">③ 결과 보내기</button></div>';
+  if(wrong.length) h += '<div class="nav"><button class="btn" onclick="retryWrong()">틀린 것만 다시 풀기 (' + wrong.length + ') · 점수 안 바뀜</button></div>';
+  h += '<div class="nav"><button class="btn" onclick="go(\'home\')">홈으로</button></div>';
+  h += '</div>';
+  app.innerHTML = h;
+}
+function retryWrong(){
+  var pool = [];
+  for(var i=0;i<QS.length;i++){
+    var id = QS[i].id, r = S.ans[id];
+    if(r && r.r !== "CORRECT"){ pool.push(id); delete S.re[id]; }
+  }
+  S.retry = pool; saveState(); go("quiz");
+}
+
+/* ---------- step 3 : send ---------- */
+function retryCount(){ var n=0; for(var i=0;i<QS.length;i++){ if(S.re[QS[i].id]) n++; } return n; }
+function resultText(){
+  var L = [];
+  /* ⭐ 2026-09-18 — 맨 앞줄이 회차 식별자다. 채점(grade.py)이 이 줄로 어느 회차인지 가린다.
+     예전엔 날짜였다. 며칠에 걸쳐 푸는 회차에서는 날짜가 「언제 제출했나」일 뿐 회차를 못 가린다. */
+  L.push(SESSLABEL + " 결과 (" + META.sub + ")");
+  L.push("STEP1 카드: " + (NOCARDS ? "없음 (신규 없는 회차)"
+        : (S.cardsDone ? (CARDS.length + "/" + CARDS.length + " 완주") : (S.cardIdx + "/" + CARDS.length + " 미완료"))));
+  L.push("STEP2 점수: " + score() + "/" + QS.length + " (" + Math.round(score()/QS.length*100) + "점) — 첫 제출 기준, 재시도는 점수에 반영 안 됨");
+  L.push("");
+  for(var i=0;i<QS.length;i++){
+    var q = QS[i], r = S.ans[q.id], rr = S.re[q.id];
+    var my = r ? r.a : "(미응답)";
+    var mk = r ? mark(r.r) : "❌";
+    var tail = (S.hint[q.id] ? (q.hopt ? "  [보기 사용]" : "  [힌트 사용]") : "")
+             + (rr ? ("  [재시도 " + mark(rr.r) + " " + rr.a + "]") : "");
+    L.push((i+1) + ". [" + q.cls + "/" + q.tl + "] " + q.expr + " | " + my + " | " + q.acc[0] + " | " + mk + tail);
+  }
+  /* ⭐ 2026-10-12 — 단어 퀴즈 결과를 [단어] 구역으로 덧붙인다(한 번 복사로 둘 다).
+     ⭐ 2026-10-15 — 반쯤 푼 것도 **푼 것까지** 보낸다. 하나도 안 풀었으면 구역 자체가 없다 = 「단어 생략」. */
+  var ql = qcLines();
+  if(ql.length){ L.push(""); L = L.concat(ql); }
+  var cl = ccLines();
+  if(cl.length){ L.push(""); L = L.concat(cl); }
+  if(HASW && wAnswered() > 0){
+    L.push("");
+    L = L.concat(wResultLines());
+  }
+  return L.join("\n");
+}
+function renderSend(){
+  var h = '<div class="row spread"><div class="muted">STEP ③ 결과 보내기</div>'
+        + '<button class="btn sm" onclick="go(\'home\')">홈</button></div>';
+  h += '<div class="card">';
+  h += '<div class="q">아래 텍스트를 <b>전부 복사해 채팅에 붙여넣어 주세요.</b></div>';
+  h += '<div class="qk">그래야 채점되고 다음 회차가 준비됩니다.</div>';
+  if(HASW && !wDone()){
+    h += '<div class="remain" id="wskip"><b>단어 퀴즈 ' + wAnswered() + ' / ' + WQ.length + ' — 아직 안 끝났습니다.</b> '
+       + (wAnswered() > 0
+          ? '지금 보내면 <b>푼 ' + wAnswered() + '문항까지</b> [단어] 구역으로 보내집니다. 안 푼 단어는 다음 회차에 다시 나옵니다.'
+          : '지금 보내면 <b>단어 구역 없이</b>(단어 생략) 보내집니다. 단어는 다음 회차에 그대로 다시 나옵니다.')
+       + '<div class="nav"><button class="btn" onclick="setTab(\'w\');go(\'wquiz\')">단어 퀴즈 계속하기</button></div></div>';
+  } else if(HASW){
+    /* 단어 결과는 맨 아래 [단어] 구역에 같이 들어 있다 — 따로 안내하지 않는다 */
+  }
+  h += '<textarea id="out" readonly onclick="selAll()">' + esc(resultText()) + '</textarea>';
+  /* 폰: 공유 시트(카톡 나와의 채팅·메모·메일·Claude 앱 …)로 바로 보낸다. 복사도 그대로 둔다. */
+  var canShare = PHONE && navigator.share;
+  h += '<div class="nav">'
+     + (canShare ? '<button class="btn pri" onclick="doShare()">📤 공유</button>' : '')
+     + '<button class="btn' + (canShare ? '' : ' pri') + '" onclick="doCopy()">복사 시도</button>'
+     + '<button class="btn" onclick="selAll()">전체 선택</button></div>';
+  h += '<div class="muted" id="cmsg" style="margin-top:8px">복사가 안 되면 상자를 길게 눌러 직접 복사해 주세요.</div>';
+  h += '</div>';
+  h += '<div class="nav"><button class="btn" onclick="go(\'done\')">완료 화면</button></div>';
+  app.innerHTML = h;
+}
+function selAll(){
+  var t = document.getElementById("out");
+  if(!t) return;
+  try{ t.focus(); t.select(); if(t.setSelectionRange) t.setSelectionRange(0, t.value.length); }catch(e){}
+}
+function msg(s){ var m = document.getElementById("cmsg"); if(m) m.textContent = s; }
+function doShare(){
+  var t = document.getElementById("out");
+  if(!t || !navigator.share) return;
+  navigator.share({ title: "English " + SESSLABEL + " 결과", text: t.value }).then(function(){
+    msg("공유했습니다. 받은 곳에서 그대로 복사해 Claude 채팅에 붙여넣어 주세요.");
+  }, function(e){
+    if(e && e.name === "AbortError") return;     /* 사용자가 닫았다 */
+    msg("공유가 안 됐어요. 「복사 시도」를 눌러 주세요.");
+  });
+}
+function doCopy(){
+  var t = document.getElementById("out");
+  if(!t) return;
+  var txt = t.value;
+  selAll();
+  var fallback = function(){
+    var ok = false;
+    try{ ok = document.execCommand("copy"); }catch(e){ ok = false; }
+    msg(ok ? "복사된 것 같아요. 채팅에 붙여넣어 확인해 주세요. 안 되면 상자를 길게 눌러 직접 복사해 주세요."
+           : "복사 권한이 막혀 있어요. 상자를 길게 눌러 직접 복사해 주세요.");
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    try{
+      navigator.clipboard.writeText(txt).then(function(){
+        msg("클립보드에 복사했습니다. 채팅에 붙여넣어 확인해 주세요.");
+      }, function(){ fallback(); });
+    }catch(e){ fallback(); }
+  } else {
+    fallback();
+  }
+}
+
+/* ==================== ⭐ 단어 트랙 (2026-10-12 신설 · `_다음작업_단어트랙.md`) ====================
+   문장 트랙과 **따로** 간다 — 저장 키(`eng:wsess:NN`)도 서명도 따로다. 문장 쪽 코드는 건드리지 않고
+   홈에 탭을 하나 더 얹는다. 단어가 하나도 없는 회차(WCARDS·WQ 둘 다 비면)는 탭 자체가 안 뜬다 = 예전 화면 그대로.
+   한 문항 5~10초 · 판정은 기계적(철자 일치)이라 **첫 판정만** 남기고 「다시 풀기」는 없다. */
+var HASW = (WCARDS.length + WQ.length) > 0;
+var WKEY = "eng:wsess:" + SESS;
+function wsigOf(){
+  var s = "W" + WQ.length + "/" + WCARDS.length;
+  for(var i=0;i<WQ.length;i++){
+    var it = WQ[i];
+    s += "|" + it.id + ":" + it.kind + ":" + (it.dir || "") + ":" + it.word;
+  }
+  var h = 5381;
+  for(var j=0;j<s.length;j++){ h = (((h * 33) ^ s.charCodeAt(j)) >>> 0); }
+  return "W" + WQ.length + "-" + h.toString(36);
+}
+var WSIG = wsigOf();
+var wDropped = false;
+function wfresh(){ return { cardIdx:0, cardsDone:false, ans:{} }; }
+var WS = wfresh();
+var tab = "s";
+/* 다음 문항으로 넘어가는 시간(ms). auto=false 면 넘어가지 않는다(검증기가 쓴다). */
+/* ⭐ 2026-11-23 — 자동 넘김을 껐다(사용자: 「계속 자동으로 넘어가는 거 불편하다」).
+   판정 뒤에는 정답·뜻·예문을 보여 주고 「다음 →」(또는 Enter)로 넘어간다. auto 를 true 로 돌리면 예전처럼 넘어간다. */
+var WT = { auto:false, ok:800, bad:1500 };
+var wLock = false, wTimer = null;
+var POSN = { "명":"명사", "동":"동사", "형":"형용사", "부":"부사" };
+
+function wLoad(){
+  try{
+    var ls = window.localStorage;
+    if(!ls) return;
+    var kill = [];
+    for(var i=0;i<ls.length;i++){
+      var k = ls.key(i);
+      if(k && k.indexOf("eng:wsess:")===0 && k!==WKEY) kill.push(k);
+    }
+    for(var j=0;j<kill.length;j++) ls.removeItem(kill[j]);
+    var raw = ls.getItem(WKEY);
+    if(!raw) return;
+    var o = JSON.parse(raw);
+    if(!o || typeof o !== "object") return;
+    if(o.sig !== WSIG){            /* 단어 퀴즈가 다시 만들어졌다 — 옛 답을 새 문항에 붙이지 않는다 */
+      ls.removeItem(WKEY);
+      wDropped = true;
+      return;
+    }
+    WS.cardIdx = o.cardIdx|0;
+    WS.cardsDone = !!o.cardsDone;
+    WS.ans = (o.ans && typeof o.ans === "object") ? o.ans : {};
+    if(o.tab === "w" && HASW) tab = "w";
+  }catch(e){ console.warn("wload fail", e && e.message); }
+}
+function wSave(){
+  if(!HASW) return;
+  try{
+    window.localStorage.setItem(WKEY, JSON.stringify({
+      sig:WSIG, cardIdx:WS.cardIdx, cardsDone:WS.cardsDone, ans:WS.ans, tab:tab }));
+  }catch(e){ console.warn("wsave fail", e && e.message); }
+}
+function wAnswered(){ var n=0; for(var i=0;i<WQ.length;i++){ if(WS.ans[WQ[i].id]) n++; } return n; }
+function wDone(){ return WQ.length > 0 && wAnswered() >= WQ.length; }
+function wFirst(){ for(var i=0;i<WQ.length;i++){ if(!WS.ans[WQ[i].id]) return i; } return -1; }
+/* ⚠️ 2026-10-15 — pick·write·ok 는 **푼 문항만** 센다(반쯤 푼 퀴즈도 보낸다). nNew 는 퀴즈 전체의 새 단어 수. */
+function wStat(){
+  var r = { pick:0, pickOk:0, write:0, writeOk:0, ok:0, nNew:0, done:0 };
+  for(var i=0;i<WQ.length;i++){
+    var it = WQ[i], a = WS.ans[it.id], good = !!(a && a.r === "O");
+    if(it["new"]) r.nNew++;
+    if(!a) continue;
+    r.done++;
+    if(it.kind === "pick"){ r.pick++; if(good) r.pickOk++; }
+    else { r.write++; if(good) r.writeOk++; }
+    if(good) r.ok++;
+  }
+  return r;
+}
+function wNWrite(){ var n=0; for(var i=0;i<WQ.length;i++){ if(WQ[i].kind !== "pick") n++; } return n; }
+function wKindLabel(it){ return it.kind === "pick" ? ("고르기" + it.dir) : "쓰기"; }
+function wAnsText(it){ return it.kind === "pick" ? it.ans : it.form; }
+/* 쓰기 판정 — 소문자·앞뒤 공백 무시. 정확히 같으면 O · 편집거리 1 이면 Y(🟡) · 나머지 X.
+   ⚠️ grade_words.py 가 이 판정을 그대로 믿는다(결과 텍스트의 판정 기호를 읽는다). */
+function wNorm(s){ return String(s == null ? "" : s).replace(/[‘’ʼ′]/g, "'").trim().toLowerCase().replace(/\s+/g, " "); }
+function wJudge(it, a){
+  if(it.kind === "pick") return (String(a) === String(it.ans)) ? "O" : "X";
+  var x = wNorm(a), y = wNorm(it.form);
+  if(!x) return "X";
+  if(x === y) return "O";
+  return editDist(x, y) === 1 ? "Y" : "X";
+}
+function wMark(r){ return r === "O" ? "✅" : (r === "Y" ? "\u{1F7E1}" : "❌"); }
+/* 쓰기 빈칸 — 첫 글자 + 밑줄(글자 수만큼). ⚠️ 화면에 정답 낱말이 통째로 보이면 안 된다(verify §22). */
+function wMask(it){ var f = String(it.form); return f.charAt(0) + new Array(f.length).join("_"); }
+function wBlankHTML(it){
+  var ex = String(it.ex), f = String(it.form);
+  var re = new RegExp("(^|[^A-Za-z'])(" + f.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")(?![A-Za-z])");
+  var m = re.exec(ex);
+  if(!m) return null;
+  var at = m.index + m[1].length;
+  return esc(ex.slice(0, at)) + '<span class="wblank">' + esc(wMask(it)) + '</span>' + esc(ex.slice(at + f.length));
+}
+function setTab(t){ tab = (t === "w" && HASW) ? "w" : "s"; wSave(); renderHome(); }
+
+/* ---------- 단어 ① 카드 ---------- */
+function renderWCards(){
+  if(WS.cardIdx >= WCARDS.length){
+    WS.cardsDone = true; wSave();
+    var h0 = '<h1>✅ 새 단어 ' + WCARDS.length + '장 완주</h1>';
+    h0 += '<div class="sub">단어 ② 퀴즈로 넘어가세요 — 방금 본 단어부터 나옵니다.</div>';
+    h0 += '<div class="nav"><button class="btn" onclick="WS.cardIdx=0;render()">다시 보기</button>'
+        + '<button class="btn pri" onclick="go(\'wquiz\')">단어 퀴즈 시작</button></div>';
+    h0 += '<div class="nav"><button class="btn" onclick="go(\'home\')">홈으로</button></div>';
+    app.innerHTML = h0; return;
+  }
+  var c = WCARDS[WS.cardIdx];
+  var h = '<div class="row spread"><div class="muted">단어 ① 새 단어 · ' + (WS.cardIdx+1) + ' / ' + WCARDS.length + '</div>'
+        + '<button class="btn sm" onclick="go(\'home\')">홈</button></div>';
+  h += '<div class="bar"><i style="width:' + Math.round((WS.cardIdx+1)/WCARDS.length*100) + '%"></i></div>';
+  h += '<div class="card wcard">';
+  h += '<span class="cls cls-단어">' + esc(POSN[c.pos] || c.pos) + '</span>' + badge(0)
+     + (c.dom ? ' <span class="badge dom">' + esc(c.dom) + '</span>' : '');   /* ⭐ 2026-11-25 — 일상·비즈니스·여행 */
+  h += '<div class="eng">' + esc(c.w) + '</div>';
+  h += '<div class="ipa">' + esc(c.ipa) + (c.kr ? ' · ' + esc(c.kr) : '') + '</div>';
+  h += '<div class="row">';
+  if(hasAudio(c.w)) h += '<button class="btn sm" onclick="play(' + aj(c.w) + ')">▶ 단어</button>';
+  if(hasAudio(c.ex)) h += '<button class="btn sm" onclick="play(' + aj(c.ex) + ')">▶ 예문</button>'
+                       + '<button class="btn sm" onclick="play(' + aj(c.ex) + ',0.75)">\u{1F422} 느리게</button>';
+  h += '</div>' + audioHelpHtml();
+  h += '<div class="mean">' + esc(c.mean) + '</div>';
+  h += '<div class="ex"><div class="e">' + esc(c.ex) + '</div><div class="k">' + esc(c.exk) + '</div></div>';
+  h += '</div>';
+  h += '<div class="nav">';
+  h += '<button class="btn"' + (WS.cardIdx === 0 ? ' disabled' : '') + ' onclick="wPrevCard()">← 이전</button>';
+  h += '<button class="btn pri" onclick="wNextCard()">' + (WS.cardIdx === WCARDS.length-1 ? '카드 끝내기' : '다음 →') + '</button>';
+  h += '</div>';
+  app.innerHTML = h;
+  if(hasAudio(c.w)) play(c.w);
+}
+function wNextCard(){ quiet(); WS.cardIdx++; wSave(); render(); toTop(); }
+function wPrevCard(){ if(WS.cardIdx>0){ quiet(); WS.cardIdx--; wSave(); render(); toTop(); } }
+
+/* ---------- 단어 ② 퀴즈 ---------- */
+function renderWQuiz(){
+  if(wTimer){ clearTimeout(wTimer); wTimer = null; }
+  var i = wFirst();
+  if(i < 0){ go("wdone"); return; }
+  wLock = false;
+  var it = WQ[i], na = wAnswered();
+  var h = '<div class="row spread"><div class="muted">단어 ② 퀴즈 · ' + (na+1) + ' / ' + WQ.length + '</div>'
+        + '<button class="btn sm" onclick="go(\'home\')">홈</button></div>';
+  h += '<div class="bar"><i style="width:' + Math.round(na/WQ.length*100) + '%"></i></div>';
+  h += '<div class="card wq" data-id="' + esc(it.id) + '">';
+  h += (it["new"] ? '<span class="badge new">\u{1F195} 새 단어</span>' : '<span class="badge rep">\u{1F501} ' + it.stage + '단계</span>')
+     + ' <span class="badge">' + (it.kind === "pick" ? (it.dir === "A" ? "고르기 · 영→한" : "고르기 · 한→영") : "쓰기") + '</span>';
+  if(it.kind === "pick" && it.dir === "A"){
+    h += '<div class="weng">' + esc(it.word) + '</div>';
+    if(hasAudio(it.word)) h += '<div class="row"><button class="btn sm" onclick="play(' + aj(it.word) + ')">\u{1F50A} 다시 듣기</button></div>' + audioHelpHtml();
+  } else {
+    h += '<div class="wmean"><span class="wpos">' + esc(POSN[it.pos] || it.pos) + '</span> ' + esc(it.mean) + '</div>';
+  }
+  if(it.kind === "pick"){
+    h += '<div id="opts">';
+    for(var k=0;k<it.opt.length;k++){
+      h += '<button class="opt wopt" data-v="' + esc(it.opt[k]) + '" onclick="wPick(this)">'
+         + '<span class="wkey">' + (k+1) + '</span> ' + esc(it.opt[k]) + '</button>';
+    }
+    h += '</div>';
+  } else {
+    var bl = wBlankHTML(it);
+    h += '<div class="ex"><div class="e">' + (bl === null ? '(예문 없음)' : bl) + '</div>'
+       + '<div class="k">' + esc(it.exk) + '</div></div>';
+    h += '<div class="wlen">첫 글자 <b>' + esc(String(it.form).charAt(0)) + '</b> · ' + String(it.form).length + '글자</div>';
+    h += '<input type="text" id="winp" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="빈칸에 들어갈 단어" '
+       + 'onkeydown="if(event.key===\'Enter\'){wSubmit();}">';
+    h += '<div class="nav"><button class="btn pri" id="wsub" onclick="wSubmit()">확인</button>'
+       + '<button class="btn" onclick="wSkip()">모르겠음</button></div>';
+  }
+  h += '<div id="wfb"></div>';
+  h += '</div>';
+  app.innerHTML = h;
+  if(it.kind === "pick" && it.dir === "A" && hasAudio(it.word)) play(it.word);
+  var inp = document.getElementById("winp");
+  if(inp){ try{ inp.focus(); }catch(e){} }
+}
+function wCur(){ var i = wFirst(); return i < 0 ? null : WQ[i]; }
+function wPick(el){ var it = wCur(); if(!it || wLock) return; wAnswer(it, el.getAttribute("data-v"), false); }
+function wSubmit(){
+  var it = wCur(); if(!it || wLock) return;
+  var el = document.getElementById("winp");
+  var a = el ? el.value : "";
+  if(!String(a).trim()) return;
+  wAnswer(it, a, false);
+}
+function wSkip(){ var it = wCur(); if(!it || wLock) return; wAnswer(it, "(모르겠음)", true); }
+function wAnswer(it, a, forceX){
+  if(wLock) return;
+  var r = forceX ? "X" : wJudge(it, a);
+  /* ⭐ 첫 판정 잠금 — 문장 트랙 README #2 와 같다. 한 번 기록된 판정은 덮어쓰지 않는다. */
+  if(!WS.ans[it.id]) WS.ans[it.id] = { a:String(a), r:r };
+  else r = WS.ans[it.id].r;
+  wSave();
+  wLock = true;
+  wFeedback(it, a, r);
+  if(WT.auto) wTimer = setTimeout(wAutoNext, r === "O" ? WT.ok : WT.bad);
+}
+/* 자동 넘김 — 판정 음성이 아직 울리면 끝날 때까지(+0.3초) 기다린다. 「바로 다음 →」·Enter 는 즉시(소리는 멈춤). */
+function wAutoNext(){
+  wTimer = null;
+  var left = audioBusyMs();
+  if(left > 0){ wTimer = setTimeout(wAutoNext, Math.min(left + 300, 6000)); return; }
+  wAdvance();
+}
+function wAdvance(){
+  if(wTimer){ clearTimeout(wTimer); wTimer = null; }
+  quiet();
+  if(view === "wquiz") renderWQuiz();
+}
+function wFeedback(it, a, r){
+  var ns = app.querySelectorAll(".wopt");
+  for(var i=0;i<ns.length;i++){
+    var v = ns[i].getAttribute("data-v");
+    ns[i].disabled = true;
+    if(v === String(it.ans)) ns[i].className = "opt wopt wok";
+    else if(v === String(a)) ns[i].className = "opt wopt wbad";
+  }
+  var inp = document.getElementById("winp"); if(inp) inp.disabled = true;
+  var sb = document.getElementById("wsub"); if(sb) sb.disabled = true;
+  var fb = document.getElementById("wfb");
+  if(!fb) return;
+  var h = '<div class="res ' + (r === "O" ? "ok" : (r === "Y" ? "close" : "bad")) + '"><b>' + wMark(r) + ' '
+        + (r === "O" ? "정답" : (r === "Y" ? "한 글자 차이" : "오답")) + '</b>';
+  /* 자동 넘김이 없으니 맞혀도 단어·뜻·예문을 보여 준다 */
+  h += '<br>' + (r === "O" ? '' : '정답 · ') + '<b>' + esc(it.word) + '</b> — ' + esc(it.mean)
+     + (r !== "O" && it.kind === "write" ? ' (쓰기 정답: <b>' + esc(it.form) + '</b>)' : '');
+  h += '<div class="ex" style="margin-top:8px"><div class="e">' + esc(it.ex) + '</div><div class="k">' + esc(it.exk) + '</div></div>';
+  h += '</div><div class="row" style="margin-top:8px">';
+  if(hasAudio(it.word)) h += '<button class="btn sm" onclick="play(' + aj(it.word) + ')">\u{1F50A} 단어</button>';
+  if(hasAudio(it.ex)) h += '<button class="btn sm" onclick="play(' + aj(it.ex) + ')">\u{1F50A} 예문</button>';
+  h += '</div><div class="nav"><button class="btn pri" id="wnext" onclick="wAdvance()">다음 →</button></div>';
+  fb.innerHTML = h;
+  if(!(it.kind === "pick" && it.dir === "A") && hasAudio(it.word)) play(it.word);
+}
+/* PC 화면용 — 고르기는 숫자 1~4, 피드백 중 Enter 는 다음 */
+document.addEventListener("keydown", function(e){
+  if(view !== "wquiz") return;
+  if(wLock && e.key === "Enter"){ e.preventDefault(); wAdvance(); return; }
+  if(wLock) return;
+  var n = parseInt(e.key, 10);
+  if(n >= 1 && n <= 4){
+    var b = app.querySelectorAll(".wopt")[n-1];
+    if(b){ e.preventDefault(); wPick(b); }
+  }
+});
+function renderWDone(){
+  var st = wStat();
+  var h = '<div class="done"><h2>\u{1F389} 단어 퀴즈 끝</h2>';
+  h += '<div class="sub">' + SESSLABEL + ' · 새 단어 ' + st.nNew + ' · 복습 ' + (WQ.length - st.nNew) + '</div>';
+  h += '<div class="stat">';
+  h += '<div><b>' + st.ok + ' / ' + WQ.length + '</b><span>단어 정답</span></div>';
+  h += '<div><b>' + st.pickOk + ' / ' + st.pick + '</b><span>고르기</span></div>';
+  h += '<div><b>' + st.writeOk + ' / ' + st.write + '</b><span>쓰기</span></div>';
+  h += '</div>';
+  h += quizDone()
+     ? '<div class="nav"><button class="btn pri" onclick="go(\'send\')">③ 결과 보내기</button></div>'
+     : '<div class="remain">결과 보내기는 <b>문장 ② 복습 문제</b>를 끝내면 열립니다 (' + answered() + ' / ' + QS.length + ').</div>'
+       + '<div class="nav"><button class="btn pri" onclick="setTab(\'s\');go(\'quiz\')">문장 문제 하러 가기</button></div>';
+  h += '<div class="nav"><button class="btn" onclick="go(\'home\')">홈으로</button></div></div>';
+  app.innerHTML = h;
+}
+/* 결과 텍스트의 [단어] 구역 — ⚠️ 형식 고정(grade_words.py 가 읽는다):
+     [단어] 세션 N · 새 a · 복습 b · 푼 것 p/t · 정답 c/p (고르기 e/f · 쓰기 g/h)
+     W번호 | 단어 | 모양 | 내 답 | 판정
+   판정 칸은 ✅/🟡/❌ 로 시작하고, 틀렸으면 뒤에 `(정답: …)` 를 붙인다. 내 답의 `|` 는 `/` 로 바꾼다.
+   ⭐ 2026-10-15 — **푼 것까지 보낸다**(Cowork 결정). W 줄은 푼 문항만 · 정답·고르기·쓰기 분모도 푼 문항 기준.
+      안 푼 문항은 시트에서 그대로라 다음 회차에 다시 도래한다. 하나도 안 풀었으면 구역 자체가 없다. */
+function wResultLines(){
+  var st = wStat(), L = [];
+  L.push("[단어] " + SESSLABEL + " · 새 " + st.nNew + " · 복습 " + (WQ.length - st.nNew)
+         + " · 푼 것 " + st.done + "/" + WQ.length
+         + " · 정답 " + st.ok + "/" + st.done + " (고르기 " + st.pickOk + "/" + st.pick
+         + " · 쓰기 " + st.writeOk + "/" + st.write + ")");
+  for(var i=0;i<WQ.length;i++){
+    var it = WQ[i], a = WS.ans[it.id];
+    if(!a) continue;
+    var my = String(a.a).replace(/\|/g, "/").replace(/\s+/g, " ").trim();
+    var r = a.r;
+    L.push(it.id + " | " + it.word + " | " + wKindLabel(it) + " | " + my + " | " + wMark(r)
+           + (r === "O" ? "" : " (정답: " + wAnsText(it) + ")"));
+  }
+  return L;
+}
+
+/* ---------- router ---------- */
+function render(){
+  if(view === "cards"){ if(NOCARDS){ view = "home"; return renderHome(); } return renderCards(); }
+  if(view === "quiz")  return renderQuiz();
+  if(view === "done")  return renderDone();
+  if(view === "send"){ if(!quizDone()){ view = "home"; return renderHome(); } return renderSend(); }
+  if(view === "wcards"){ if(!WCARDS.length){ view = "home"; return renderHome(); } return renderWCards(); }
+  if(view === "wquiz"){ if(!WQ.length){ view = "home"; return renderHome(); } return renderWQuiz(); }
+  if(view === "wdone"){ if(!WQ.length){ view = "home"; return renderHome(); } return renderWDone(); }
+  return renderHome();
+}
+loadState();
+wLoad();
+render();
+</script>
+<script>
+/* 서비스워커 등록 + 이 회차 음성 미리 받기 (비행기 모드에서도 들리도록 · 캐시 이름은 sw.js 의 AUDIO 와 같다) */
+(function(){
+  if(!("serviceWorker" in navigator)) return;
+  navigator.serviceWorker.register("sw.js").then(function(){ return navigator.serviceWorker.ready; })
+  .then(async function(){
+    var files = Array.from(new Set(Object.values(AUDIO)));
+    var c = await caches.open("english-audio");
+    for(var i=0;i<files.length;i+=12){
+      await Promise.all(files.slice(i,i+12).map(async function(f){
+        var u = "audio/" + f;
+        try{ if(await c.match(u)) return; var r = await fetch(u); if(r && r.ok) await c.put(u, r); }catch(e){}
+      }));
+    }
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>
