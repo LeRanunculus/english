@@ -118,6 +118,8 @@ ins.dx{background:#bbf7d0;color:#065f46;text-decoration:none;border-radius:3px;p
 .res b{font-weight:800}
 .muted{font-size:12px;color:#94a3b8}
 .trymsg{margin-top:6px;font-size:13px;color:#64748b}
+.shadow{margin-top:10px;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:9px 12px;font-size:14px;color:#4c1d95}
+.btn.done{background:#ede9fe;border-color:#c4b5fd;color:#5b21b6}
 /* 결과 화면의 「정답 표현 뜻」 — 2026-08-26 추가. 정답만 알려주고 뜻은 안 알려주던 것 보완 */
 .gloss{background:#f5f7ff;border:1px solid #dfe5fb;border-radius:11px;padding:10px 12px;margin-top:10px}
 .gloss .w{font-size:17px;font-weight:800;color:#1e293b}
@@ -226,7 +228,7 @@ var stateDropped = false;   /* 홈 화면에 사실대로 한 줄 알린다 — 
 /* ---------- state ---------- */
 /* ans = 첫 제출 판정(확정 · 절대 덮어쓰지 않는다) / re = 재시도 기록(점수·SRS 와 무관)
    hint = 힌트를 본 문항 (맞혀도 🟡 로 캡 — 점수를 부풀릴 수 없다) */
-function fresh(){ return { cardIdx:0, cardsDone:false, ans:{}, re:{}, hint:{}, qIdx:0, retry:null, cc:{}, qc:{}, "try":{} }; }
+function fresh(){ return { cardIdx:0, cardsDone:false, ans:{}, re:{}, hint:{}, qIdx:0, retry:null, cc:{}, qc:{}, "try":{}, sh:{} }; }
 var S = fresh();
 
 function loadState(){
@@ -258,6 +260,7 @@ function loadState(){
         S.cc = (o.cc && typeof o.cc==="object") ? o.cc : {};
         S.qc = (o.qc && typeof o.qc==="object") ? o.qc : {};
         S["try"] = (o["try"] && typeof o["try"]==="object") ? o["try"] : {};
+        S.sh = (o.sh && typeof o.sh==="object") ? o.sh : {};
       }
     }
   }catch(e){ console.warn("load fail", e && e.message); }
@@ -266,7 +269,7 @@ function saveState(){
   try{
     window.localStorage.setItem(KEY, JSON.stringify({
       sig:SIG, cardIdx:S.cardIdx, cardsDone:S.cardsDone,
-      ans:S.ans, re:S.re, hint:S.hint, qIdx:S.qIdx, retry:S.retry, cc:S.cc, qc:S.qc, "try":S["try"]
+      ans:S.ans, re:S.re, hint:S.hint, qIdx:S.qIdx, retry:S.retry, cc:S.cc, qc:S.qc, "try":S["try"], sh:S.sh
     }));
   }catch(e){ console.warn("save fail", e && e.message); }
 }
@@ -868,9 +871,12 @@ function renderHome(){
   h += '<div class="step" onclick="go(\'quiz\')"><div class="no">2</div><div class="ttl"><b>복습 문제</b>'
      + '<span>' + (QC.length ? '빠른 확인 ' + QC.length + ' + ' : '') + QS.length + '문항 (표현 ' + NEXPR + ' · 문법 ' + NGRAM + ')</span></div>' + c2 + '</div>';
   }
+  /* ⭐ 2026-12-19 「나누기」 — 문장을 아직 안 끝냈어도 단어를 풀었으면 「단어 결과만」 보낼 수 있다 */
   h += quizDone()
      ? '<div class="step" onclick="go(\'send\')"><div class="no">3</div><div class="ttl"><b>결과를 채팅으로 보내기</b><span>텍스트를 복사해 채팅에 붙여넣기</span></div>' + c3 + '</div>'
-     : '<div class="step" aria-disabled="true"><div class="no">3</div><div class="ttl"><b>결과를 채팅으로 보내기</b><span>② 을 끝내면 열립니다</span></div>' + c3 + '</div>';
+     : (canSend()
+        ? '<div class="step" onclick="go(\'send\')"><div class="no">3</div><div class="ttl"><b>결과를 채팅으로 보내기</b><span>지금은 <b>단어 결과만</b> — 문장은 ② 를 끝내고 따로</span></div><span class="st prog">단어만</span></div>'
+        : '<div class="step" aria-disabled="true"><div class="no">3</div><div class="ttl"><b>결과를 채팅으로 보내기</b><span>② 을 끝내면 열립니다</span></div>' + c3 + '</div>');
   /* ⭐ 2026-11-25 — 「이번 회차 남은 것」 상자와 맨 아래 안내 문단을 뺐다(사용자: 필요 없는 말 제거).
      남은 양은 탭(문장 n/26 · 단어 n/60)과 단계 상태가 이미 보여 주고, 붙여넣기 안내는 ③ 화면에 있다. */
   app.innerHTML = h;
@@ -924,6 +930,13 @@ function ccLines(){
   }
   return L;
 }
+function shDone(i){
+  var c = CARDS[i]; if(!c) return;
+  var n = Math.min(3, (S.sh[c.w] | 0) + 1);
+  S.sh[c.w] = n; saveState();
+  var b = document.getElementById("shbtn");
+  if(b){ b.textContent = n >= 3 ? "✓ 3번 다 했어요" : "✓ 따라 말했어요 (" + n + "/3)"; if(n >= 3) b.className = "btn sm done"; }
+}
 function renderCards(){
   if(S.cardIdx >= CARDS.length && ccFirst() >= 0){ return renderCardCheck(); }
   if(S.cardIdx >= CARDS.length){
@@ -950,6 +963,13 @@ function renderCards(){
     if(hasAudio(c.ex)) h += '<button class="btn sm" onclick="play(' + aj(c.ex) + ',0.75)">\u{1F422} 느리게</button>';
     h += '</div>';
     h += audioHelpHtml();
+    /* ⭐ 2026-12-19 섀도잉 — 예문을 듣고 소리 내어 3번 따라 말하기(셀프 체크 · 녹음·채점 없음) */
+    var shn = S.sh[c.w] | 0;
+    h += '<div class="shadow"><b>\u{1F5E3} 따라 말하기</b> — ▶ 예문을 듣고 <b>소리 내어</b> 따라 말해 보세요 (3번)'
+       + '<div class="row" style="margin-top:6px">'
+       + (hasAudio(c.ex) ? '<button class="btn sm" onclick="play(' + aj(c.ex) + ')">▶ 듣기</button>' : '')
+       + '<button class="btn sm' + (shn >= 3 ? ' done' : '') + '" id="shbtn" onclick="shDone(' + S.cardIdx + ')">'
+       + (shn >= 3 ? '✓ 3번 다 했어요' : '✓ 따라 말했어요 (' + shn + '/3)') + '</button></div></div>';
   }else{
     h += '<div class="silent">\u{1F507} 이 표현은 아직 음성이 없어요 — <b>_음성생성.py</b> 를 더블클릭하면 만들어집니다.</div>';
   }
@@ -1639,6 +1659,26 @@ function retryWrong(){
 
 /* ---------- step 3 : send ---------- */
 function retryCount(){ var n=0; for(var i=0;i<QS.length;i++){ if(S.re[QS[i].id]) n++; } return n; }
+/* ⭐ 2026-12-19 나누기 — 문장 ② 를 다 풀었거나, 단어를 하나라도 풀었으면 보낼 수 있다 */
+function canSend(){ return quizDone() || (HASW && wAnswered() > 0); }
+/* ⭐ 2026-12-19 섀도잉(셀프 체크) — 채점·SRS 와 무관 · 기록만 */
+function shLines(){
+  var L = [], n = 0, tot = 0;
+  for(var i=0;i<CARDS.length;i++){ var k = S.sh[CARDS[i].w] | 0; if(k){ n++; tot += k; } }
+  if(!n) return L;
+  L.push("[따라 말하기] " + SESSLABEL + " · 카드 " + n + "/" + CARDS.length + " · 합계 " + tot + "회");
+  for(var j=0;j<CARDS.length;j++){ var c = S.sh[CARDS[j].w] | 0; if(c) L.push("S" + (j+1) + " | " + CARDS[j].w + " | " + c + "회"); }
+  return L;
+}
+/* 보내기 화면이 쓰는 글 — 문장 ② 를 끝냈으면 전체, 아니면 단어만(나누기) */
+function sendText(){ return quizDone() ? resultText() : wordOnlyText(); }
+function wordOnlyText(){
+  /* 단어만 — grade_words.py 가 [단어] 구역만 읽는다(문장 줄이 없으니 grade.py 는 돌리지 않는다) */
+  var W = [SESSLABEL + " 단어 결과 (문장 ② 는 아직 — 따로 보냄)"];
+  if(HASW && wAnswered() > 0){ W.push(""); W = W.concat(wResultLines()); }
+  var sl0 = shLines(); if(sl0.length){ W.push(""); W = W.concat(sl0); }
+  return W.join("\n");
+}
 function resultText(){
   var L = [];
   /* ⭐ 2026-09-18 — 맨 앞줄이 회차 식별자다. 채점(grade.py)이 이 줄로 어느 회차인지 가린다.
@@ -1674,6 +1714,8 @@ function resultText(){
   if(ql.length){ L.push(""); L = L.concat(ql); }
   var cl = ccLines();
   if(cl.length){ L.push(""); L = L.concat(cl); }
+  var sl = shLines();
+  if(sl.length){ L.push(""); L = L.concat(sl); }
   if(HASW && wAnswered() > 0){
     L.push("");
     L = L.concat(wResultLines());
@@ -1686,17 +1728,22 @@ function renderSend(){
   h += '<div class="card">';
   h += PHONE ? '<div class="q">아래 결과를 <b>내 메일로 보내 주세요</b> (또는 복사해 채팅에 붙여넣기).</div>'
              : '<div class="q">아래 텍스트를 <b>전부 복사해 채팅에 붙여넣어 주세요.</b></div>';
-  h += '<div class="qk">그래야 채점되고 다음 회차가 준비됩니다.</div>';
-  if(HASW && !wDone()){
+  if(!quizDone()){
+    /* ⭐ 2026-12-19 나누기 — 단어만 먼저 */
+    h += '<div class="remain"><b>단어 결과만 보냅니다.</b> 문장 ② (' + answered() + ' / ' + QS.length + ')는 다 풀고 나서 「결과 보내기」로 따로 보내 주세요. 같은 회차 안이면 순서는 상관없어요.</div>';
+  } else {
+    h += '<div class="qk">그래야 채점되고 다음 회차가 준비됩니다.</div>';
+  }
+  if(quizDone() && HASW && !wDone()){
     h += '<div class="remain" id="wskip"><b>단어 퀴즈 ' + wAnswered() + ' / ' + WQ.length + ' — 아직 안 끝났습니다.</b> '
        + (wAnswered() > 0
-          ? '지금 보내면 <b>푼 ' + wAnswered() + '문항까지</b> [단어] 구역으로 보내집니다. 안 푼 단어는 다음 회차에 다시 나옵니다.'
+          ? '지금 보내면 <b>푼 ' + wAnswered() + '문항까지</b> 보내집니다. 남은 단어는 다 풀고 「단어 결과만 보내기」로 따로 보내도 되고(이미 보낸 단어는 다시 채점하지 않아요), 안 풀면 다음 회차에 다시 나옵니다.'
           : '지금 보내면 <b>단어 구역 없이</b>(단어 생략) 보내집니다. 단어는 다음 회차에 그대로 다시 나옵니다.')
        + '<div class="nav"><button class="btn" onclick="setTab(\'w\');go(\'wquiz\')">단어 퀴즈 계속하기</button></div></div>';
   } else if(HASW){
     /* 단어 결과는 맨 아래 [단어] 구역에 같이 들어 있다 — 따로 안내하지 않는다 */
   }
-  h += '<textarea id="out" readonly onclick="selAll()">' + esc(resultText()) + '</textarea>';
+  h += '<textarea id="out" readonly onclick="selAll()">' + esc(sendText()) + '</textarea>';
   /* ⭐ 2026-12-15 폰: 채팅 화면이 없어 붙여넣을 곳이 없다(사용자) → **내 메일로 보내기**.
      메일 앱이 제목·본문이 채워진 채로 열리고 「보내기」 한 번. Cowork 가 Gmail 에서 「[영어결과] 세션 N」 을 찾아 채점한다.
      ⚠️ 주소는 이 폰(localStorage eng:mailto)에만 저장한다 — 공개 페이지 소스에 넣지 않는다. */
@@ -1728,7 +1775,7 @@ function selAll(){
   try{ t.focus(); t.select(); if(t.setSelectionRange) t.setSelectionRange(0, t.value.length); }catch(e){}
 }
 function msg(s){ var m = document.getElementById("cmsg"); if(m) m.textContent = s; }
-function mailSubject(){ return "[영어결과] " + SESSLABEL; }
+function mailSubject(){ return "[영어결과] " + SESSLABEL + (quizDone() ? "" : " 단어"); }
 function doMail(){
   var el = document.getElementById("mailto"), t = document.getElementById("out");
   if(!el || !t) return;
@@ -2085,8 +2132,9 @@ function renderWDone(){
   h += '</div>';
   h += quizDone()
      ? '<div class="nav"><button class="btn pri" onclick="go(\'send\')">③ 결과 보내기</button></div>'
-     : '<div class="remain">결과 보내기는 <b>문장 ② 복습 문제</b>를 끝내면 열립니다 (' + answered() + ' / ' + QS.length + ').</div>'
-       + '<div class="nav"><button class="btn pri" onclick="setTab(\'s\');go(\'quiz\')">문장 문제 하러 가기</button></div>';
+     : '<div class="remain">문장 ② 는 아직이에요 (' + answered() + ' / ' + QS.length + '). <b>단어 결과만 먼저 보내고</b> 문장은 다른 날 풀어도 돼요.</div>'
+       + '<div class="nav"><button class="btn pri" onclick="go(\'send\')">③ 단어 결과만 보내기</button>'
+       + '<button class="btn" onclick="setTab(\'s\');go(\'quiz\')">문장 문제 하러 가기</button></div>';
   h += '<div class="nav"><button class="btn" onclick="go(\'home\')">홈으로</button></div></div>';
   app.innerHTML = h;
 }
@@ -2119,7 +2167,7 @@ function render(){
   if(view === "cards"){ if(NOCARDS){ view = "home"; return renderHome(); } return renderCards(); }
   if(view === "quiz")  return renderQuiz();
   if(view === "done")  return renderDone();
-  if(view === "send"){ if(!quizDone()){ view = "home"; return renderHome(); } return renderSend(); }
+  if(view === "send"){ if(!canSend()){ view = "home"; return renderHome(); } return renderSend(); }
   if(view === "wcards"){ if(!WCARDS.length){ view = "home"; return renderHome(); } return renderWCards(); }
   if(view === "wquiz"){ if(!WQ.length){ view = "home"; return renderHome(); } return renderWQuiz(); }
   if(view === "wdone"){ if(!WQ.length){ view = "home"; return renderHome(); } return renderWDone(); }
